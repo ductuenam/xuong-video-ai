@@ -1,0 +1,69 @@
+{
+  "giay": 26,
+  "canh": [
+    {
+      "id": "gioi-thieu", "tu": 0, "den": 26, "nen": "den", "troi": 0,
+      "lop": [
+        {"loai": "nen-video", "nguon": "cat.mp4", "doan": [
+          {"tu": 0, "den": 5, "z0": 1.0, "z1": 1.03},
+          {"tu": 5, "den": 9.5, "z0": 1.03, "z1": 1.06},
+          {"tu": 9.5, "den": 14.5, "z0": 1.18, "z1": 1.2, "mat": 0.46},
+          {"tu": 14.5, "den": 18.5, "z0": 1.04, "z1": 1.07},
+          {"tu": 18.5, "den": 22.5, "z0": 1.22, "z1": 1.25, "mat": 0.42},
+          {"tu": 22.5, "den": 26, "z0": 1.0, "z1": 1.03}
+        ]},
+        {"loai": "nen-anh", "tu": "@5.000-0.1", "den": "@mẻ bánh|het+0.1", "thoat": 0, "anh": "anh-1.jpg", "z0": 1.0, "z1": 1.0, "fx": 0.4, "fy": 0.5, "fx1": 0.6, "fy1": 0.5, "toi": 0.36},
+
+        {"loai": "tieu-de", "tu": "@Nguyễn Minh An", "den": "@tiệm Bánh Nhỏ|het", "toi": true, "bong": true, "y": 150, "h": 200, "dong": [
+          {"co": 96, "tu": [{"t": "MINH", "k": "lon", "tu": "@Minh An"}, {"t": "AN", "k": "lon", "tu": "@An, thợ"}]}
+        ]},
+        {"loai": "tieu-de", "tu": "@Bánh Nhỏ", "den": "@Bánh Nhỏ|het+0.3", "toi": true, "bong": true, "y": 330, "h": 110, "dong": [
+          {"co": 70, "tu": [{"t": "BÁNH NHỎ", "k": "vang", "tu": 0}]}
+        ]},
+
+        {"loai": "tieu-de", "tu": "@gia đình trẻ", "den": "@bữa sáng ngon|het", "toi": true, "bong": true, "y": 120, "h": 100, "dong": [
+          {"co": 66, "tu": [{"t": "GIA ĐÌNH", "k": "dam", "tu": 0}, {"t": "TRẺ", "k": "vang", "tu": "@trẻ"}]}
+        ]},
+        {"loai": "tieu-de", "tu": "@dân văn phòng", "den": "@bữa sáng ngon|het", "toi": true, "bong": true, "y": 225, "h": 100, "dong": [
+          {"co": 70, "tu": [{"t": "DÂN VĂN PHÒNG", "k": "vang", "tu": 0}]}
+        ]},
+
+        {"loai": "so-do", "tu": "@đặt trước", "den": "@tận nhà|het", "toi": true, "nut": [
+          {"id": "dat", "x": 150, "y": 70, "w": 170, "h": 240, "bieu_tuong": "MessageSquareText", "nen": "trang", "nhan": "Đặt trước", "co_nhan": 44, "bong": true, "tu": 0},
+          {"id": "nhan", "x": 760, "y": 70, "w": 170, "h": 240, "bieu_tuong": "Clock", "nen": "den", "nhan": "Bánh nóng", "co_nhan": 44, "bong": true, "tu": "@bánh nóng tới"}
+        ], "noi": [{"tu": "dat", "den": "nhan", "tu_giay": "@sáng hôm sau", "dai": 0.5, "mau": "#FFD870"}]},
+
+        {"loai": "tieu-de", "tu": "@8 năm", "den": "@5.000-0.1", "toi": true, "bong": true, "y": 130, "h": 160, "dong": [
+          {"co": 100, "tu": [{"t": "8", "k": "lon-vang", "tu": 0, "h": "phong"}, {"t": "NĂM", "k": "lon", "tu": "@năm"}]}
+        ]},
+        {"loai": "so-dem", "tu": "@5.000", "den": "@mẻ bánh|het+0.1", "y": 1090, "so": 5000, "tu_giay": 0, "dai": 0.65, "co": 170, "mau": "#FFFFFF", "bong": true},
+        {"loai": "tieu-de", "tu": "@mẻ bánh", "den": "@mẻ bánh|het+0.1", "toi": true, "bong": true, "y": 1315, "h": 100, "dong": [
+          {"co": 72, "tu": [{"t": "MẺ BÁNH", "k": "dam", "tu": 0}]}
+        ]},
+
+        {"loai": "tieu-de", "tu": "@Bánh nóng mỗi sáng", "toi": true, "bong": true, "y": 130, "h": 110, "dong": [
+          {"co": 70, "tu": [{"t": "BÁNH NÓNG", "k": "dam", "tu": 0}]}
+        ]},
+        {"loai": "tieu-de", "tu": "@mỗi sáng", "toi": true, "bong": true, "y": 270, "h": 150, "dong": [
+          {"co": 92, "tu": [{"t": "MỖI SÁNG", "k": "lon-vang", "tu": 0, "h": "phong"}]}
+        ]},
+        {"loai": "tieu-de", "tu": "@Minh An#2", "toi": true, "bong": true, "y": 440, "h": 160, "dong": [
+          {"co": 90, "tu": [{"t": "MINH", "k": "lon", "tu": 0}, {"t": "AN", "k": "lon", "tu": "@An lo"}]}
+        ]}
+      ]
+    }
+  ],
+  "phu_de": [
+    ["Chào anh chị,", "em là Nguyễn Minh An,"],
+    ["thợ làm bánh", "ở tiệm Bánh Nhỏ."],
+    ["Em giúp các gia đình trẻ", "và dân văn phòng"],
+    ["có bữa sáng ngon."],
+    ["Anh chị chỉ cần đặt trước,"],
+    ["sáng hôm sau", "bánh nóng tới tận nhà."],
+    ["Trong 8 năm,"],
+    ["em đã làm hơn", "5.000 mẻ bánh."],
+    ["Ai bận rộn buổi sáng,"],
+    ["anh chị giới thiệu", "giúp em nhé."],
+    ["Bánh nóng mỗi sáng,", "có Minh An lo."]
+  ]
+}

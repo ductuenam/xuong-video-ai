@@ -3,14 +3,15 @@
       chỉ in lời nghe được để AI chép ra, sửa chính tả rồi cho người dùng duyệt
   python chuan_bi_giong.py lam --ten "<tên video>" --loi "<tệp lời đã duyệt .txt>" [--thu-am "<file thu âm>"] [--giong nu|nam] [--toc 1.0]
       có --thu-am thì dùng đúng giọng thật; không có thì tạo giọng đọc miễn phí (cần mạng, không cần tài khoản)
-Dùng lại tao_giong.py (tự đọc đúng chữ viết tắt), cách chia dòng của edit.py và bước khớp giờ của xưởng."""
+Ra: giong/giong.wav, loi-duyet.txt, moc.json (giờ từng từ) và loi-moc.txt. Dùng lại tao_giong.py (tự đọc đúng chữ viết tắt) và bộ nghe của xưởng."""
 import argparse
 import shutil
+import subprocess
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "bo-dung-do-hoa" / "scripts"))
-from xuong_chung import chay_cu, ghep_va_khop, tao_du_an
+from xuong_chung import chay_cu, khop_loi, tao_du_an
 from chung import chay, doc, ghi, tam_rieng
 
 GIONG = {"nu": "vi-VN-HoaiMyNeural", "nam": "vi-VN-NamMinhNeural"}
@@ -35,7 +36,6 @@ def main():
         from whisper_vi import nghe
         return print("\n".join(s["text"] for s in nghe(a.file)))
 
-    import edit
     loi = Path(a.loi).read_text(encoding="utf-8-sig").strip()
     if not loi:
         sys.exit("✘ Tệp lời đang trống.")
@@ -63,8 +63,12 @@ def main():
             chay(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", giong, "-af",
                   "silenceremove=stop_periods=-1:stop_duration=0.4:stop_threshold=-40dB:stop_silence=0.4", "-ar", "48000", gon])
             giong = gon
-        dong = [" ".join(d) for doan in loi.splitlines() if doan.strip() for d in edit.chia_dong(doan.split())]
-        ghep_va_khop(da, {"giong": str(giong)}, dong)
+        try:
+            chay(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", giong, "-vn", "-ar", "48000", "-ac", "2", "-c:a", "pcm_s16le", da / "giong" / "giong.wav"])
+        except subprocess.CalledProcessError as e:
+            sys.exit(f"✘ Không đọc được tệp giọng (mã {e.returncode}).")
+        khop_loi(da, "--do-song")
+    print("Tiếp theo: soạn bang-nhap.json và tieng.json trong dự án.")
 
 
 if __name__ == "__main__":

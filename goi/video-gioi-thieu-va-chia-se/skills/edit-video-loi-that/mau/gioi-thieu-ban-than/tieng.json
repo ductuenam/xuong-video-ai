@@ -1,0 +1,11 @@
+{
+  "nhac": "NH0007",
+  "nhac_db": -19,
+  "lang_nhac": [20.5, 22.5],
+  "su_kien": [
+    {"loai": "tich", "t": 1.4},
+    {"loai": "vut", "t": 9.5},
+    {"loai": "nhan", "t": 17.2},
+    {"loai": "tich", "t": 22.7}
+  ]
+}

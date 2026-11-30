@@ -2,7 +2,7 @@
   "ma": "video-gioi-thieu-va-chia-se",
   "ten": "Video giữ lời thật và video chia sẻ kiến thức",
   "mo_ta": "Edit video tự quay giữ nguyên lời thật, có chữ nhấn và ảnh; video chia sẻ kiến thức bằng giọng và sơ đồ minh họa",
-  "_ghi_chu": "Dùng lại script, bộ dựng, kho nhạc và tiếng của gói video-nguoi-noi. Phải khai cả bo-dung-do-hoa (phần dùng chung) để bộ cài chép đủ. Không có agent riêng: Claude và Antigravity dùng chung một cách tự chấm trong references/cham-diem.md.",
+  "_ghi_chu": "Dùng lại script, bộ dựng, kho nhạc và tiếng của gói video-nguoi-noi. Phải khai cả bo-dung-do-hoa (phần dùng chung) để bộ cài chép đủ. Quy trình đúc kết từ video mẫu VM0001, VM0002 (chỉ lưu ở kho nặng nội bộ, không đi cùng gói). Không có agent riêng: Claude và Antigravity dùng chung một cách tự chấm trong references/cham-diem.md.",
   "skills": [
     "edit-video-loi-that",
     "video-chia-se-kien-thuc",

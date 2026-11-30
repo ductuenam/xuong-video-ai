@@ -1,26 +1,20 @@
-# Tự chấm video giữ lời thật
+# Tự chấm
 
-Phần máy kiểm tự chạy ở bước `video`: đủ lời, lặp chữ ở chỗ nối, khoảng lặng trên 1 giây, màu, độ nét khuôn mặt, âm lượng, khung đen. **Máy đạt vẫn phải xem ảnh bằng mắt.** Bước `tieng` chỉ kiểm âm lượng và khung đen.
+Mở từng ảnh trong `render/anh-tinh`, không chỉ xem tờ ghép nhỏ. Sai mục nào thì sửa mục đó trước khi gửi. Muốn so kỹ hơn thì dùng bảng trong `doi-chieu-VM0001.md`.
 
-## Xem ảnh mẫu (`soat-tinh-*.jpg`)
+## Ảnh mẫu
 
-Ảnh mẫu chỉ chụp gần cuối mỗi cảnh. Sau khi xuất, xem thêm `to-soat.jpg`. Lớp chữ hiện rồi tắt giữa cảnh có thể không có trong ảnh: chụp thêm khung ở đúng giây đó để xem.
+1. **Nền gốc:** đặt cạnh khung hình cùng chỗ của video quay, hình không mờ, không hạt, không tối, không nhạt. Nếu có chỉnh màu, da và đồ trắng vẫn tự nhiên.
+2. **Mặt:** chữ, số, sơ đồ không che mặt. Cận cảnh không cắt mất đỉnh đầu.
+3. **Chữ:** đủ dấu, đúng chính tả, đọc được trên điện thoại, vẫn rõ ở chỗ nền sáng nhất.
+4. **Chữ nhấn và phụ đề:** không chồng lên nhau, không có dòng một từ, không tách từ ghép.
+5. **Ảnh chèn:** đúng ý câu đang nói, nét, không cắt mất mặt, đã được phép dùng.
 
-1. Chữ và phụ đề không che mắt, miệng, cằm. Phụ đề sát cằm thì tăng `phu_de_y`.
-2. Chữ đủ dấu, không tràn, không bị cắt và dễ đọc trên nền.
-3. Dòng phụ đề ngắt đúng nghĩa; tên riêng và con số đúng như đã xác nhận.
-4. Ảnh đúng với lời, không cắt mất mặt. Ảnh bị lệch thì chỉnh `fx`, `fy` (0 đến 1).
-5. Hình người nói giống file gốc: không mờ, không nhạt, không phủ hạt.
-6. Không có chữ, tiếng hay hiệu ứng người dùng không yêu cầu.
+## Video hoàn chỉnh
 
-## Nghe video
+1. Lệnh `video` báo đạt: kích thước, số khung, âm lượng, khung đen, giờ tiếng động, giờ chữ.
+2. Xem hình ở **mỗi chỗ nối**, ngay trước và ngay sau. Người bị nhảy vị trí khó chịu thì đổi cỡ hình ở đó.
+3. Nghe, nếu nghe được: không mất đầu hay cuối từ, chỗ nối không lụp bụp, nhạc không lấn lời, lời mời cuối rõ. **Không nghe được thì nói rõ** và nhờ người dùng nghe.
+4. Đọc lại lời sau khi cắt: đủ ý, không đổi nghĩa.
 
-AI không nghe trực tiếp được thì **nói rõ là chưa nghe**. Nhờ người dùng nghe giọng ở các chỗ nối và độ to của nhạc. Không báo "đã nghe".
-
-## Kết luận
-
-- **Đưa luôn:** máy đạt và không thấy lỗi ở 6 mục trên.
-- **Sửa rồi đưa:** có lỗi thấy được. Tự sửa tối đa 3 vòng.
-- **Để người dùng chọn:** còn lỗi nhỏ sau 3 vòng. Nói rõ lỗi; họ xem và chấp nhận thì chạy `lam_video.py "<dự án>" giao`. Không tự chạy `giao` để bỏ qua lỗi.
-
-Khi người dùng chỉ sửa một chỗ nhỏ, chỉ chấm chỗ đó rồi gửi.
+Tự sửa tối đa 3 vòng.

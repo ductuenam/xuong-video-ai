@@ -7,7 +7,6 @@ Tìm trong bộ não trước, theo `<XUONG>/BAN_DO_BO_NAO.md`. **Chỉ hỏi ph
 | File quay | Người dùng đưa, hoặc `media` | Hỏi |
 | Tên, chức danh, tên thương hiệu viết đúng | `ho-so`, `cong-ty` | Hỏi; dùng để sửa chính tả phụ đề |
 | Con số, thành tích được nhắc trong lời | `ho-so`, `san-pham` | Hỏi người dùng xác nhận; số chưa chắc thì không đưa lên chữ nhấn |
-| Màu thương hiệu (không bắt buộc) | `ho-so`, `cong-ty` | Dùng màu của phong cách |
 | Ảnh thật hợp với lời | `media` | Không có thì không chèn; không thay bằng ảnh không liên quan |
 | Quyền dùng ảnh có người khác | Người dùng | Phải hỏi. Chưa rõ thì không dùng |
 | Nơi đăng, người xem | `khach-hang` | Mặc định là video dọc cho mạng xã hội |

@@ -61,6 +61,7 @@ Vì sao tách ổ: ổ E còn hơn 300 GB, thêm hoạt cảnh nhiều năm khô
 | `ban-chuan\tai-nguyen\canh\<nhom>\<MA>_<slug>.mp4`, `canh\xem-truoc\<MA>.jpg`, `nhac\…`, `am\…` | **Bản chuẩn**: đã nén, đặt tên, gắn nhãn. Gốc để đóng mọi gói | Chỉ thêm qua `nhap_kho.py`; không đổi tên tay |
 | `goi\v1\` | 3 zip + `SHA256SUMS.txt` của bản 1 (đã đóng 25/11/2026) | **Khóa**: không sửa, không đóng đè |
 | `goi\v2\` … | Mỗi lần bổ sung một phiên bản mới | |
+| `video-mau\VM0001_…\`, `VM0002_…\` | **Video mẫu (video nguồn đối chiếu)** Founder đã duyệt, kèm tệp dựng thật và `BAM_SHA256.txt`. Skill `edit-video-loi-that` đúc kết từ VM0001, `video-chia-se-kien-thuc` từ VM0002 | Đọc `video-mau\DOC_TRUOC.md` trước. **Chỉ lưu nội bộ:** không lên GitHub, R2, gói tài nguyên hay máy học viên. Không sửa, không ghi đè; bản tốt hơn lấy mã mới. Sửa skill thì đối chiếu, không dựng lại video thay mẫu |
 | `bao-cao\v1\` | Báo cáo nén 24 lô của Antigravity, 7 ca kiểm, `gan-nhan\` (nhãn 2 vòng, soát chéo, sửa tay, tờ mẫu 20 cảnh) | Bằng chứng, giữ |
 
 ## 3. Hiện trạng (25/11/2026)

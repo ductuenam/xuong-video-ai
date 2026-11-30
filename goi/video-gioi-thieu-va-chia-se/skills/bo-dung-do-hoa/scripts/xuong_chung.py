@@ -1,17 +1,18 @@
-"""Nối vào phần đã có của xưởng: mọi bước nghe lời, ghép đoạn, phụ đề, trộn tiếng, kiểm video đều gọi lại script của
+"""Nối vào phần đã có của xưởng: bước nghe lời, tạo giọng, kho nhạc, dọn thư mục tạm và kiểm video đều gọi lại script của
 skill video-ngan-nguoi-noi, không chép sang đây. Tìm skill theo vị trí của tệp này nên chạy được ở cả .claude/skills
-lẫn .agents/skills. Nhập tệp này trước, rồi mới nhập các mô-đun của xưởng (chung, edit, dung, kho_am...)."""
+lẫn .agents/skills. Nhập tệp này trước, rồi mới nhập các mô-đun của xưởng (chung, kho_am, whisper_vi...)."""
 import datetime
 import subprocess
 import sys
 from pathlib import Path
 
-CU = Path(__file__).resolve().parents[2] / "video-ngan-nguoi-noi" / "scripts"
+GOC = Path(__file__).resolve().parent.parent
+CU = GOC.parent / "video-ngan-nguoi-noi" / "scripts"
 if not (CU / "chung.py").is_file():
     sys.exit("✘ Thiếu phần gốc của xưởng (video-ngan-nguoi-noi). Hãy chạy lại câu lệnh cài Xưởng Video AI.")
 sys.path.insert(0, str(CU))
 
-from chung import XUONG, chay, ghi  # noqa: E402
+from chung import XUONG, chay  # noqa: E402
 from kho_am import khong_dau  # noqa: E402
 
 
@@ -42,10 +43,15 @@ def chay_cu(ten, *tham_so):
         sys.exit(f"✘ Dừng ở bước {ten} (mã {e.returncode}), xem lỗi ở trên.")
 
 
-def ghep_va_khop(da, doan, dong):
-    """Ghi doan.json, loi.txt rồi gọi script cũ: lap_master.py (ghép đoạn, chuẩn âm lượng), lap_phu_de.py (khớp giờ từng dòng)."""
-    ghi(da / "doan.json", doan)
-    (da / "loi.txt").write_text("\n".join(dong) + "\n", encoding="utf-8")
-    for ten in ("lap_master.py", "lap_phu_de.py"):
-        chay_cu(ten, da)
-    print(f"✔ Đã khớp {len(dong)} dòng lời. Số đầu dòng ở trên dùng cho \"tu\", \"luc\", \"het\" trong y-canh.json.")
+def chay_day(ten, *tham_so, dung=True):
+    """Chạy một script trong thư mục này. dung=False thì trả mã thoát để nơi gọi tự xử lý."""
+    r = subprocess.run([sys.executable, "-X", "utf8", str(GOC / "scripts" / ten), *map(str, tham_so)])
+    if r.returncode and (dung or r.returncode not in (0, 1)):
+        sys.exit(f"✘ Dừng ở bước {ten} (mã {r.returncode}), xem lỗi ở trên.")
+    return r.returncode
+
+
+def khop_loi(da, *them):
+    """Nghe giong/giong.wav rồi khớp giờ từng từ với loi-duyet.txt. Ghi moc.json và loi-moc.txt."""
+    chay_day("moc_giong.py", "--giong", da / "giong" / "giong.wav", "--kich-ban", da / "loi-duyet.txt",
+             "--ra", da / "moc.json", "--loi-ra", da / "loi-moc.txt", *them)

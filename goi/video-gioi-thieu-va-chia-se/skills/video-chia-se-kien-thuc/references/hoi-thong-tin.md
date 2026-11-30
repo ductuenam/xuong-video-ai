@@ -8,7 +8,6 @@ Tìm trong bộ não trước, theo `<XUONG>/BAN_DO_BO_NAO.md`. **Chỉ hỏi ph
 | Người xem cần làm được gì sau video | `khach-hang` | Hỏi một câu |
 | Cách xưng hô, từ hay dùng, từ cấm | `giong-van` | Xưng "mình", gọi "bạn" |
 | Thông tin sản phẩm (chỉ khi video nhắc tới) | `san-pham`, `cong-ty` | Hỏi, không đoán giá hay chính sách |
-| Màu thương hiệu (không bắt buộc) | `ho-so`, `cong-ty` | Dùng màu của phong cách |
 | Giọng thật hay giọng đọc miễn phí | Người dùng | Hỏi cùng các câu còn thiếu |
 | Độ dài | Người dùng | 45–60 giây, một ý chính |
 

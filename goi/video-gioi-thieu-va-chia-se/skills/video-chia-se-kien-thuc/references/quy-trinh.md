@@ -1,44 +1,51 @@
-# Quy trình video chia sẻ kiến thức
+# Quy trình video chia sẻ kiến thức (theo VM0002)
 
-Mỗi video một thư mục: `<XUONG>/du-an/<YYYY-MM-DD>_<ten-video>/`. Tệp lời và bảng nguồn soạn trước khi có dự án thì để ở `<XUONG>/du-an/_soan/<ten-video>/`.
+## 1. Lời đọc
 
-## 1. Viết lời
+- Mở bằng kết quả hoặc điều bất ngờ, **nói ngay trong 3 giây đầu**. Sau đó mới giải thích.
+- Mỗi câu một ý, viết như đang nói. Xen giải thích với ví dụ, bằng chứng. Cuối video chốt một lựa chọn hoặc một việc để thử ngay.
+- Câu chữ phải tự nhiên trong tiếng Việt. Tham khảo tài liệu nước ngoài thì hiểu ý rồi viết lại, không dịch từng chữ. Ưu tiên từ người xem đã quen; tên riêng giữ đúng cách viết.
+- Đọc thử thành tiếng. Câu nào vấp thì sửa trước khi làm giọng.
 
-- Một video một ý chính: vấn đề hoặc kết quả → cách làm → một việc người xem thử được ngay.
-- Câu ngắn, giống lời nói, mỗi ý một đoạn. Đọc thử xem có vướng không. Câu quá cụt làm giọng máy rời rạc, nên nối các ý liên quan bằng "rồi", "để", "vì vậy".
-- Không mời người xem bình luận một chữ để nhận quà hay tài liệu. Bước tạo giọng và bước kiểm đều chặn kiểu câu này.
-- Máy tự đọc đúng một số chữ như "AI". Tên riêng bị đọc sai thì ghi cách đọc vào `doc-dung.json` trong dự án, ví dụ `{"Tên Riêng": "cách đọc"}`. Xóa `giong/ca-bai.dau.txt` rồi chạy lại bước làm giọng; chữ trên hình vẫn viết đúng tên.
+Có giọng thật thì ưu tiên dùng. Đổi câu mở đầu hoặc một đoạn giữa thì nên thu lại đoạn đó **với cùng micro, cùng chỗ ngồi**. VM0002 thay phần mở đầu và nối bằng 35 mili giây hòa tiếng, chỉnh 0,9 dB cho bằng nhau. Skill này không tự ghép giọng, nên cần một file thu hoàn chỉnh.
 
-## 2. Ngắt dòng phụ đề
+## 2. Chia cảnh
 
-Bước làm giọng in từng dòng kèm số dòng. Ngắt theo nghĩa, không tách từ ghép. Mỗi dòng từ 2 chữ trở lên, tối đa 34 ký tự. Cần sửa thì sửa `loi.txt`, rồi chạy `lam_video.py "<dự án>" khop`. **Xong bước này mới soạn bảng cảnh**, vì số dòng có thể đổi. Không đổi lời ở bước này.
+Chia theo ý và chỗ ngắt hơi trong lời. Mỗi cảnh thường dài 1,5–7 giây; trong cảnh dài phải liên tục có chữ, hình mới.
 
-## 3. Chọn hình
+Nhịp của VM0002, dùng để tham khảo:
 
-Bắt đầu từ `mau/<mẫu>/mau.json`. Cách ghi: `../../bo-dung-do-hoa/references/bang-canh.md`.
-
-| Lời đang nói | Dùng |
-|---|---|
-| Câu mở, câu chốt | `chu` |
-| 2–5 bước hoặc phần việc | `cac-buoc`, mỗi mục hiện đúng lúc nhắc tới |
-| Cách cũ và cách mới, nên và không nên | `so-sanh`; bên nên làm để thứ hai |
-| Con số có nguồn | `so` |
-| Vật hoặc nơi cụ thể | Ảnh thật của người dùng; không có thì chọn cảnh hợp nội dung trong kho |
-
-- Chữ trên hình chỉ ghi ý chính, không chép cả câu phụ đề. Không dùng cùng một kiểu hình quá 3 cảnh liền nhau.
-- Tiếng hiệu ứng (`am`) chỉ dùng khi người dùng muốn. Nhạc mặc định nhỏ hơn giọng 20 dB; số nhỏ hơn là nhạc to hơn.
-
-## 4. Sửa nhỏ: chỉ làm lại phần cần thiết
-
-| Người dùng muốn đổi | Sửa ở đâu | Chạy |
+| Phần | Cảnh | Nền |
 |---|---|---|
-| Nhạc to, nhỏ, đổi bài, đổi tiếng của cảnh đang có | `y-canh.json` | `tieng` (không xuất lại hình) |
-| Chữ, sơ đồ, màu, ảnh | `y-canh.json` | `anh-mau`, rồi `video` |
-| Chính tả, chỗ xuống dòng phụ đề | `loi.txt` | `khop`, rồi `video`; dòng thay đổi thì sửa số dòng trong `y-canh.json` |
-| Lời đọc, giọng nam hoặc nữ, tốc độ | Tệp lời hoặc tham số | `chuan_bi_giong.py lam` cùng tên video, chia lại dòng, sửa bảng cảnh, rồi `anh-mau`, `video` |
+| Mở đầu | Tên chủ đề → chữ khổng lồ → con số lớn (3 cảnh trong khoảng 8 giây) | `hoang-hon` → `do` → `xanh` |
+| Vì sao đáng xem | Ý chính, sơ đồ, các bước sẽ làm | `kem` |
+| Bằng chứng | Giới thiệu ngắn → cửa sổ tư liệu → kết quả → nguồn hoặc số liệu | `kem` và `den` |
+| Khả năng | Lưới 12 thẻ, mỗi thẻ một ví dụ | `kem` |
+| Cách làm | Một sơ đồ lớn, nhánh hiện dần theo lời, cuối cùng khoanh nhánh được chọn | `den` |
+| Chốt | Ghép các phần → lý do → lựa chọn | `kem` |
 
-Bản mới được lưu thành `-v2`, `-v3`. Bản cũ vẫn còn.
+Chọn kiểu cảnh trong `mau/huong-dan-tung-buoc/MAU.md`. **Không dùng một kiểu cho cả video:** hai cảnh liền nhau nên khác bố cục hoặc khác loại hình. Đổi nền khi chuyển sang phần mới.
 
-## 5. Lưu kiểu video
+## 3. Chữ, sơ đồ, tư liệu
 
-Khi người dùng nói "Lưu kiểu video này của tôi", lưu `MAU.md` và `mau.json` vào `<XUONG>/mau-cua-toi/<ten-kieu>/`. Thay lời, tên, số liệu bằng chỗ trống. Trùng tên mẫu cũ thì hỏi tên khác, không ghi đè.
+- **Chữ hiện đúng lúc nói tới từ đó.** Dùng `"@cụm từ"` cho giờ đổi cảnh, từ khóa, nút và đường nối. Chữ chỉ để trang trí thì ghi `"neo": ""`.
+- Một màn hình chỉ giữ một ý. Nói sang ý khác thì đổi chữ, dù cửa sổ tư liệu vẫn chạy.
+- **Cửa sổ tư liệu:** phát 5–7 giây, kèm tiêu đề ngắn và dải chú thích nói rõ **đây là gì**. Có số lượt xem hay kết quả thì phải thấy nguồn và kiểm lại số. Ảnh chụp màn hình phải che tên, số điện thoại, email của người khác.
+- **Sơ đồ:** nút hiện trước, đường nối theo sau. Lời giải thích tới đâu thì hiện tới đó. Khi chọn một nhánh, làm mờ các nhánh khác hoặc khoanh nhánh được chọn.
+- **Ngắt dòng theo nghĩa.** Không tách từ ghép, tên riêng hay con số khỏi đơn vị.
+
+## 4. Nhạc và tiếng động
+
+- Chọn nhạc không lời, nhịp rõ. VM0002 dùng nhạc điện tử 124 nhịp/phút, thấp hơn giọng 15 dB. Nhạc ngắn hơn video thì nối vòng đúng phách: `phach` = 60 / nhịp, `so_phach` là số phách một vòng. Không chắc nhịp thì bỏ cả ba mục nối vòng (xem `bang-canh.md` mục 5).
+- **Tiếng động tự lấy từ bảng cảnh** nên luôn trùng lúc hình đổi. VM0002 có 7 vút, 23 tích, 1 nhấn; tiếng gõ phím chỉ có ở thẻ trích dẫn. Thấy nhiều tiếng quá thì bớt hình động hoặc tự ghi `su_kien`.
+
+## 5. Sửa nhỏ
+
+| Việc cần sửa | Làm gì |
+|---|---|
+| Nhạc to/nhỏ, đổi nhạc, tiếng động | Sửa `tieng.json`, chạy `lam_video.py "<dự án>" tieng`. Giữ nguyên hình nên rất nhanh; bản cuối của VM0002 được sửa theo cách này |
+| Chữ, hình ở một cảnh (video đã dựng bằng `--it-bo-nho`) | Sửa `bang-nhap.json`, chụp đúng chỗ bằng `anh-mau --khung <số khung>`, rồi chạy `doan --doan <khung đầu>,<khung cuối>`. Lấy trọn cảnh, dư 14 khung sang cảnh sau vì có chuyển cảnh |
+| Chữ, hình ở một cảnh (video dựng cách thường) | Sửa `bang-nhap.json`, chụp đúng chỗ, rồi chạy lại `video` |
+| Đổi lời hoặc giọng | Duyệt lại phần lời đã đổi, làm giọng với **tên video mới**, chép `bang-nhap.json`, `tieng.json` và `tu-lieu/` sang dự án mới, sửa `giay` và các mốc ghi bằng số, rồi `anh-mau`, `video` |
+
+Số khung = số giây × 30. **Chỉ kiểm chỗ vừa đổi. Có file là gửi ngay.**

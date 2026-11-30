@@ -1,0 +1,94 @@
+{
+  "giay": 36,
+  "canh": [
+    {"id": "1-mo-dau", "tu": 0, "den": "@Chỉ cần nhớ", "nen": "hoang-hon", "chuyen": "cat", "lop": [
+      {"loai": "tieu-de", "y": 640, "h": 260, "toi": true, "dong": [
+        {"co": 104, "tu": [{"t": "Họp", "k": "serif", "tu": "@Họp gọn"}, {"t": "gọn", "k": "serif", "tu": "@gọn"}]}
+      ]},
+      {"loai": "tieu-de", "y": 1330, "h": 90, "toi": true, "tu_dau": "@làm được", "neo": "", "dong": [
+        {"co": 72, "tu": [{"t": "HƯỚNG DẪN NHANH", "k": "nho"}]}
+      ]}
+    ]},
+
+    {"id": "2-nhan-manh", "tu": "@Chỉ cần nhớ", "den": "@Đặt đồng hồ", "nen": "do", "chuyen": "quet", "lop": [
+      {"loai": "tieu-de", "y": 560, "h": 780, "hieu_ung": "mat-na", "dong": [
+        {"co": 132, "tu": [{"t": "CHỈ", "k": "lon", "tu": "@Chỉ cần nhớ"}, {"t": "CẦN", "k": "lon", "tu": "@cần nhớ"}]},
+        {"co": 132, "tu": [{"t": "BA", "k": "lon", "tu": "@ba bước"}]},
+        {"co": 132, "tu": [{"t": "BƯỚC", "k": "lon", "tu": "@bước. Đặt"}]}
+      ]}
+    ]},
+
+    {"id": "3-con-so", "tu": "@Đặt đồng hồ", "den": "@Toàn cảnh", "nen": "xanh", "chuyen": "quet", "lop": [
+      {"loai": "qua-cau", "x": 540, "y": 640, "r": 300},
+      {"loai": "so-dem", "y": 960, "so": 30, "tu_giay": "@30 phút", "dai": 0.8, "co": 300, "hau_to": "phút"},
+      {"loai": "tieu-de", "y": 1350, "h": 180, "toi": true, "dong": [
+        {"co": 62, "tu": [{"t": "cho cả buổi họp", "k": "serif", "tu": "@cho cả buổi họp"}]}
+      ]}
+    ]},
+
+    {"id": "4-toan-canh", "tu": "@Toàn cảnh", "den": "@Bước một", "nen": "kem", "chuyen": "quet", "lop": [
+      {"loai": "tieu-de", "y": 520, "h": 200, "dong": [
+        {"co": 92, "tu": [{"t": "Toàn cảnh", "k": "dam", "tu": "@Toàn cảnh"}, {"t": "đơn giản", "k": "xanh-serif", "tu": "@đơn giản"}]}
+      ]},
+      {"loai": "so-do", "nut": [
+        {"id": "1", "x": 140, "y": 930, "w": 180, "h": 220, "bieu_tuong": "Search", "nen": "trang", "nhan": "Câu hỏi", "tu": "@câu hỏi, đúng"},
+        {"id": "2", "x": 450, "y": 930, "w": 180, "h": 220, "bieu_tuong": "Users", "nen": "xanh", "nhan": "Đúng người", "tu": "@đúng người"},
+        {"id": "3", "x": 760, "y": 930, "w": 180, "h": 220, "bieu_tuong": "Check", "nen": "cam", "nhan": "Việc cần làm", "tu": "@việc cần làm"}
+      ], "noi": [
+        {"tu": "1", "den": "2", "tu_giay": "@đúng người-0.1", "dai": 0.5, "mau": "#2F6BF0"},
+        {"tu": "2", "den": "3", "tu_giay": "@việc cần làm-0.1", "dai": 0.5, "mau": "#2F6BF0"}
+      ]}
+    ]},
+
+    {"id": "5-y-chinh", "tu": "@Bước một", "den": "@Ví dụ", "nen": "kem", "chuyen": "mo", "lop": [
+      {"loai": "tieu-de", "y": 520, "h": 700, "dong": [
+        {"co": 84, "tu": [{"t": "Bước", "k": "nhe", "tu": "@Bước một"}, {"t": "một:", "k": "serif", "tu": "@một, hãy"}]},
+        {"co": 84, "tu": [{"t": "viết ra", "k": "dam", "tu": "@viết ra"}]},
+        {"co": 120, "tu": [{"t": "một câu hỏi", "k": "lon-cam", "tu": "@một câu hỏi", "h": "phong"}]}
+      ]}
+    ]},
+
+    {"id": "6-vi-du", "tu": "@Ví dụ", "den": "@Bước hai", "nen": "den", "chuyen": "quet", "dich_y": 120, "lop": [
+      {"loai": "tieu-de", "y": 200, "h": 220, "toi": true, "dong": [
+        {"co": 80, "tu": [{"t": "Ví dụ", "k": "dam", "tu": "@Ví dụ"}]}
+      ]},
+      {"loai": "trich-dan", "x": 60, "y": 560, "w": 960, "ten": "Câu hỏi của buổi họp", "phu": "Viết trước khi mời họp", "van_ban": "Tuần tới, nhóm mình ưu tiên việc nào?", "go_tu": "@tuần tới", "toc_do": 18, "neo": "", "co": 46, "chan": ["Một câu hỏi", "Trả lời được ngay"]}
+    ]},
+
+    {"id": "7-lua-chon", "tu": "@Bước hai", "den": "@Bước ba", "nen": "kem", "chuyen": "quet", "dich_y": 200, "lop": [
+      {"loai": "tieu-de", "y": 250, "h": 300, "dong": [
+        {"co": 84, "tu": [{"t": "Bước hai:", "k": "nhe", "tu": "@Bước hai"}]},
+        {"co": 92, "tu": [{"t": "mời", "k": "dam", "tu": "@mời đủ"}, {"t": "đủ ba vai", "k": "xanh", "tu": "@đủ ba vai", "h": "phong"}]}
+      ]},
+      {"loai": "the", "x": 48, "y": 720, "w": 300, "h": 230, "nen": "trang", "bieu_tuong": "Target", "tieu_de": "Quyết định", "tu": "@quyết định", "huong": "duoi"},
+      {"loai": "the", "x": 390, "y": 720, "w": 300, "h": 230, "nen": "trang", "bieu_tuong": "UserRound", "tieu_de": "Làm", "tu": "@làm, người ghi", "huong": "duoi"},
+      {"loai": "the", "x": 732, "y": 720, "w": 300, "h": 230, "nen": "trang", "bieu_tuong": "FileText", "tieu_de": "Ghi chép", "tu": "@ghi chép", "huong": "duoi"}
+    ]},
+
+    {"id": "8-bang-chung", "tu": "@Bước ba", "den": "@Buổi họp tới", "nen": "kem", "chuyen": "mo", "dich_y": 70, "lop": [
+      {"loai": "tieu-de", "y": 330, "h": 220, "den": "@Bảng ghi chép", "dong": [
+        {"co": 84, "tu": [{"t": "Chốt", "k": "dam", "tu": "@chốt"}, {"t": "ai làm gì", "k": "cam-serif", "tu": "@ai làm gì"}]}
+      ]},
+      {"loai": "tieu-de", "y": 330, "h": 220, "tu": "@Bảng ghi chép", "dong": [
+        {"co": 84, "tu": [{"t": "Bảng", "k": "nhe", "tu": "@Bảng ghi chép"}, {"t": "ghi chép", "k": "xanh-serif", "tu": "@ghi chép#2"}]}
+      ]},
+      {"loai": "man-hinh", "x": 60, "y": 680, "w": 960, "h": 549, "nguon": "vi-du.mp4", "khung": "cua-so", "huong": "duoi", "toc_do": 0.8, "lap": 4, "camera": [{"g": 0, "zoom": 1, "cx": 0.5, "cy": 0.5}, {"g": 6, "zoom": 1.05, "cx": 0.5, "cy": 0.5}]},
+      {"loai": "phu-de", "y": 1320, "tu": "@khi nào xong", "neo": "", "kieu": "sang", "nhan": "VÍ DỤ · BẢNG GHI CHÉP", "chu": ["Ai làm gì,", {"t": "khi nào xong", "k": "cam"}]}
+    ]},
+
+    {"id": "9-chon", "tu": "@Buổi họp tới", "den": 36, "nen": "kem", "chuyen": "quet", "lop": [
+      {"loai": "tieu-de", "y": 250, "h": 300, "dong": [
+        {"co": 76, "tu": [{"t": "Buổi họp tới:", "k": "nhe", "tu": "@Buổi họp tới"}]},
+        {"co": 84, "tu": [{"t": "thử", "k": "dam", "tu": "@thử cách mới"}, {"t": "cách mới", "k": "xanh-serif", "tu": "@cách mới", "h": "phong"}]}
+      ]},
+      {"loai": "so-do", "nut": [
+        {"id": "h", "x": 120, "y": 960, "w": 200, "h": 240, "bieu_tuong": "Calendar", "nen": "den", "nhan": "Họp tới", "khung_chon": true, "tu": "@họp tới", "neo": "họp"},
+        {"id": "moi", "x": 520, "y": 1000, "w": 420, "h": 130, "bieu_tuong": "Check", "nen": "xanh", "nhan": "Cách mới", "nhan_ben": "phai", "tu": "@cách mới"},
+        {"id": "cu", "x": 520, "y": 1360, "w": 420, "h": 130, "bieu_tuong": "Repeat", "nen": "trang", "nhan": "Cách cũ", "nhan_ben": "phai", "mo": 0.4, "tu": "@cách cũ"}
+      ], "noi": [
+        {"tu": "h", "den": "moi", "tu_giay": "@cách mới-0.2", "dai": 0.6, "mau": "#2F6BF0", "net": "lien"},
+        {"tu": "h", "den": "cu", "tu_giay": "@cách cũ-0.2", "dai": 0.6, "mau": "#A9A79F", "net": "dut", "cham": false}
+      ]}
+    ]}
+  ]
+}
