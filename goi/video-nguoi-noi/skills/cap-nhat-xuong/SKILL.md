@@ -1,11 +1,11 @@
 ---
 name: cap-nhat-xuong
-description: Cập nhật Xưởng Video AI lên bản mới nhất, luôn cho học viên xem trước và hỏi OK. Không có gì mới thì báo ngay; có mã mới thì thay mã, có cảnh/nhạc mới thì chỉ tải phần bổ sung và tự đặt đúng chỗ. Không bao giờ xóa video, ảnh, mẫu, cảnh riêng của học viên; tệp gốc học viên đã sửa được cất sao lưu. Dọn bộ cài cũ ngày 24/11 nếu học viên đồng ý. Dùng khi học viên gõ "/cap-nhat-xuong", "cập nhật xưởng", "cập nhật Xưởng Video AI", "xưởng có gì mới", "có bản mới chưa", "dọn bản cũ", "cài lại xưởng".
+description: Đồng bộ và cập nhật Xưởng Video AI lên bản mới nhất từ GitHub và kho tài nguyên R2, luôn cho học viên xem trước và hỏi OK. Không có gì mới thì báo ngay; có mã/skill mới thì thay mã, có cảnh/nhạc/tiếng mới thì chỉ tải phần bổ sung và tự đặt đúng chỗ. Không bao giờ xóa video, ảnh, mẫu, cảnh riêng của học viên; tệp gốc học viên đã sửa được cất sao lưu. Dọn bộ cài cũ ngày 24/11 nếu học viên đồng ý. Dùng khi học viên gõ "/cap-nhat-xuong", "đồng bộ tài nguyên video", "đồng bộ video", "đồng bộ xưởng", "cập nhật xưởng", "cập nhật Xưởng Video AI", "tải tài nguyên mới", "xưởng có gì mới", "có bản mới chưa", "dọn bản cũ", "cài lại xưởng".
 ---
 
-# Cập nhật Xưởng Video AI
+# Đồng bộ & Cập nhật Xưởng Video AI
 
-Học viên chỉ cần gõ lệnh này. Bạn (Claude) làm hết, báo lại bằng tiếng Việt dễ hiểu, ngắn. **Mọi thay đổi đều hỏi OK trước.**
+Học viên chỉ cần nhắn một câu (ví dụ **"đồng bộ tài nguyên video"** hoặc **`/cap-nhat-xuong`**). Bạn (AI — Claude hoặc Antigravity) làm hết, báo lại bằng tiếng Việt dễ hiểu, ngắn gọn. **Mọi thay đổi đều hỏi OK trước.**
 
 ## Lệnh cài (gọi tắt là LỆNH)
 
@@ -25,7 +25,7 @@ Chạy ngay trong thư mục bộ não, chạy nền và chờ xong, không ch�
    - Có `ĐÃ LÀ BẢN MỚI NHẤT` và không có mục "Bản cũ": báo một câu "Xưởng đang là bản mới nhất (bản …), không cần làm gì." Xong.
    - Có bản mới: kể ngắn cho học viên: bản đang có → bản mới, **có gì mới** (từng ý một dòng), sẽ tải khoảng bao nhiêu MB, tệp gốc nào học viên đã sửa sẽ được cất sao lưu, những gì giữ nguyên. Hỏi: **"Cập nhật nhé?"**
 3. Học viên OK → chạy LỆNH **không** có `XUONG_XEM`. Đọc kết quả:
-   - `ĐÃ CẬP NHẬT`: chép lại "Có gì mới" bằng lời dễ hiểu. Nhắc **đóng hẳn Claude rồi mở lại**.
+   - `ĐÃ CẬP NHẬT`: chép lại "Có gì mới" bằng lời dễ hiểu. Nhắc **đóng hẳn Claude / Antigravity (hoặc mở phiên mới)** để nạp đầy đủ skill mới.
    - Dòng `⚠`: giải thích ngắn, làm theo dòng đó; hỏi học viên trước khi xóa hay chuyển thứ gì.
    - Dòng `DỪNG`: làm đúng hướng dẫn trong đó (ví dụ ổ đầy: chỉ học viên dọn ổ). Không tự sửa tệp của xưởng.
 4. **Bản cũ 24/11** (khối `PHÁT HIỆN BẢN CŨ` hoặc mục "Bản cũ" trong xem trước): đọc danh sách cho học viên bằng lời dễ hiểu: video, ảnh, hồ sơ, cấu hình KOL của họ sẽ được **chép giữ vào xưởng mới và kiểm đủ trước**, phần còn lại của bản cũ vào **Thùng rác** (lấy lại được), giải phóng bao nhiêu GB; phần mềm đã cài giữ nguyên để dùng lại. Hỏi riêng: **"Dọn bản cũ nhé?"** OK thì chạy LỆNH với `XUONG_DON_BAN_CU=1` (cách đặt biến như `XUONG_XEM`). Báo lại các dòng `✔`; nhắc đóng và mở lại Claude. Không OK thì thôi, xưởng mới vẫn chạy.

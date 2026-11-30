@@ -4,7 +4,7 @@
 
 Học viên chưa có Bộ Não AI thì tạo trước bằng câu ở `docs/MUC_TIEU.md` mục 2, bước 1 (kho `ductuenam/bo-nao-ai-khoi-dong`).
 
-Mở Claude (thẻ Code, **This computer**) **đúng thư mục Bộ Não AI** đã cài ở buổi trước, dán nguyên đoạn sau:
+Mở **Claude** (thẻ Code, **This computer**) hoặc **Antigravity** **đúng thư mục Bộ Não AI** đã cài ở buổi trước, dán nguyên đoạn sau:
 
 ```
 Cài Xưởng Video AI vào bộ não này. Chạy đúng một lệnh theo máy của tôi, ngay trong thư mục đang mở, chờ chạy xong rồi báo kết quả bằng tiếng Việt dễ hiểu:
@@ -13,9 +13,9 @@ Cài Xưởng Video AI vào bộ não này. Chạy đúng một lệnh theo máy
 Lệnh chạy lâu (10–30 phút): chạy nền và chờ, đừng chạy lại giữa chừng. Nếu lệnh DỪNG thì đọc dòng DỪNG và làm đúng hướng dẫn trong đó. Có dòng ⚠ thì giải thích cho tôi và làm theo dòng đó (hỏi tôi trước khi xóa hay chuyển thứ gì).
 ```
 
-## Cập nhật (từ bản 0.2.6)
+## Đồng bộ & Cập nhật (từ bản 0.2.6, hỗ trợ cả Claude và Antigravity)
 
-Học viên mở Claude đúng thư mục bộ não, gõ **`/cap-nhat-xuong`** (hoặc dán lại câu trên). Không có gì mới: một dòng `✔ ĐÃ LÀ BẢN MỚI NHẤT`, không đụng gì. Có mới: thay mã, tài nguyên chỉ tải gói bổ sung (`PHIEN_BAN.json › goi_bo_sung`), báo "có gì mới" (`co_gi_moi`). Không mất video, mẫu, cảnh riêng.
+Học viên mở **Claude** hoặc **Antigravity** đúng thư mục Bộ Não AI, nhắn **"đồng bộ tài nguyên video"** hoặc gõ **`/cap-nhat-xuong`** (hoặc dán lại câu trên). Không có gì mới: một dòng `✔ ĐÃ LÀ BẢN MỚI NHẤT`, không đụng gì. Có mới: thay mã/skill (đồng bộ cả `.claude/skills/` lẫn `.agents/skills/` và `CLAUDE.md` + `AGENTS.md`), tài nguyên chỉ tải gói bổ sung (`PHIEN_BAN.json › goi_bo_sung`), báo "có gì mới" (`co_gi_moi`). Không mất video, mẫu, cảnh riêng.
 
 Biến môi trường (chỉ có hiệu lực trong lần chạy đó; skill `/cap-nhat-xuong` tự đặt):
 

@@ -30,7 +30,7 @@ os.environ.update(XUONG_NHA=str(NHA), XUONG_THU_RAC=str(RAC))
 for k in ('XUONG_XEM', 'XUONG_DON_BAN_CU', 'XUONG_CAI_LAI', 'XUONG_THU_O_TRONG'):
     os.environ.pop(k, None)
 for d in ('cai', 'cong-cu', 'goi', 'xuong-mau', 'third_party'):
-    shutil.copytree(KHO / d, R / d, ignore=shutil.ignore_patterns('__pycache__'))
+    shutil.copytree(KHO / d, R / d, ignore=shutil.ignore_patterns('__pycache__', 'node_modules'))
 shutil.copy2(KHO / 'PHIEN_BAN.json', R / 'PHIEN_BAN.json')
 BC_THAT = KHO / '_kho-nang' / 'ban-chuan' / 'tai-nguyen'
 BC = KN / 'ban-chuan' / 'tai-nguyen'
@@ -142,6 +142,10 @@ def chay(**bien):
 rc, out = chay()
 X = cx.xuong_da_cai(B)
 kiem(rc == 0 and X and 'Tải gói kho-canh-nhe' in out, 'T1 cài mới: tải gói đủ, xưởng sẵn sàng')
+kiem((B / '.agents' / 'skills' / 'cap-nhat-xuong' / 'SKILL.md').is_file()
+     and (B / 'AGENTS.md').is_file()
+     and 'đồng bộ tài nguyên video' in (B / 'AGENTS.md').read_text(encoding='utf-8'),
+     'T1 Antigravity: đồng bộ đủ .agents/skills/ và AGENTS.md')
 kiem((X / '.dau-van-tay.json').is_file(), 'T3 chuẩn bị: bộ cài ghi dấu vân tay tệp đã cài')
 rc, out = chay()
 kiem('ĐÃ LÀ BẢN MỚI NHẤT' in out and 'Kiểm máy' not in out, 'T2 không có gì mới: báo một dòng, không chạy bước nào')
@@ -202,7 +206,8 @@ ma = {r['ma'] for r in doc(X / 'tai-nguyen' / 'canh' / 'chi-muc.csv')[1]}
 kiem({'HV0001', 'HV0002', canh3['ma']} <= ma, 'T6 dòng học viên còn (cả dòng quên ghi nhãn), có dòng cảnh mới')
 cat = list((X / '.sao-luu').rglob('video-ngan-nguoi-noi/SKILL.md'))
 kiem(cat and 'màu hồng' in cat[0].read_text(encoding='utf-8'), 'T3 skill gốc học viên đã sửa: bản sửa được cất vào .sao-luu')
-kiem('sửa của bản 0.9.1' in sk.read_text(encoding='utf-8'), 'T3 skill gốc đã lên bản mới')
+kiem('sửa của bản 0.9.1' in sk.read_text(encoding='utf-8'), 'T3 skill gốc đã lên bản mới (Claude)')
+kiem('sửa của bản 0.9.1' in (B / '.agents' / 'skills' / 'video-ngan-nguoi-noi' / 'SKILL.md').read_text(encoding='utf-8'), 'T3 skill gốc đã lên bản mới (Antigravity)')
 kiem((B / '.claude' / 'skills' / 'video-ngan-nguoi-noi' / 'ghi-chu-rieng.md').exists(), 'T7 tệp học viên tự thêm trong skill còn nguyên')
 kiem('ĐÃ CẬP NHẬT 0.9.0 → 0.9.1' in out and 'Dòng thử có gì mới' in out, 'in "Có gì mới" đúng bản')
 kiem((B / '01_THUONG_HIEU' / 'ho-so.md').read_text(encoding='utf-8') == 'Hồ sơ của học viên', 'ngăn khác của bộ não không bị đụng')

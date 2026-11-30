@@ -493,14 +493,14 @@ def khoi_claude(xuong: Path, cfg: dict):
     py = cfg['python']
     return f"""## Xưởng Video AI (bộ cài ghi, cập nhật sẽ thay khối này)
 
-- Mọi việc làm video: đọc `{xuong.name}/CHI_MUC_XUONG.md` trước tiên, rồi dùng đúng skill đã cài trong `.claude/skills/`.
+- Mọi việc làm video: đọc `{xuong.name}/CHI_MUC_XUONG.md` trước tiên, rồi dùng đúng skill đã cài trong `.claude/skills/` (hoặc `.agents/skills/` trên Antigravity/Codex).
 - Chọn cảnh, nhạc, tiếng hiệu ứng qua `{xuong.name}/tai-nguyen/<canh|nhac|am>/CHI_MUC.md`; xem ảnh `tai-nguyen/canh/xem-truoc/<mã>.jpg` khi cần nhìn. Không mở lần lượt từng video, không đọc lướt thư mục phần mềm của xưởng.
 - Lời trong video lấy từ ngăn 01–05 của bộ não (xem `{xuong.name}/BAN_DO_BO_NAO.md`). Không bịa; thiếu thì hỏi.
 - Trước việc cần tài khoản, khóa hay máy mạnh: kiểm theo `{xuong.name}/CHUAN_BI_THEM.md`. Đủ thì làm luôn theo ý người dùng; thiếu thì báo cần chuẩn bị gì, có tốn phí không, và đề xuất cách làm được ngay với thứ đang có.
 - Chạy script của skill xưởng bằng Python riêng của xưởng: `"{py}"` (ví dụ `"{py}" -X utf8 .claude/skills/video-ngan-nguoi-noi/scripts/bni.py ...`). FFmpeg và Node của xưởng ghi trong `.claude/xuong-video.json` mục `bin`.
 - Mỗi video một thư mục `{xuong.name}/du-an/<ngày>_<tên>/`; thành phẩm chép ra `{xuong.name}/thanh-pham/`.
 - Thứ có chữ `cua-toi` hoặc dòng `chu=hoc-vien` là của người dùng: không xóa, không ghi đè. Muốn đổi cách làm thì ghi vào `{xuong.name}/mau-cua-toi/`, không sửa skill gốc.
-- Cập nhật xưởng: dán lại câu lệnh cài (trong `{xuong.name}/CHI_MUC_XUONG.md` cuối tệp)."""
+- Đồng bộ / cập nhật xưởng: khi người dùng nhắn "đồng bộ tài nguyên video", "đồng bộ video", "cập nhật xưởng", "cập nhật Xưởng Video AI" hoặc "/cap-nhat-xuong" → chạy ngay skill `cap-nhat-xuong` (tự xem trước bản mới từ GitHub/R2, hỏi OK rồi cập nhật, giữ nguyên dữ liệu học viên; lệnh cài dự phòng nằm ở cuối `{xuong.name}/CHI_MUC_XUONG.md`)."""
 
 
 def dung_thu(xuong: Path, may: Path):
@@ -545,8 +545,11 @@ def main():
     ban_cu = cu.get('ngay_cai') and cu.get('phien_ban')
     cfg0 = bo_nao / '.claude' / 'xuong-video.json'
     try:
-        con_nguyen = Path(json.loads(cfg0.read_text(encoding='utf-8'))['python']).exists() and \
-            (bo_nao / '.claude' / 'skills' / 'video-ngan-nguoi-noi' / 'SKILL.md').exists()
+        con_nguyen = (
+            Path(json.loads(cfg0.read_text(encoding='utf-8'))['python']).exists()
+            and (bo_nao / '.claude' / 'skills' / 'video-ngan-nguoi-noi' / 'SKILL.md').exists()
+            and (bo_nao / '.agents' / 'skills' / 'cap-nhat-xuong' / 'SKILL.md').exists()
+        )
     except Exception:
         con_nguyen = False
     vet = an_toan.do_ban_cu(bo_nao, nguon)
@@ -603,12 +606,14 @@ def main():
 
     buoc('6/7 Skill, agent, mô hình nghe lời')
     claude = bo_nao / '.claude'
+    agents_dir = bo_nao / '.agents'
     goi_da, da_chep = [], []
     dk_skill = {}
     for gj in sorted((nguon / 'goi').glob('*/goi.json')):
         g = json.loads(gj.read_text(encoding='utf-8'))
         for s in g.get('skills', []):
             sl.chep_thu_muc(gj.parent / 'skills' / s, claude / 'skills' / s)
+            sl.chep_thu_muc(gj.parent / 'skills' / s, agents_dir / 'skills' / s)
             da_chep.append(s)
             dk = g.get('dieu_kien_theo_skill', {})
             if dk.get(s) or dk.get('*'):
@@ -616,7 +621,7 @@ def main():
         for f in sorted((gj.parent / 'agents').glob('*.md')):
             sl.chep(f, claude / 'agents' / f.name)
         goi_da.append(g['ma'])
-        print(f'✔ gói {g["ma"]}: {len(g.get("skills", []))} skill, {len(list((gj.parent / "agents").glob("*.md")))} agent')
+        print(f'✔ gói {g["ma"]}: {len(g.get("skills", []))} skill (Claude + Antigravity), {len(list((gj.parent / "agents").glob("*.md")))} agent')
     sl.ghi()
     if sl.hv_sua:
         cb(f'Anh/chị đã sửa {len(sl.hv_sua)} tệp gốc của xưởng ({", ".join(sl.hv_sua[:3])}{"..." if len(sl.hv_sua) > 3 else ""}). '
@@ -643,7 +648,9 @@ def main():
                'whisper': wm, 'goi_da_cai': goi_da, 'dieu_kien_theo_skill': dk_skill, 'dieu_kien': dk,
                'ngay_cai': time.strftime('%Y-%m-%d %H:%M')})
     (xuong / 'xuong.json').write_text(json.dumps(xj, ensure_ascii=False, indent=2), encoding='utf-8')
-    thay_khoi(bo_nao / 'CLAUDE.md', khoi_claude(xuong, cfg))
+    khoi = khoi_claude(xuong, cfg)
+    thay_khoi(bo_nao / 'CLAUDE.md', khoi)
+    thay_khoi(bo_nao / 'AGENTS.md', khoi)
     thay_khoi(bo_nao / 'INDEX.md', f'- `{xuong.name}/` — Xưởng Video AI: làm video bằng một câu nói. Đọc `{xuong.name}/CHI_MUC_XUONG.md` trước.')
     ok = dung_thu(xuong, may)
 
@@ -665,7 +672,7 @@ def main():
         for d in co_gi_moi(pb, ban_cu):
             print(f'  - {d}')
     rc = bao_ban_cu(vet, don, xuong, nguon)
-    print('\nĐÓNG HẲN Claude rồi mở lại đúng thư mục bộ não để Claude nhận skill và agent mới.')
+    print('\nĐÓNG HẲN Claude / Antigravity rồi mở lại đúng thư mục bộ não để nhận đủ skill và agent mới.')
     print('Thử ngay: "Dựng video giới thiệu bản thân cho tôi theo cấu trúc BNI".')
     return 2 if not ok else rc
 
@@ -725,6 +732,7 @@ def xem_truoc(pb, cu, ban_cu, moi_nhat, bo_nao, x0, nguon, vet, goi=None):
                 g = json.loads(gj.read_text(encoding='utf-8'))
                 for s in g.get('skills', []):
                     sl.chep_thu_muc(gj.parent / 'skills' / s, bo_nao / '.claude' / 'skills' / s)
+                    sl.chep_thu_muc(gj.parent / 'skills' / s, bo_nao / '.agents' / 'skills' / s)
                 for f in sorted((gj.parent / 'agents').glob('*.md')):
                     sl.chep(f, bo_nao / '.claude' / 'agents' / f.name)
             if sl.hv_sua:

@@ -1,7 +1,7 @@
 ---
-status: draft
-version: 0.1.0
-updated: 2026-11-25
+status: current
+version: 1.0.0
+updated: 2026-11-30
 ---
 
 # LƯU TRỮ VÀ PHÁT HÀNH
@@ -38,7 +38,7 @@ updated: 2026-11-25
 ## 4. Việc Founder phải tự làm (Claude không làm thay)
 
 - Tạo bucket R2, gắn tên miền, bật đọc công khai cho bucket đó.
-- Tạo khóa R2 (API token) và tự gõ vào `cong-cu/tai_len_r2.py`. Claude không nhập khóa thay.
+- Tạo khóa R2 (API token) và lưu vào két KeePassXC (`D:\ZAIOS_VAULT\zaios.kdbx`, dự án `xuong-video-ai`); khi đẩy lên chạy qua `secrets run xuong-video-ai` (AI không thấy khóa).
 - Quyết định có giữ 3 bài nhạc Pixabay hay thay bằng nhạc CC0.
 - Kho GitHub `ductuenam/xuong-video-ai` tạo ngày 25/11/2026, nay đã **công khai** (bộ cài tải mã từ đây, không cần tài khoản). Không đưa khóa, nhạc, video vào kho mã.
 

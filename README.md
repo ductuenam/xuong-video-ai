@@ -1,14 +1,15 @@
 # Xưởng Video AI
 
-Kho chuẩn của bộ làm video cài vào **Bộ Não AI** của học viên bằng **một câu lệnh**. Trạng thái: mã **0.2.9** (0.2.9: kho 31 nhạc, 47 tiếng, BNI bỏ câu dịch máy móc, dựng theo bộ nhớ còn trống; 0.2.7: cập nhật xem trước + sao lưu tệp học viên sửa + dọn bộ cài cũ 24/11; 0.2.8: nhạc tự khớp video, tiếng khớp điểm nhấn, học viên tự thêm nhạc/tiếng đúng chuẩn; bộ cài Windows đã thử thật từ GitHub trên bộ não mới tinh 25/11; skill BNI bản 2.2: khung 5 nhịp không cứng, bài 30 hoặc 60 giây, ảnh riêng từng bài, giọng tự quay, chặn lời hứa ngành có quy định; cập nhật nhanh `/cap-nhat-xuong` chỉ tải phần bổ sung; Mac chưa thử trên máy thật); tài nguyên **v2** (226 cảnh, 31 nhạc, 47 tiếng) trên Cloudflare R2.
+Kho chuẩn của bộ làm video cài vào **Bộ Não AI** của học viên bằng **một câu lệnh**. Trạng thái: mã **0.2.10** (0.2.10: hỗ trợ song song Claude + Antigravity, nhắn "đồng bộ tài nguyên video" tự kiểm & cập nhật; 0.2.9: kho 31 nhạc, 47 tiếng, BNI bỏ câu dịch máy móc, dựng theo bộ nhớ còn trống; 0.2.7: cập nhật xem trước + sao lưu tệp học viên sửa + dọn bộ cài cũ 24/11; 0.2.8: nhạc tự khớp video, tiếng khớp điểm nhấn, học viên tự thêm nhạc/tiếng đúng chuẩn; bộ cài Windows đã thử thật từ GitHub trên bộ não mới tinh 25/11; skill BNI bản 2.2: khung 5 nhịp không cứng, bài 30 hoặc 60 giây, ảnh riêng từng bài, giọng tự quay, chặn lời hứa ngành có quy định; cập nhật nhanh `/cap-nhat-xuong` chỉ tải phần bổ sung; Mac chưa thử trên máy thật); tài nguyên **v2** (226 cảnh, 31 nhạc, 47 tiếng) trên Cloudflare R2.
 
-## Cài (học viên)
+## Cài & Đồng bộ (học viên — hỗ trợ cả Claude và Antigravity)
 
-Mở Claude **đúng thư mục Bộ Não AI**, dán câu trong [cai/README.md](cai/README.md). Dán lại = cập nhật, không mất đồ của mình.
+Mở **Claude** hoặc **Antigravity** **đúng thư mục Bộ Não AI**, dán câu trong [cai/README.md](cai/README.md). Lần sau khi có bản mới, học viên chỉ cần nhắn **"đồng bộ tài nguyên video"** hoặc gõ `/cap-nhat-xuong` (không mất đồ riêng).
 
 ## Đọc theo thứ tự
 
-0. **[docs/BAN_DO_KHO.md](docs/BAN_DO_KHO.md) — đọc trước tiên**: mọi thứ nằm ở đâu, Founder nói gì thì làm gì, quy trình bổ sung, luật phiên bản, cách làm việc.
+0. **[docs/QUY_TRINH_DONG_BO_VA_PHAT_HANH.md](docs/QUY_TRINH_DONG_BO_VA_PHAT_HANH.md) — Runbook 1 trang**: quy trình đồng bộ skill/hướng dẫn/tài nguyên lên GitHub & R2, cổng kiểm bắt buộc và mẫu tin nhắn gửi lớp.
+0a. **[docs/BAN_DO_KHO.md](docs/BAN_DO_KHO.md) — đọc trước tiên**: mọi thứ nằm ở đâu, Founder nói gì thì làm gì, quy trình bổ sung, luật phiên bản, cách làm việc.
 0b. **[docs/MUC_TIEU.md](docs/MUC_TIEU.md)**: mục tiêu, hành trình học viên, thước đo, thứ tự ưu tiên.
 1. [docs/KIEN_TRUC.md](docs/KIEN_TRUC.md) — mục tiêu, bộ skill cài đủ một lần + cổng sẵn sàng, bộ não sau khi cài, cách học viên tự mở rộng, việc phải sửa.
 2. [docs/QUY_CHUAN_MO_RONG.md](docs/QUY_CHUAN_MO_RONG.md) — sổ đăng ký, bốn tầng đọc của AI, bản đồ bộ não, khuôn tài nguyên chung, gói năng lực, luật cập nhật.

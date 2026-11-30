@@ -29,7 +29,7 @@ Thay `npm run dev` bằng lệnh cần chạy. Lệnh tự chạy trong `workspa
 
 Dành cho AI phát triển kho này (Claude Code, Antigravity, Codex). Đây **không** phải luật cho máy học viên; luật trên máy học viên nằm trong `xuong-mau/08_XUONG_VIDEO/CHI_MUC_XUONG.md` và mục bộ cài ghi vào `CLAUDE.md` của bộ não.
 
-1. Đọc `docs/BAN_DO_KHO.md` **trước tiên** (mọi thứ ở đâu, quy trình bổ sung kho, cách làm việc với Founder), rồi `docs/KIEN_TRUC.md` trước khi sửa gì. Mở đầu mọi việc về kho bằng `python -I -X utf8 cong-cu/kiem_kho.py`.
+1. Đọc `docs/BAN_DO_KHO.md` **trước tiên** (mọi thứ ở đâu, quy trình bổ sung kho, cách làm việc với Founder). Khi Founder yêu cầu **cập nhật skill, hướng dẫn, tài nguyên hoặc đồng bộ lên GitHub/R2 cho học viên**, làm theo đúng Runbook 1 trang ở **`docs/QUY_TRINH_DONG_BO_VA_PHAT_HANH.md`**. Mở đầu mọi việc về kho bằng `python -I -X utf8 cong-cu/kiem_kho.py`.
 2. Không đưa video, nhạc, khóa API, cấu hình thật vào kho (xem `.gitignore`). Video và nhạc ở `_kho-nang\` (ổ E) và R2.
 3. Không ghi đè thứ của học viên: mọi đường dẫn có `cua-toi` hoặc dòng `chu=hoc-vien` là bất khả xâm phạm khi cập nhật.
 4. Thử bộ cài chỉ trên bộ não giả trong `%TEMP%\zaios_<phiếu>\`, không chạy trên `E:\Nam-Nao2` hay bộ não thật.
