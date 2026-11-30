@@ -23,6 +23,28 @@ owner: Founder Đức Tuệ Nam
 
 ---
 
+## 0b. Quy chuẩn Đúc kết & Lưu Skill Video Mới (Áp dụng cho mọi AI)
+
+Khi Founder giao nhiệm vụ **đưa một thể loại video / bộ skill mới vào kho**, mọi AI phải tuân thủ đủ **5 nguyên tắc vàng** sau (đã kiểm chứng thực tế qua gói `video-gioi-thieu-va-chia-se` bản `0.2.12`):
+
+1. **Một kho chuẩn · Tách nhánh sạch từ `origin/main`:**
+   - Luôn tạo nhánh mới từ `origin/main` mới nhất (không phát triển đè lên nhánh đang có gói thử nghiệm dở).
+   - Vì `cai_xuong.py` tự quét mọi `goi/*/goi.json`, chỉ đưa vào `goi/` những gói đã sạch và sẵn sàng phát hành.
+2. **Chỉ bổ sung cái mới — KHÔNG trùng lặp, KHÔNG ghi đè đồ cũ:**
+   - Rà kỹ `goi/` đang có trước khi tạo mới. Skill cũ (`video-ngan-nguoi-noi`, `ab-edit`, `kol-ai`), bộ dựng Remotion/FFmpeg/Whisper và kho cảnh/nhạc/tiếng sẵn có → **tận dụng lại, tuyệt đối không tạo bản sao trùng lặp và không sửa làm hỏng luồng cũ**.
+   - Nếu có mã dựng mới, đặt trong thư mục con riêng để không ghi đè `engine/src` của skill cũ. Khai báo câu kích hoạt tách bạch trong `description` của `SKILL.md` để không gọi nhầm skill cũ.
+3. **Nhẹ máy học viên & chạy đồng đều cả Claude + Antigravity:**
+   - **Không thêm thư viện nặng hay `node_modules` vào `goi/`** (như `mediapipe`, `BiRefNet`, `lucide-react`...); đọc đường dẫn phần mềm từ `.claude/xuong-video.json` và dữ liệu học viên từ `BAN_DO_BO_NAO.md`.
+   - Vì Antigravity chỉ đọc `.agents/skills/` (không đọc `.claude/agents/`), ưu tiên để `"agents": []` và đưa hướng dẫn tự chấm điểm vào `references/cham-diem.md` ngay trong skill để cả Claude lẫn Antigravity dùng giống nhau.
+   - Luôn dọn rác tạm `%TEMP%\video-ngan\` trong `finally` (theo mẫu `tam_rieng()`), không dùng thuật ngữ lập trình khi nói chuyện với học viên.
+4. **Chuẩn lưu Video Mẫu Tham Chiếu (`VMxxxx`) — Đảm bảo chất lượng mà vẫn bảo mật & nhẹ kho:**
+   - **Bản gốc nội bộ (ổ E, KHÔNG lên GitHub):** Lưu video mẫu đã duyệt + tệp dự án gốc vào `_kho-nang/video-mau/VM<số-4-chữ-số>_<slug>/` (ví dụ `VM0001_gioi-thieu-giu-loi-that/`, `VM0002_chia-se-do-hoa-chuyen-dong/`). Tuyệt đối không đưa `.mp4`, giọng hay hình thật của Founder lên GitHub hay gói học viên.
+   - **Bảng đối chiếu chuẩn (đi cùng skill lên GitHub):** Viết tệp `references/doi-chieu-VM<số>.md` trong thư mục skill, mô tả rõ các mốc chất lượng (nhịp cắt, màu, cỡ chữ, vị trí `y` phụ đề, độ lớn nhạc, tiếng động, LUFS...) để AI trên máy học viên dựng đạt chuẩn mà không cần file video gốc.
+5. **Tài nguyên nặng mới (nếu có):**
+   - Nếu skill mới cần thêm cảnh, nhạc nền hoặc tiếng hiệu ứng mà kho chưa có → thả vào `_kho-nang/nguon-moi/<canh|nhac|am>/` và đi theo **Kịch bản B** bên dưới (chỉ bổ sung nối tiếp, không lặp mã cũ).
+
+---
+
 ## 1. Chọn đúng Kịch bản đồng bộ
 
 ### Kịch bản A — Thêm / Sửa Skill, Agent, Hướng dẫn hoặc Nhãn (`chi-muc.csv`) *(Chỉ đẩy GitHub, không đụng R2)*
