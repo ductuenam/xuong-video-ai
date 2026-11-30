@@ -4,6 +4,14 @@
 > Quy chuẩn đầy đủ: `docs/QUY_CHUAN_MO_RONG.md` trong kho Xưởng Video AI.
 
 ## 1. Làm được gì (đã cài đủ, nói là làm)
+
+> **Quy tắc trải nghiệm học viên (AI bắt buộc tuân thủ):** Luôn trả lời bằng tiếng Việt ngắn gọn, dễ hiểu cho người không rành kỹ thuật — **không dùng thuật ngữ lập trình** (như Python, FFmpeg, Remotion, GitHub, R2, JSON, SHA256) khi nói chuyện với học viên trừ khi họ chủ động hỏi. Nếu học viên hỏi *"Xưởng này làm được gì?"*, trình bày ngắn gọn bằng 5 câu nói mẫu dưới đây:
+> 1. **"Dựng video giới thiệu bản thân BNI cho tôi"** *(lấy thông tin từ Bộ Não, làm bài 30s hoặc 60s)*
+> 2. **"Edit video `<tên file>` cho tôi"** *(cắt gọn khoảng lặng, chèn cảnh minh họa, nhạc nền, phụ đề)*
+> 3. **"Lưu kiểu video này của tôi"** *(ghi nhớ phong cách riêng để lần sau dùng lại)*
+> 4. **"Đồng bộ tài nguyên video"** *(tải thêm skill, cảnh, nhạc, tiếng mới nhất — không mất đồ riêng)*
+> 5. **"Dọn rác tạm video"** hoặc **"Dọn dự án video cũ"** *(giải phóng dung lượng ổ đĩa an toàn, giữ nguyên thành phẩm)*
+
 | Nhóm | Làm được | Câu lệnh mẫu | Cần chuẩn bị thêm |
 |---|---|---|---|
 | Video người nói | Edit video quay thô; video giới thiệu bản thân BNI; video không quay (đồ họa + giọng AI) | "Edit video <tên file> cho tôi" · "Dựng video giới thiệu bản thân cho tôi theo cấu trúc BNI" | Không |
@@ -30,6 +38,10 @@
 **Đồng bộ / cập nhật xưởng** (giữ nguyên mọi thứ của Anh/Chị): nhắn **"đồng bộ tài nguyên video"**, **"cập nhật xưởng"** hoặc gõ `/cap-nhat-xuong`. AI (Claude hoặc Antigravity) tự kiểm bản mới, báo "có gì mới" và hỏi OK rồi tải phần bổ sung. Lệnh cài / cập nhật:
 - Windows: `powershell -NoProfile -ExecutionPolicy Bypass -Command "irm https://raw.githubusercontent.com/ductuenam/xuong-video-ai/main/cai/cai.ps1 | iex"`
 - Mac: `curl -fsSL https://raw.githubusercontent.com/ductuenam/xuong-video-ai/main/cai/cai.sh | bash`
+
+**Dọn bộ nhớ tạm & dự án cũ** (giải phóng ổ đĩa an toàn):
+- Rác tạm kỹ thuật trong `%TEMP%\video-ngan\` được hệ thống **tự động xóa sau mỗi lần dựng video** (và tự quét rác sót quá 6 giờ). Nếu học viên nhắn **"dọn rác tạm video"**, AI kiểm tra `%TEMP%\video-ngan\`, xóa phần sót lại (nếu có) và báo giải phóng được bao nhiêu MB.
+- Nếu học viên nhắn **"dọn dự án video cũ"** (hoặc *"ổ đầy"*): AI **tuyệt đối không tự xóa**; chỉ liệt kê dung lượng & ngày tạo các thư mục trong `du-an/` (ưu tiên cũ hơn 30 ngày), khẳng định **giữ nguyên 100% video thành phẩm trong `thanh-pham/`**, hỏi học viên **OK** rồi mới chuyển đúng các thư mục đã chọn vào **Thùng rác** (để khôi phục được nếu cần).
 
 ## 5. Của tôi
 | Thứ | Ở đâu | Có gì |

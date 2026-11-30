@@ -1,6 +1,6 @@
 ---
 name: cap-nhat-xuong
-description: Đồng bộ và cập nhật Xưởng Video AI lên bản mới nhất từ GitHub và kho tài nguyên R2, luôn cho học viên xem trước và hỏi OK. Không có gì mới thì báo ngay; có mã/skill mới thì thay mã, có cảnh/nhạc/tiếng mới thì chỉ tải phần bổ sung và tự đặt đúng chỗ. Không bao giờ xóa video, ảnh, mẫu, cảnh riêng của học viên; tệp gốc học viên đã sửa được cất sao lưu. Dọn bộ cài cũ ngày 24/11 nếu học viên đồng ý. Dùng khi học viên gõ "/cap-nhat-xuong", "đồng bộ tài nguyên video", "đồng bộ video", "đồng bộ xưởng", "cập nhật xưởng", "cập nhật Xưởng Video AI", "tải tài nguyên mới", "xưởng có gì mới", "có bản mới chưa", "dọn bản cũ", "cài lại xưởng".
+description: Đồng bộ, cập nhật Xưởng Video AI lên bản mới nhất và dọn rác tạm / dự án video cũ an toàn, luôn cho học viên xem trước và hỏi OK. Không có gì mới thì báo ngay; có mã/skill mới thì thay mã, có cảnh/nhạc/tiếng mới thì chỉ tải phần bổ sung và tự đặt đúng chỗ. Không bao giờ xóa video, ảnh, mẫu, cảnh riêng của học viên; tệp gốc học viên đã sửa được cất sao lưu. Dọn bộ cài cũ ngày 24/11 hoặc dọn dự án cũ vào Thùng rác nếu học viên đồng ý. Dùng khi học viên gõ "/cap-nhat-xuong", "đồng bộ tài nguyên video", "đồng bộ video", "đồng bộ xưởng", "cập nhật xưởng", "cập nhật Xưởng Video AI", "tải tài nguyên mới", "xưởng có gì mới", "có bản mới chưa", "dọn bản cũ", "cài lại xưởng", "dọn rác tạm video", "dọn dự án video cũ", "giải phóng ổ đĩa video".
 ---
 
 # Đồng bộ & Cập nhật Xưởng Video AI
@@ -30,6 +30,8 @@ Chạy ngay trong thư mục bộ não, chạy nền và chờ xong, không ch�
    - Dòng `DỪNG`: làm đúng hướng dẫn trong đó (ví dụ ổ đầy: chỉ học viên dọn ổ). Không tự sửa tệp của xưởng.
 4. **Bản cũ 24/11** (khối `PHÁT HIỆN BẢN CŨ` hoặc mục "Bản cũ" trong xem trước): đọc danh sách cho học viên bằng lời dễ hiểu: video, ảnh, hồ sơ, cấu hình KOL của họ sẽ được **chép giữ vào xưởng mới và kiểm đủ trước**, phần còn lại của bản cũ vào **Thùng rác** (lấy lại được), giải phóng bao nhiêu GB; phần mềm đã cài giữ nguyên để dùng lại. Hỏi riêng: **"Dọn bản cũ nhé?"** OK thì chạy LỆNH với `XUONG_DON_BAN_CU=1` (cách đặt biến như `XUONG_XEM`). Báo lại các dòng `✔`; nhắc đóng và mở lại Claude. Không OK thì thôi, xưởng mới vẫn chạy.
 5. Học viên nói **"cài lại xưởng"** (xưởng hỏng): xem trước như bước 2, OK thì chạy LỆNH với `XUONG_CAI_LAI=1` (chạy đủ các bước sửa máy, vẫn giữ đồ học viên, không tải lại tài nguyên đã có).
+6. Học viên nói **"dọn rác tạm video"**: kiểm tra thư mục tạm `%TEMP%\video-ngan\` (Windows) hoặc `/tmp/video-ngan/` (Mac) — chỉ xóa phần sót lại trong đúng thư mục `video-ngan` (không đụng phần mềm khác) rồi báo gọn đã giải phóng bao nhiêu MB.
+7. Học viên nói **"dọn dự án video cũ"** (hoặc *"ổ đầy"*): liệt kê các thư mục trong `<Xưởng>/du-an/` kèm ngày tạo và dung lượng (gợi ý các thư mục cũ hơn 30 ngày), khẳng định **giữ nguyên 100% video thành phẩm trong `<Xưởng>/thanh-pham/`**, hỏi học viên chọn & xác nhận **OK** rồi mới **chuyển vào Thùng rác** (tuyệt đối không xóa vĩnh viễn).
 
 ## Luật
 

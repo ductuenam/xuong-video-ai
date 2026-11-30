@@ -1,6 +1,6 @@
 {
   "ten": "xuong-video-ai",
-  "phien_ban": "0.2.10",
+  "phien_ban": "0.2.11",
   "co_gi_moi": {
     "_ghi_chu": "Mỗi bản mới thêm một dòng, tiếng Việt dễ hiểu cho học viên; bộ cài in các dòng mới hơn bản học viên đang có.",
     "0.2.3": "Video giới thiệu bản thân BNI bản mới: lời viết riêng cho từng người, làm được bài 30 hoặc 60 giây, dùng ảnh riêng từng bài, tự thu giọng mình được.",
@@ -24,6 +24,10 @@
     "0.2.10": [
       "Hỗ trợ song song cả Claude và Antigravity: bộ cài tự đồng bộ skill vào cả .claude/skills/ lẫn .agents/skills/ và cập nhật cả CLAUDE.md lẫn AGENTS.md.",
       "Đồng bộ tự nhiên hơn: chỉ cần nhắn \"đồng bộ tài nguyên video\" (hoặc /cap-nhat-xuong) trên Claude hay Antigravity là máy tự kiểm bản mới, hỏi OK và tải phần bổ sung."
+    ],
+    "0.2.11": [
+      "Trải nghiệm dễ dùng hơn cho người mới: AI luôn nói tiếng Việt dễ hiểu (không dùng thuật ngữ lập trình) và gợi ý sẵn 5 câu nói hay dùng nhất.",
+      "Thêm lệnh giải phóng ổ đĩa an toàn: nhắn \"dọn rác tạm video\" (xóa rác tạm %TEMP% sót lại) hoặc \"dọn dự án video cũ\" (cho xem trước, hỏi OK, chuyển vào Thùng rác và giữ nguyên 100% thành phẩm)."
     ]
   },
   "phien_ban_tai_nguyen": "v2",
