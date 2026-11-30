@@ -5,18 +5,21 @@
 
 ## 1. Làm được gì (đã cài đủ, nói là làm)
 
-> **Quy tắc trải nghiệm học viên (AI bắt buộc tuân thủ):** Luôn trả lời bằng tiếng Việt ngắn gọn, dễ hiểu cho người không rành kỹ thuật — **không dùng thuật ngữ lập trình** (như Python, FFmpeg, Remotion, GitHub, R2, JSON, SHA256) khi nói chuyện với học viên trừ khi họ chủ động hỏi. Nếu học viên hỏi *"Xưởng này làm được gì?"*, trình bày ngắn gọn bằng 5 câu nói mẫu dưới đây:
+> **Quy tắc trải nghiệm học viên (AI bắt buộc tuân thủ):** Luôn trả lời bằng tiếng Việt ngắn gọn, dễ hiểu cho người không rành kỹ thuật — **không dùng thuật ngữ lập trình** (như Python, FFmpeg, Remotion, GitHub, R2, JSON, SHA256) khi nói chuyện với học viên trừ khi họ chủ động hỏi. Nếu học viên hỏi *"Xưởng này làm được gì?"*, trình bày ngắn gọn bằng 7 câu nói mẫu dưới đây:
 > 1. **"Dựng video giới thiệu bản thân BNI cho tôi"** *(lấy thông tin từ Bộ Não, làm bài 30s hoặc 60s)*
 > 2. **"Edit video `<tên file>` cho tôi"** *(cắt gọn khoảng lặng, chèn cảnh minh họa, nhạc nền, phụ đề)*
 > 3. **"Lưu kiểu video này của tôi"** *(ghi nhớ phong cách riêng để lần sau dùng lại)*
 > 4. **"Đồng bộ tài nguyên video"** *(tải thêm skill, cảnh, nhạc, tiếng mới nhất — không mất đồ riêng)*
 > 5. **"Dọn rác tạm video"** hoặc **"Dọn dự án video cũ"** *(giải phóng dung lượng ổ đĩa an toàn, giữ nguyên thành phẩm)*
+> 6. **"Edit video giới thiệu bản thân tôi tự quay"** *(giữ nguyên lời thật, thêm chữ nhấn, ảnh thật, nhạc nhẹ)*
+> 7. **"Làm video chia sẻ kiến thức về `<chủ đề>`"** *(không cần quay người, có giọng đọc và sơ đồ minh họa)*
 
 | Nhóm | Làm được | Câu lệnh mẫu | Cần chuẩn bị thêm |
 |---|---|---|---|
 | Video người nói | Edit video quay thô; video giới thiệu bản thân BNI; video không quay (đồ họa + giọng AI) | "Edit video <tên file> cho tôi" · "Dựng video giới thiệu bản thân cho tôi theo cấu trúc BNI" | Không |
 | Cắt ghép, quảng cáo | Cắt livestream thành clip ngắn; biến thể quảng cáo đổi hook; dựng quảng cáo duyệt từng bước; đồ họa HyperFrames; ảnh bìa | "Cắt livestream <tên file> thành các clip ngắn" · "Làm ảnh bìa cho video vừa dựng" | Ảnh bìa vẽ AI: khóa Google Vertex |
 | KOL AI và bán hàng | KOL AI bán quần áo, lookbook, mặc thử, review nghỉ dưỡng; video cây cảnh | "Làm video KOL bán mẫu áo này cho tôi <link Shopee>" | Tài khoản Muse + Claude in Chrome |
+| Giữ lời thật, chia sẻ kiến thức | Video tự quay giữ nguyên lời thật (`edit-video-loi-that`); video kiến thức từ chủ đề, tài liệu, giọng thu (`video-chia-se-kien-thuc`). Câu ngắn "Edit video <tên file> cho tôi" và video BNI vẫn thuộc nhóm Video người nói | "Edit video giới thiệu bản thân tôi tự quay" · "Giữ lời thật của tôi, thêm chữ nhấn và ảnh" · "Làm video chia sẻ kiến thức về <chủ đề>" · "Biến tài liệu này thành video hướng dẫn" | Không |
 
 **Trước khi làm:** việc nào có ghi "Cần chuẩn bị thêm" thì kiểm lại thật theo `CHUAN_BI_THEM.md`. Đủ thì làm luôn. Thiếu thì báo người dùng thiếu gì, cách chuẩn bị, và đề xuất cách làm được ngay.
 

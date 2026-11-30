@@ -40,7 +40,7 @@ Vì sao tách ổ: ổ E còn hơn 300 GB, thêm hoạt cảnh nhiều năm khô
 | `docs/QUY_CHUAN_MO_RONG.md` | Luật mã (`CA0001`…), tên tệp, nhóm, cột nhãn cảnh (3b) và nhạc/tiếng (3c), loại tài nguyên mới |
 | `docs/LUU_TRU_VA_PHAT_HANH.md` | So sánh nơi lưu, cách đặt R2, quy trình phát hành |
 | `PHIEN_BAN.json` | Phiên bản mã, phiên bản tài nguyên, đường tải + sha256 + MB từng gói, danh sách gói năng lực, Whisper theo RAM |
-| `goi/video-nguoi-noi/`, `cat-ghep-quang-cao/`, `kol-ai/` | Skill và agent xếp theo việc, **cài đủ cả 3 một lần**; `goi.json › dieu_kien_theo_skill` ghi thứ người dùng tự chuẩn bị (hiện là bản chép mã kế thừa, chưa sửa xong) |
+| `goi/video-nguoi-noi/`, `cat-ghep-quang-cao/`, `kol-ai/`, `video-gioi-thieu-va-chia-se/` | Skill và agent xếp theo việc, **cài đủ cả 4 một lần**; `goi.json › dieu_kien_theo_skill` ghi thứ người dùng tự chuẩn bị (hiện là bản chép mã kế thừa, chưa sửa xong) |
 | `xuong-mau/08_XUONG_VIDEO/CHUAN_BI_THEM.md` | Danh mục điều kiện (khóa Google, Muse, Claude in Chrome, RAM): cách kiểm, cách chuẩn bị, cách làm tạm. Claude đọc trước mỗi việc cần điều kiện |
 | `xuong-mau/08_XUONG_VIDEO/` | Khung ngăn sẽ chép vào bộ não học viên |
 | `tai-nguyen/canh/`, `nhac/`, `am/` | `chi-muc.csv` (máy đọc, **nguồn sự thật của nhãn**) + `CHI_MUC.md` (AI đọc, sinh tự động) + `cua-toi/` (chỗ của học viên) |

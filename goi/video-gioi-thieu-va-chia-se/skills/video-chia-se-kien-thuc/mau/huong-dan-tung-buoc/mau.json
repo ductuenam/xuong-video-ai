@@ -1,0 +1,23 @@
+{
+  "phong_cach": "sang-am",
+  "nhac": "NH0001",
+  "nhac_duoi_giong": 20,
+  "canh": [
+    {"tu": 1, "lop": [{"loai": "chu", "dong": ["Một buổi *họp gọn*", "chỉ cần *3 bước*"]}]},
+    {
+      "tu": 3,
+      "lop": [
+        {
+          "loai": "cac-buoc",
+          "tieu_de": "Ba bước họp gọn",
+          "muc": [
+            {"ten": "Viết một câu hỏi", "phu": "Điều cần trả lời trong buổi họp", "bieu_tuong": "but", "luc": 3},
+            {"ten": "Mời đúng người", "phu": "Người có thể quyết định", "bieu_tuong": "nguoi", "luc": 5},
+            {"ten": "Ghi lại việc cần làm", "phu": "Ai làm, khi nào xong", "bieu_tuong": "lich", "luc": 7}
+          ]
+        }
+      ]
+    },
+    {"tu": 10, "lop": [{"loai": "chu", "dong": ["Thử ngay ở", "*buổi họp tới*"]}]}
+  ]
+}

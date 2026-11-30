@@ -1,0 +1,21 @@
+{
+  "phong_cach": "toi-gon",
+  "nhac": "NH0001",
+  "nhac_duoi_giong": 20,
+  "phu_de_y": 1500,
+  "canh": [
+    {
+      "tu": 1,
+      "lop": [
+        {"loai": "chu", "dong": ["Nguyễn Minh An", "*Thợ làm bánh*"], "vi_tri": "tren", "luc": 2, "het": 4}
+      ]
+    },
+    {"tu": 6, "nen": "anh", "tep": "anh/viec-dang-lam.jpg", "fx": 0.5, "fy": 0.5},
+    {
+      "tu": 8,
+      "lop": [
+        {"loai": "chu", "dong": ["Bánh mới", "*mỗi buổi sáng*"], "vi_tri": "tren", "luc": 9}
+      ]
+    }
+  ]
+}

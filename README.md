@@ -1,6 +1,6 @@
 # Xưởng Video AI
 
-Kho chuẩn của bộ làm video cài vào **Bộ Não AI** của học viên bằng **một câu lệnh**. Trạng thái: mã **0.2.11** (0.2.11: UX thân thiện cho người mới không thuật ngữ kỹ thuật + lệnh "dọn rác tạm video" & "dọn dự án video cũ" an toàn vào Thùng rác; 0.2.10: hỗ trợ song song Claude + Antigravity, nhắn "đồng bộ tài nguyên video" tự kiểm & cập nhật; 0.2.9: kho 31 nhạc, 47 tiếng, BNI bỏ câu dịch máy móc, dựng theo bộ nhớ còn trống; 0.2.7: cập nhật xem trước + sao lưu tệp học viên sửa + dọn bộ cài cũ 24/11; 0.2.8: nhạc tự khớp video, tiếng khớp điểm nhấn, học viên tự thêm nhạc/tiếng đúng chuẩn; bộ cài Windows đã thử thật từ GitHub trên bộ não mới tinh 25/11; skill BNI bản 2.2: khung 5 nhịp không cứng, bài 30 hoặc 60 giây, ảnh riêng từng bài, giọng tự quay, chặn lời hứa ngành có quy định; cập nhật nhanh `/cap-nhat-xuong` chỉ tải phần bổ sung; Mac chưa thử trên máy thật); tài nguyên **v2** (226 cảnh, 31 nhạc, 47 tiếng) trên Cloudflare R2.
+Kho chuẩn của bộ làm video cài vào **Bộ Não AI** của học viên bằng **một câu lệnh**. Trạng thái: mã **0.2.12** (0.2.12: thêm gói video giữ lời thật + video chia sẻ kiến thức; 0.2.11: UX thân thiện cho người mới không thuật ngữ kỹ thuật + lệnh "dọn rác tạm video" & "dọn dự án video cũ" an toàn vào Thùng rác; 0.2.10: hỗ trợ song song Claude + Antigravity, nhắn "đồng bộ tài nguyên video" tự kiểm & cập nhật; 0.2.9: kho 31 nhạc, 47 tiếng, BNI bỏ câu dịch máy móc, dựng theo bộ nhớ còn trống; 0.2.7: cập nhật xem trước + sao lưu tệp học viên sửa + dọn bộ cài cũ 24/11; 0.2.8: nhạc tự khớp video, tiếng khớp điểm nhấn, học viên tự thêm nhạc/tiếng đúng chuẩn; bộ cài Windows đã thử thật từ GitHub trên bộ não mới tinh 25/11; skill BNI bản 2.2: khung 5 nhịp không cứng, bài 30 hoặc 60 giây, ảnh riêng từng bài, giọng tự quay, chặn lời hứa ngành có quy định; cập nhật nhanh `/cap-nhat-xuong` chỉ tải phần bổ sung; Mac chưa thử trên máy thật); tài nguyên **v2** (226 cảnh, 31 nhạc, 47 tiếng) trên Cloudflare R2.
 
 ## Cài & Đồng bộ (học viên — hỗ trợ cả Claude và Antigravity)
 
@@ -24,6 +24,7 @@ Mở **Claude** hoặc **Antigravity** **đúng thư mục Bộ Não AI**, dán 
 | `goi/video-nguoi-noi/` | Edit video, video BNI, video người nói: 1 skill, 2 agent. Không cần chuẩn bị gì |
 | `goi/cat-ghep-quang-cao/` | Cắt livestream, quảng cáo, ảnh bìa, HyperFrames: 3 skill, 1 agent (ảnh bìa vẽ AI cần khóa Google) |
 | `goi/kol-ai/` | KOL AI, lookbook, nghỉ dưỡng, cây cảnh: 5 skill, 20 agent (cần Muse + Claude in Chrome) |
+| `goi/video-gioi-thieu-va-chia-se/` | Video tự quay giữ lời thật, video chia sẻ kiến thức: 2 skill + 1 bộ dựng dùng chung, gọi lại `video-nguoi-noi`. Không cần chuẩn bị gì |
 | `xuong-mau/08_XUONG_VIDEO/` | Khung ngăn mới sẽ chép vào bộ não học viên |
 | `tai-nguyen/<loai>/` | Chỉ mục từng loại (cảnh, nhạc, tiếng) theo một khuôn chung. **Không chứa video, nhạc** (để ở R2) |
 | `cong-cu/` | Công cụ làm kho cho người làm kho (không phát cho học viên) |
@@ -32,6 +33,6 @@ Mở **Claude** hoặc **Antigravity** **đúng thư mục Bộ Não AI**, dán 
 | `phieu/` | Phiếu giao việc nội bộ, không đưa lên GitHub công khai |
 | `third_party/` | Giấy phép MIT của mã kế thừa |
 
-Cả 3 gói trong `goi/` **cài đủ một lần**, không chia cấp. Việc nào cần chuẩn bị thêm thì Claude kiểm lúc làm theo `xuong-mau/08_XUONG_VIDEO/CHUAN_BI_THEM.md`.
+Cả 4 gói trong `goi/` **cài đủ một lần**, không chia cấp. Việc nào cần chuẩn bị thêm thì Claude kiểm lúc làm theo `xuong-mau/08_XUONG_VIDEO/CHUAN_BI_THEM.md`.
 
 Các skill trong `goi/` kế thừa một phần mã nguồn mở (nguồn và giấy phép MIT: `third_party/`), đã sửa theo kiến trúc mới (`docs/KIEN_TRUC.md` mục 7).

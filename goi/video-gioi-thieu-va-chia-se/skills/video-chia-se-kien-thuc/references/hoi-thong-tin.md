@@ -1,0 +1,17 @@
+# Lấy thông tin trước khi viết lời
+
+Tìm trong bộ não trước, theo `<XUONG>/BAN_DO_BO_NAO.md`. **Chỉ hỏi phần còn thiếu, gom vào một lượt, tối đa 5 câu.**
+
+| Cần biết | Tìm ở vai trò | Nếu thiếu |
+|---|---|---|
+| Chủ đề, tài liệu hoặc giọng thu | Người dùng đưa, `quy-trinh`, `media` | Hỏi |
+| Người xem cần làm được gì sau video | `khach-hang` | Hỏi một câu |
+| Cách xưng hô, từ hay dùng, từ cấm | `giong-van` | Xưng "mình", gọi "bạn" |
+| Thông tin sản phẩm (chỉ khi video nhắc tới) | `san-pham`, `cong-ty` | Hỏi, không đoán giá hay chính sách |
+| Màu thương hiệu (không bắt buộc) | `ho-so`, `cong-ty` | Dùng màu của phong cách |
+| Giọng thật hay giọng đọc miễn phí | Người dùng | Hỏi cùng các câu còn thiếu |
+| Độ dài | Người dùng | 45–60 giây, một ý chính |
+
+Không ghi thông tin mới vào bộ não khi chưa được đồng ý. Làm xong mới hỏi có muốn lưu không.
+
+Giọng tự thu: chọn chỗ yên tĩnh, để điện thoại cách miệng khoảng một gang tay, đọc tự nhiên. Đọc sai thì dừng một nhịp và đọc lại cả câu, **rồi cắt bỏ lần sai trước khi gửi**. Skill này không tự cắt lỗi đọc trong giọng thu.
