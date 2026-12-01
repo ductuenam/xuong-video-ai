@@ -1,6 +1,6 @@
 # Lấy thông tin trước khi viết lời
 
-Tìm trong bộ não trước, theo `<XUONG>/BAN_DO_BO_NAO.md`. **Chỉ hỏi phần còn thiếu, gom vào một lượt, tối đa 5 câu.**
+Tìm trong bộ não trước, theo `<XUONG>/BAN_DO_BO_NAO.md` (hỗ trợ cả **Bộ Não Đơn Giản** lẫn **Trạm ZAIOS 2 lớp: Bộ Não Founder + Bộ Não Thương Hiệu** — trên ZAIOS chỉ tra bằng chỉ mục/tìm kiếm theo 3–5 từ khóa, không quét mù). Nếu cần ảnh minh họa, đi theo thứ tự ưu tiên: **ảnh thật trong Bộ Não (`media` + `anh-video-cua-toi/`) → kho 226 cảnh của Xưởng (`tai-nguyen/canh/CHI_MUC.md`) → AI vẽ ảnh minh họa khái niệm (nếu công cụ hỗ trợ, không vẽ giả người/sản phẩm thật) → sơ đồ & chữ nhấn**. **Chỉ hỏi phần còn thiếu, gom vào một lượt, tối đa 5 câu.**
 
 | Cần biết | Tìm ở vai trò | Nếu thiếu |
 |---|---|---|

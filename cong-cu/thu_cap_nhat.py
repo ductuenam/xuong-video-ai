@@ -288,5 +288,28 @@ kiem('PHÁT HIỆN BẢN CŨ' not in out, 'T9 lần sau: không còn dấu vết
 # ================= XUONG_CAI_LAI
 rc, out = chay(XUONG_CAI_LAI='1')
 kiem(rc == 0 and 'Kiểm máy' in out and 'đã có, bỏ qua tải' in out, 'cài lại: chạy đủ bước, không tải lại tài nguyên')
+
+# ================= T14 Trạm ZAIOS (2 mặt phẳng: Founder + Thương hiệu)
+dong_goi('v3')  # dựng gói đủ v3 để thử cài mới trên Trạm ZAIOS
+Z = T / 'Tram-ZAIOS'
+(Z / 'data' / 'omnihub' / 'brands_knowledge' / 'zenotera' / 'brain').mkdir(parents=True)
+(Z / 'workspace').mkdir(parents=True)
+(Z / 'ZAIOS.md').write_text('# ZAIOS Test Station\n', encoding='utf-8')
+(Z / 'AGENTS.md').write_text('<!-- GENERATED FILE - DO NOT EDIT -->\n', encoding='utf-8')
+sys.argv = ['cai_xuong.py', '--bo-nao', str(Z), '--may', str(MAY), '--nguon', str(R), '--uv', 'uv', '--goi', 'nhe']
+cx.canh_bao.clear()
+buf_z = io.StringIO()
+with contextlib.redirect_stdout(buf_z):
+    rc_z = cx.main()
+xz = cx.xuong_da_cai(Z)
+bdz = (xz / 'BAN_DO_BO_NAO.md').read_text(encoding='utf-8') if xz else ''
+kiem(rc_z == 0 and xz == Z / 'workspace' / 'xuong-video', 'T14 ZAIOS: đặt xưởng gọn trong workspace/xuong-video')
+kiem('Lớp A — Bộ Não Founder' in bdz and 'Lớp B — Bộ Não Thương Hiệu' in bdz and '`zenotera`' in bdz,
+     'T14 ZAIOS: sinh BAN_DO_BO_NAO.md 2 lớp Founder + Thương hiệu')
+kiem((Z / '.claude' / 'skills' / 'cap-nhat-xuong' / 'SKILL.md').is_file()
+     and (Z / '.agents' / 'skills' / 'cap-nhat-xuong' / 'SKILL.md').is_file()
+     and (Z / 'AGENTS.md').read_text(encoding='utf-8') == '<!-- GENERATED FILE - DO NOT EDIT -->\n',
+     'T14 ZAIOS: đồng bộ skill Claude + Antigravity và không sửa AGENTS.md gốc')
+
 print('\nKẾT QUẢ:', 'ĐẠT HẾT' if ok else 'CÓ MỤC HỎNG')
 sys.exit(0 if ok else 1)

@@ -1,6 +1,6 @@
 {
   "ten": "xuong-video-ai",
-  "phien_ban": "0.2.12",
+  "phien_ban": "0.2.13",
   "co_gi_moi": {
     "_ghi_chu": "Mỗi bản mới thêm một dòng, tiếng Việt dễ hiểu cho học viên; bộ cài in các dòng mới hơn bản học viên đang có.",
     "0.2.3": "Video giới thiệu bản thân BNI bản mới: lời viết riêng cho từng người, làm được bài 30 hoặc 60 giây, dùng ảnh riêng từng bài, tự thu giọng mình được.",
@@ -33,6 +33,10 @@
       "Edit video tự quay giữ nguyên lời thật: bỏ chỗ nói vấp, thêm phụ đề, chữ nhấn, ảnh thật và nhạc nhẹ. Nhắn \"Edit video giới thiệu bản thân tôi tự quay\".",
       "Làm video chia sẻ kiến thức không cần quay người, từ chủ đề, tài liệu hoặc giọng thu sẵn, có sơ đồ minh họa. Nhắn \"Làm video chia sẻ kiến thức về…\".",
       "Cả hai cho anh/chị duyệt lời và ảnh mẫu trước khi xuất. Không phải tải thêm cảnh, nhạc; các cách làm video cũ giữ nguyên."
+    ],
+    "0.2.13": [
+      "Tự động thích ứng cả Bộ Não Đơn Giản lẫn Trạm ZAIOS (kết hợp 2 lớp Bộ Não Founder + Bộ Não Thương Hiệu qua chỉ mục siêu nhanh, không quét mù).",
+      "Thác chọn ảnh minh họa 4 tầng linh hoạt: ưu tiên ảnh thật trong Bộ Não → kho 226 cảnh của Xưởng → AI tự vẽ ảnh minh họa khái niệm (nếu công cụ hỗ trợ) → chữ nhấn & sơ đồ."
     ]
   },
   "phien_ban_tai_nguyen": "v2",

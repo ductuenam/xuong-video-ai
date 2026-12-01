@@ -8,8 +8,9 @@ set -euo pipefail
 dung() { echo; echo "DỪNG: $1"; exit 1; }
 
 BO_NAO="$(pwd)"
-[ -f "$BO_NAO/INDEX.md" ] && ls -d "$BO_NAO"/01_* >/dev/null 2>&1 || \
-  dung "Thư mục đang mở ($BO_NAO) không phải Bộ Não AI (cần có INDEX.md và ngăn 01_...). Mở Claude đúng thư mục Bộ Não AI rồi dán lại câu lệnh."
+if ! { [ -f "$BO_NAO/INDEX.md" ] && ls -d "$BO_NAO"/01_* >/dev/null 2>&1; } && ! { [ -f "$BO_NAO/ZAIOS.md" ] && { [ -d "$BO_NAO/data" ] || [ -d "$BO_NAO/workspace" ]; }; }; then
+  dung "Thư mục đang mở ($BO_NAO) không phải Bộ Não AI (cần INDEX.md + ngăn 01_...) hay Trạm ZAIOS (cần ZAIOS.md + data/workspace). Mở đúng thư mục rồi dán lại câu lệnh."
+fi
 
 MAY="${XUONG_MAY:-$HOME/Library/Application Support/XuongVideoAI}"
 mkdir -p "$MAY"

@@ -1,15 +1,22 @@
 # Lấy thông tin trước khi edit
 
-Tìm trong bộ não trước, theo `<XUONG>/BAN_DO_BO_NAO.md`. **Chỉ hỏi phần còn thiếu, gom vào một lượt, tối đa 5 câu.**
+Tìm trong bộ não trước, theo `<XUONG>/BAN_DO_BO_NAO.md` (hỗ trợ cả **Bộ Não Đơn Giản** lẫn **Trạm ZAIOS 2 lớp: Bộ Não Founder + Bộ Não Thương Hiệu** — trên ZAIOS chỉ tra bằng chỉ mục/tìm kiếm theo 3–5 từ khóa, không quét mù). **Chỉ hỏi phần còn thiếu, gom vào một lượt, tối đa 5 câu.**
 
 | Cần biết | Tìm ở vai trò | Nếu thiếu |
 |---|---|---|
 | File quay | Người dùng đưa, hoặc `media` | Hỏi |
-| Tên, chức danh, tên thương hiệu viết đúng | `ho-so`, `cong-ty` | Hỏi; dùng để sửa chính tả phụ đề |
+| Tên, chức danh, tên thương hiệu viết đúng | `ho-so` (Founder), `cong-ty` (Thương hiệu) | Hỏi; dùng để sửa chính tả phụ đề |
 | Con số, thành tích được nhắc trong lời | `ho-so`, `san-pham` | Hỏi người dùng xác nhận; số chưa chắc thì không đưa lên chữ nhấn |
-| Ảnh thật hợp với lời | `media` | Không có thì không chèn; không thay bằng ảnh không liên quan |
+| Ảnh/video minh họa hợp với lời | **Thác chọn nguyên liệu 4 tầng** bên dưới | Đi lần lượt Tầng 1 → 2 → 3 → 4 |
 | Quyền dùng ảnh có người khác | Người dùng | Phải hỏi. Chưa rõ thì không dùng |
 | Nơi đăng, người xem | `khach-hang` | Mặc định là video dọc cho mạng xã hội |
+
+## Thác chọn nguyên liệu minh họa 4 tầng (tự động, linh hoạt)
+
+1. **Tầng 1 — Ưu tiên đồ thật của người dùng:** Tìm trong `media` ghi ở `BAN_DO_BO_NAO.md` (Bộ Não Đơn Giản: `06_KHO_MEDIA_VA_TAI_LIEU_GOC/`; Trạm ZAIOS: kết hợp cả kho ảnh Founder `home/assets/`, `exports/kho_anh/` lẫn kho Thương hiệu `data/omnihub/media_vault/<brand_id>/`, ưu tiên đọc tệp chỉ mục `CHI_MUC_MEDIA.md` nếu có) + `<XUONG>/anh-video-cua-toi/` + `<XUONG>/tai-nguyen/canh/cua-toi/`.
+2. **Tầng 2 — Kho 226 hoạt cảnh sẵn có của Xưởng:** Nếu Tầng 1 chưa có ảnh phù hợp cho câu đó, mở `<XUONG>/tai-nguyen/canh/CHI_MUC.md` (và `xem-truoc/<mã>.jpg`) để chọn cảnh khớp nghĩa (không chèn cảnh lạc đề).
+3. **Tầng 3 — AI tự vẽ ảnh minh họa dọc 9:16** *(khi công cụ đang dùng hỗ trợ, ví dụ Antigravity hoặc máy có khóa tạo ảnh)*: Chỉ vẽ cho **ý tưởng, khái niệm, thao tác minh họa** — **tuyệt đối không vẽ giả mặt người dùng, sản phẩm thật hay giấy chứng nhận/thành tích thật**. Luôn đưa vào bảng **Duyệt lần 2** để người dùng duyệt.
+4. **Tầng 4 — Tối giản tinh tế:** Nếu vẫn chưa có ảnh phù hợp (hoặc công cụ không hỗ trợ vẽ ảnh) → giữ hình người nói + phóng nhẹ góc máy + dùng **chữ nhấn, sơ đồ (`so-do`), số đếm (`so-dem`)** ngay phía trên đầu.
 
 Không ghi thông tin mới vào bộ não khi chưa được đồng ý. Làm xong mới hỏi có muốn lưu không.
 

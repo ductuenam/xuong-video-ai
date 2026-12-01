@@ -276,17 +276,28 @@ def whisper(ram, gpu):
 
 # ---------------------------------------------------------------- bộ não
 
+def la_tram_zaios(bo_nao: Path):
+    """Nhận diện Trạm ZAIOS (2 mặt phẳng: Bộ Não Founder + Bộ Não Thương Hiệu)."""
+    return (bo_nao / 'ZAIOS.md').is_file() and ((bo_nao / 'data').is_dir() or (bo_nao / 'workspace').is_dir())
+
+
 def xuong_da_cai(bo_nao: Path):
-    """Ngăn xưởng đã cài: thư mục con có xuong.json của bộ cài (kể cả khi học viên đã đổi tên ngăn), ưu tiên *_XUONG_VIDEO."""
+    """Ngăn xưởng đã cài: thư mục con có xuong.json của bộ cài (kể cả khi học viên đã đổi tên ngăn), hỗ trợ cả Trạm ZAIOS."""
+    if la_tram_zaios(bo_nao):
+        wz = bo_nao / 'workspace' / 'xuong-video'
+        if (wz / 'xuong.json').is_file() and (wz / 'tai-nguyen').is_dir():
+            return wz
     ung = sorted(d for d in bo_nao.iterdir() if d.is_dir() and (d / 'xuong.json').is_file() and (d / 'tai-nguyen').is_dir())
     ung.sort(key=lambda d: not d.name.endswith('_XUONG_VIDEO'))
     return ung[0] if ung else None
 
 
 def tim_xuong(bo_nao: Path):
-    """Ngăn xưởng: dùng lại ngăn đã cài; không thì 08_XUONG_VIDEO, trùng số thì lấy số trống kế tiếp."""
+    """Ngăn xưởng: dùng lại ngăn đã cài; Trạm ZAIOS đặt ở workspace/xuong-video; Bộ Não Đơn Giản đặt ở 08_XUONG_VIDEO."""
     if (d := xuong_da_cai(bo_nao)):
         return d
+    if la_tram_zaios(bo_nao) and (bo_nao / 'workspace').is_dir():
+        return bo_nao / 'workspace' / 'xuong-video'
     so = {int(m.group(1)) for d in bo_nao.iterdir() if d.is_dir() and (m := re.match(r'^(\d{2})_', d.name))}
     n = 8
     while n in so:
@@ -461,19 +472,41 @@ VAI_THEO_SO = {'01': 'ho-so', '02': 'san-pham', '03': 'khach-hang', '04': 'giong
 
 
 def ban_do_bo_nao(bo_nao: Path, xuong: Path):
-    """Dò ngăn thật của bộ não (tên có thể khác nhau giữa các học viên), ghi BAN_DO_BO_NAO.md; giữ phần học viên tự gán vai."""
+    """Dò ngăn thật của bộ não (hỗ trợ cả Bộ Não Đơn Giản lẫn Trạm ZAIOS 2 mặt phẳng), ghi BAN_DO_BO_NAO.md; giữ phần tự gán vai."""
+    p = xuong / 'BAN_DO_BO_NAO.md'
+    giu = ''
+    if p.exists() and 'Học viên đã trả lời' in (cu := p.read_text(encoding='utf-8')):
+        giu = cu[cu.index('Học viên đã trả lời'):]
+    if la_tram_zaios(bo_nao):
+        bk = bo_nao / 'data' / 'omnihub' / 'brands_knowledge'
+        brands = sorted(d.name for d in bk.iterdir() if d.is_dir()) if bk.is_dir() else []
+        ds_th = ', '.join(f'`{b}`' for b in brands) if brands else '(chưa phát hiện thương hiệu trong `data/omnihub/brands_knowledge/`)'
+        p.write_text('\n'.join([
+            '# BẢN ĐỒ BỘ NÃO — CHẾ ĐỘ TRẠM ZAIOS (2 MẶT PHẲNG: FOUNDER + THƯƠNG HIỆU)', '',
+            f'> Ngày dò: {time.strftime("%Y-%m-%d")}. **Loại trạm: ZAIOS.** Tuân thủ tuyệt đối `ZAIOS.md` (không đọc `app/`, `bin/`, `licensing/`, `runtime/`).',
+            '> Nguyên tắc Zero Blind Scan: rút 3–5 từ khóa từ lời/chủ đề video, chỉ tra qua chỉ mục và tìm kiếm, không quét mù thư mục.', '',
+            '## Lớp A — Bộ Não Founder (cá nhân người nói: câu chuyện, định hướng, thành tích, ảnh cá nhân)',
+            '| Vai trò | Nguồn tra cứu nhanh trên ZAIOS | Cách đọc tiết kiệm token |',
+            '|---|---|---|',
+            '| `ho-so`, `giong-van`, `cau-chuyen` | Founder OS (`ZAIOS.md` mục 2) | Chạy `python -B -m app.zaios_core daily --ai anti-gravity/google find "<từ_khóa>"` hoặc `brief`, `life-map` |',
+            '| `media` (ảnh/video cá nhân) | `home/assets/`, `exports/kho_anh/`, `workspace/*/resources/`, `<XUONG>/anh-video-cua-toi/` | Ưu tiên đọc tệp chỉ mục `CHI_MUC_MEDIA.md` (nếu có) trước khi mở ảnh |', '',
+            '## Lớp B — Bộ Não Thương Hiệu (9 ngăn tri thức sản phẩm, khóa học, khách hàng, ảnh sự kiện)',
+            f'- **Các thương hiệu phát hiện được:** {ds_th}.',
+            '- Nếu có từ 2 thương hiệu trở lên, hỏi đúng **1 câu**: *"Video này làm cho thương hiệu nào?"*, rồi kết hợp **Lớp A (Founder) + Lớp B (Thương hiệu đã chọn)**.',
+            '| Vai trò | Nguồn tra cứu nhanh trên ZAIOS | Cách đọc tiết kiệm token |',
+            '|---|---|---|',
+            '| `san-pham`, `khach-hang`, `quy-trinh`, `cong-ty` | `data/omnihub/brands_knowledge/<brand_id>/brain/` | Ưu tiên gọi `GET /api/v1/brands/<brand_id>/brain/search?q=<từ_khóa>`; khi server tắt thì đọc `_index.json` rồi mở đúng 1–3 tệp khớp |',
+            '| `media` (ảnh/tư liệu thương hiệu) | `data/omnihub/media_vault/<brand_id>/`, `workspace/<du-an>/resources/` | Ưu tiên đọc chỉ mục `CHI_MUC_MEDIA.md` hoặc tên tệp trước khi mở ảnh |', '',
+            giu or 'Học viên đã trả lời gán vai trò (giữ lại khi dò lại):\n| Ngăn | Vai trò | Ngày |\n|---|---|---|\n']), encoding='utf-8', newline='\n')
+        return
     idx = (bo_nao / 'INDEX.md').read_text(encoding='utf-8', errors='replace').splitlines() if (bo_nao / 'INDEX.md').exists() else []
     dong = []
     for d in sorted(x for x in bo_nao.iterdir() if x.is_dir() and re.match(r'^\d{2}_', x.name) and x != xuong):
         mo_ta = next((re.sub(r'[`*\[\]|#>-]+', ' ', l).replace(d.name, '').strip(' :—–./') for l in idx if d.name in l), '')
         dong.append(f'| {VAI_THEO_SO.get(d.name[:2], "khac")} | {d.name}/ | {mo_ta[:120]} |')
-    p = xuong / 'BAN_DO_BO_NAO.md'
-    giu = ''
-    if p.exists() and 'Học viên đã trả lời' in (cu := p.read_text(encoding='utf-8')):
-        giu = cu[cu.index('Học viên đã trả lời'):]
     p.write_text('\n'.join([
         '# BẢN ĐỒ BỘ NÃO (bộ cài tự dò, AI đọc khi cần lời và dữ liệu cho video)', '',
-        f'> Ngày dò: {time.strftime("%Y-%m-%d")}. Khi `INDEX.md` của bộ não mới hơn ngày này, AI dò lại trước khi làm video.',
+        f'> Ngày dò: {time.strftime("%Y-%m-%d")}. **Loại trạm: Bộ Não Đơn Giản.** Khi `INDEX.md` của bộ não mới hơn ngày này, AI dò lại trước khi làm video.',
         '> Lời video chỉ lấy từ các ngăn dưới đây, không bịa. Thiếu thì hỏi, rồi đề nghị lưu vào đúng ngăn.', '',
         '| Vai trò | Ngăn thật trong bộ não | Mô tả từ INDEX.md |', '|---|---|---|', *dong, '',
         giu or 'Học viên đã trả lời gán vai trò (giữ lại khi dò lại):\n| Ngăn | Vai trò | Ngày |\n|---|---|---|\n']), encoding='utf-8', newline='\n')
@@ -648,10 +681,13 @@ def main():
                'whisper': wm, 'goi_da_cai': goi_da, 'dieu_kien_theo_skill': dk_skill, 'dieu_kien': dk,
                'ngay_cai': time.strftime('%Y-%m-%d %H:%M')})
     (xuong / 'xuong.json').write_text(json.dumps(xj, ensure_ascii=False, indent=2), encoding='utf-8')
-    khoi = khoi_claude(xuong, cfg)
-    thay_khoi(bo_nao / 'CLAUDE.md', khoi)
-    thay_khoi(bo_nao / 'AGENTS.md', khoi)
-    thay_khoi(bo_nao / 'INDEX.md', f'- `{xuong.name}/` — Xưởng Video AI: làm video bằng một câu nói. Đọc `{xuong.name}/CHI_MUC_XUONG.md` trước.')
+    if la_tram_zaios(bo_nao):
+        print('✔ Trạm ZAIOS: giữ nguyên ZAIOS.md / AGENTS.md gốc, đã cài đủ skill vào .claude/skills/ và .agents/skills/')
+    else:
+        khoi = khoi_claude(xuong, cfg)
+        thay_khoi(bo_nao / 'CLAUDE.md', khoi)
+        thay_khoi(bo_nao / 'AGENTS.md', khoi)
+        thay_khoi(bo_nao / 'INDEX.md', f'- `{xuong.name}/` — Xưởng Video AI: làm video bằng một câu nói. Đọc `{xuong.name}/CHI_MUC_XUONG.md` trước.')
     ok = dung_thu(xuong, may)
 
     print('\n' + '=' * 60)

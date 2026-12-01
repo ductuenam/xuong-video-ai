@@ -1,4 +1,4 @@
-# Bộ cài Xưởng Video AI cho Windows. Chạy trong thư mục Bộ Não AI (Claude mở đúng thư mục đó):
+﻿# Bộ cài Xưởng Video AI cho Windows. Chạy trong thư mục Bộ Não AI (Claude mở đúng thư mục đó):
 #   powershell -NoProfile -ExecutionPolicy Bypass -Command "irm https://raw.githubusercontent.com/ductuenam/xuong-video-ai/main/cai/cai.ps1 | iex"
 # Chạy lại cùng lệnh = cập nhật. Không cần quyền quản trị, không cần Git, winget.
 # Việc của tệp này: tải uv (trình quản lý Python), cài Python 3.12 riêng cho xưởng, tải mã xưởng, rồi chạy cai_xuong.py.
@@ -12,8 +12,10 @@ $ProgressPreference = 'SilentlyContinue'
 function Dung($loi) { Write-Host ""; Write-Host "DỪNG: $loi" -ForegroundColor Red; exit 1 }
 
 $BoNao = (Get-Location).Path
-if (-not ((Test-Path (Join-Path $BoNao 'INDEX.md')) -and (Get-ChildItem $BoNao -Directory -Filter '01_*' -ErrorAction SilentlyContinue))) {
-    Dung "Thư mục đang mở ($BoNao) không phải Bộ Não AI (cần có INDEX.md và ngăn 01_...). Mở Claude đúng thư mục Bộ Não AI rồi dán lại câu lệnh."
+$LaBoNaoDonGian = (Test-Path (Join-Path $BoNao 'INDEX.md')) -and (Get-ChildItem $BoNao -Directory -Filter '01_*' -ErrorAction SilentlyContinue)
+$LaTramZaios = (Test-Path (Join-Path $BoNao 'ZAIOS.md')) -and ((Test-Path (Join-Path $BoNao 'data')) -or (Test-Path (Join-Path $BoNao 'workspace')))
+if (-not ($LaBoNaoDonGian -or $LaTramZaios)) {
+    Dung "Thư mục đang mở ($BoNao) không phải Bộ Não AI (cần INDEX.md + ngăn 01_...) hay Trạm ZAIOS (cần ZAIOS.md + data/workspace). Mở đúng thư mục rồi dán lại câu lệnh."
 }
 
 # Nơi đặt phần mềm: ngoài bộ não (bộ não có thể đồng bộ OneDrive/Drive). Ổ C còn dưới 6 GB thì sang ổ trống nhiều nhất.
