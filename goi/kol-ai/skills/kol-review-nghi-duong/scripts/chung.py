@@ -6,23 +6,45 @@ GOC = Path(__file__).resolve().parent.parent          # thư mục skill
 
 
 def cau_hinh_xuong():
-    """Đọc <bộ não>/.claude/xuong-video.json do bộ cài ghi: từ thư mục skill đi lên, rồi từ thư mục đang mở đi lên.
+    """Đọc cấu hình xưởng: ưu tiên XUONG_VIDEO_JSON -> .claude/xuong-video.json -> .agents/xuong-video.json.
     Thêm thư mục ffmpeg, node của xưởng vào đầu PATH của tiến trình này."""
+    ung_vien = []
+    if os.environ.get("XUONG_VIDEO_JSON"):
+        ung_vien.append(Path(os.environ["XUONG_VIDEO_JSON"]))
     for goc in (Path(__file__).resolve(), Path.cwd().resolve()):
         for p in (goc, *goc.parents):
-            f = p / ".claude" / "xuong-video.json"
-            if f.is_file():
-                c = json.loads(f.read_text(encoding="utf-8"))
-                for d in reversed(c.get("bin", [])):
-                    if d and d not in os.environ.get("PATH", "").split(os.pathsep):
-                        os.environ["PATH"] = d + os.pathsep + os.environ.get("PATH", "")
-                return c
+            ung_vien.append(p / ".claude" / "xuong-video.json")
+            ung_vien.append(p / ".agents" / "xuong-video.json")
+    for f in ung_vien:
+        if f.is_file():
+            c = json.loads(f.read_text(encoding="utf-8"))
+            for d in reversed(c.get("bin", [])):
+                if d and d not in os.environ.get("PATH", "").split(os.pathsep):
+                    os.environ["PATH"] = d + os.pathsep + os.environ.get("PATH", "")
+            return c
     return {}
 
 
 XUONG = cau_hinh_xuong()
+
+
+def doc_cau_hinh():
+    """Đọc cấu hình riêng: KOL_NGHI_DUONG_CAU_HINH -> <XUONG>/cau-hinh/kol-review-nghi-duong.json -> GOC/cau-hinh.json -> GOC/assets/cau-hinh.mau.json."""
+    mau_p = GOC / "assets" / "cau-hinh.mau.json"
+    mau = json.loads(mau_p.read_text(encoding="utf-8")) if mau_p.is_file() else {}
+    ung = [os.environ.get("KOL_NGHI_DUONG_CAU_HINH")]
+    if XUONG.get("xuong"):
+        ung.append(Path(XUONG["xuong"]) / "cau-hinh" / f"{GOC.name}.json")
+    ung.append(GOC / "cau-hinh.json")
+    for p in ung:
+        if p and Path(p).is_file():
+            return {**mau, **json.loads(Path(p).read_text(encoding="utf-8"))}
+    return mau
+
+
+CFG = doc_cau_hinh()
 MO_HINH_MAT = GOC / "scripts" / "mo-hinh" / "face_detection_yunet_2023mar.onnx"
-TAM = Path(os.environ.get("ND_TAM", "_tam-video/kol-nghi-duong"))
+TAM = Path(os.environ.get("ND_TAM") or CFG.get("thu_muc_tam") or "_tam-video/kol-nghi-duong")
 
 def font(ten="BeVietnamPro-ExtraBold.ttf"):
     """Tìm phông Be Vietnam Pro (cài cho người dùng) hoặc trong assets/fonts."""

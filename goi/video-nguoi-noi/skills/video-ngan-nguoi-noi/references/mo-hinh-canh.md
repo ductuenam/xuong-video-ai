@@ -64,7 +64,7 @@ Biểu tượng trong `day-chuyen`: `y-tuong`, `viet`, `nhan-vat`, `anh`, `clip`
 
 ## Thêm mô hình mới
 
-Sửa `engine/src/MoHinh.tsx`, thêm một `case` trong `VeCanh`, thêm dòng vào bảng trên. Chữ riêng của video đưa vào trường dữ liệu, không ghi cứng trong code. Kênh khác dùng cùng engine nên tên kênh và màu lấy từ `KENH`.
+Sửa `assets/engine/src/MoHinh.tsx`, thêm một `case` trong `VeCanh`, thêm dòng vào bảng trên. Chữ riêng của video đưa vào trường dữ liệu, không ghi cứng trong code. Kênh khác dùng cùng engine nên tên kênh và màu lấy từ `KENH`.
 
 ## Kiểu nền động
 

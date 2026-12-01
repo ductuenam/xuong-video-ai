@@ -17,8 +17,10 @@ for ct in ("ffmpeg", "ffprobe"):
     if shutil.which(ct): print(f"✔ {ct} đã có")
     else: loi.append(ct); print(f"✘ Thiếu {ct}: chạy  winget install Gyan.FFmpeg  rồi mở lại Claude")
 try:
-    from chung import cau_hinh, GOC
-    if not (GOC / "cau-hinh.json").is_file(): print("! Chưa có cau-hinh.json — đang dùng mẫu; Claude sẽ hỏi anh chị để điền")
+    from chung import cau_hinh, GOC, XUONG
+    dich_cfg = (Path(XUONG["xuong"]) / "cau-hinh" / f"{GOC.name}.json") if XUONG.get("xuong") else (GOC / "cau-hinh.json")
+    if not dich_cfg.is_file() and not (GOC / "cau-hinh.json").is_file():
+        print(f"! Chưa có cấu hình riêng — đang dùng mẫu; AI sẽ hỏi anh chị để lưu vào {dich_cfg}")
     ch = cau_hinh()
     for k in ("thu_muc_du_an", "thu_muc_tam", "kho_thanh_pham", "thu_muc_nhac"):
         Path(ch[k]).mkdir(parents=True, exist_ok=True); print(f"✔ {k}: {ch[k]}")

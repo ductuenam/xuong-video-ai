@@ -1,11 +1,11 @@
 ---
 name: kol-mac-thu-mot-khung
-description: Làm video dọc 9:16 khoảng 20 giây, KOL của bạn mặc thử một sản phẩm (áo khoác, áo, quần, set đồ) và nói giới thiệu như người bán hàng online, quay như điện thoại cầm tay một khung, vừa nói vừa quay lưng khoe áo, tay chạm đúng chi tiết khi nói, không cận chèn, không nhạc, không chữ — theo video mẫu "Áo khoác nam cho các anh". Skill phân tích mẫu, lập nguồn Shopee, tạo ảnh KOL mặc đồ (giữ mặt đã duyệt, trang điểm xinh hơn), viết lời 5 nhịp qua cổng nguồn, tạo 2 cảnh 10 giây trên Muse, soát bằng máy, dựng nối mềm, rồi 5 agent giám sát chấm so với video mẫu. Dùng ngay khi người dùng muốn làm video KOL giới thiệu áo khoác, video mặc thử đứng một chỗ, video giống mẫu áo khoác bomber, video KOL giới thiệu đồ nam do KOL của bạn mặc, video "cho các anh", hoặc gửi một video mẫu KOL đứng một chỗ nói và muốn làm giống, kể cả khi không nói chữ "skill". Không dùng cho video chèn cận + lùi máy (kol-ban-quan-ao), lookbook nhiều bộ (kol-lookbook) hay video người thật.
+description: "Làm video dọc 9:16 khoảng 20 giây, KOL của bạn mặc thử một sản phẩm (áo khoác, áo, quần, set đồ) và nói giới thiệu như người bán hàng online, quay như điện thoại cầm tay một khung, vừa nói vừa quay lưng khoe áo, tay chạm đúng chi tiết khi nói, không cận chèn, không nhạc, không chữ — theo video mẫu \"Áo khoác nam cho các anh\". Skill phân tích mẫu, lập nguồn Shopee, tạo ảnh KOL mặc đồ (giữ mặt đã duyệt, trang điểm xinh hơn), viết lời 5 nhịp qua cổng nguồn, tạo 2 cảnh 10 giây trên Muse, soát bằng máy, dựng nối mềm, rồi 5 agent giám sát chấm so với video mẫu. Dùng ngay khi người dùng muốn làm video KOL giới thiệu áo khoác, video mặc thử đứng một chỗ, video giống mẫu áo khoác bomber, video KOL giới thiệu đồ nam do KOL của bạn mặc, video \"cho các anh\", hoặc gửi một video mẫu KOL đứng một chỗ nói và muốn làm giống, kể cả khi không nói chữ \"skill\". Không dùng cho video chèn cận + lùi máy (kol-ban-quan-ao), lookbook nhiều bộ (kol-lookbook) hay video người thật."
 ---
 
 # KOL mặc thử một khung (KOL của bạn)
 
-**Chuẩn là video mẫu** (20,3 giây, AI Veo, một khung, quay lưng, 5,6 chữ/giây; video mẫu không đi kèm kho công khai — muốn so cạnh thì người dùng tự đặt video mẫu của mình vào `video-mau/mau-ao-khoac.mp4` trong thư mục skill) và bản phân tích `references/phan-tich-mau.md`. Video mới phải KHÔNG KÉM mẫu ở mọi mặt (mặt, trang phục, lời, giọng, khung, nối). Điểm cao mà kém mẫu thì chưa giao.
+**Chuẩn là video mẫu** (20,3 giây, AI Veo, một khung, quay lưng, 5,6 chữ/giây; video mẫu không đi kèm kho công khai — muốn so cạnh thì người dùng tự đặt video mẫu của mình vào `assets/video-mau/mau-ao-khoac.mp4` trong thư mục skill) và bản phân tích `references/phan-tich-mau.md`. Video mới phải KHÔNG KÉM mẫu ở mọi mặt (mặt, trang phục, lời, giọng, khung, nối). Điểm cao mà kém mẫu thì chưa giao.
 
 **Bốn điều cốt lõi:**
 1. **Mặt KOL không được lệch.** Mọi ảnh sửa từ `kol-chuan.png` trong thư mục `thu_muc_kol` (KOL riêng của bạn, tự tạo theo `assets/README.md`, đã duyệt mặt). Cổng `scripts/khoa_mat.py` chặn viết lệnh, dựng, lưu kho khi phiếu mặt dưới 4 hoặc người dùng chưa duyệt. Agent chấm "giống" chưa đủ: **người dùng duyệt mặt** (tờ `to-kol-duyet.jpg`) trước khi tạo clip.
@@ -20,7 +20,7 @@ description: Làm video dọc 9:16 khoảng 20 giây, KOL của bạn mặc th�
 - **Cảnh khoe lưng làm riêng** (s3-lung, không lời) trong cùng tin với 2 cảnh nói; khi dựng, đè hình nó lên đoạn cảnh nói có mắt nhắm (`"chen": [["s3-lung.mp4", từ, đến, giây_vào]]` trong ke-hoach.json), tiếng vẫn chạy như video mẫu quay lưng giữa câu. Chỉ lấy đoạn trước khi xoay và lúc quay lưng (xoay lại hay đổi tóc). `"hinh_cuoi_den"` giữ khung đẹp ở cuối để né cái nháy mắt cuối clip.
 - Giới hạn lượt: mỗi cảnh tạo tối đa 3 lần; vẫn dưới ngưỡng thì dựng BẢN THỬ (`dung_mot_khung.py ... --ban-thu`, tên tệp có "ban-thu") gửi người dùng xem quyết, không tự tạo thêm.
 
-## Đội giám sát (nằm ở `.claude\agents\` của bộ não, cài bằng câu lệnh cài Xưởng Video AI)
+## Đội giám sát (nằm ở `.claude/agents/` của bộ não và `assets/subagents/` của skill)
 | Agent | Khi nào | Chấm |
 |---|---|---|
 | `soi-mat-trang-diem-kol` | Ảnh gốc, clip, thành phẩm | Mặt /3 + phiếu mặt |
@@ -28,10 +28,10 @@ description: Làm video dọc 9:16 khoảng 20 giây, KOL của bạn mặc th�
 | `soi-loi-giong-kol` | Lời trước Muse, tiếng sau Muse | Lời, giọng /2,5 |
 | `cham-so-mau-kol` | Thành phẩm cạnh mẫu | Dựng /1,5, thua/ngang/hơn |
 | `giam-sat-kol-mot-khung` | Cuối cùng | ĐẠT / SỬA LẠI |
-Thang: `references/thang-cham.md`. Agent vừa tạo trong phiên chưa gọi được bằng tên: gọi agent `general-purpose` và dặn "đọc `.claude\agents\<tên>.md` rồi đóng đúng vai". Mỗi lúc chỉ chạy 1 agent cho nhẹ máy. Không tự chấm ảnh mình làm.
+Thang: `references/thang-cham.md`. Agent chưa gọi được bằng tên: gọi subagent đọc `assets/subagents/<tên>.md` (hoặc `.claude/agents/<tên>.md`) rồi đóng đúng vai. Mỗi lúc chỉ chạy 1 agent cho nhẹ máy. Không tự chấm ảnh mình làm.
 
 ## Trước khi bắt đầu
-- Lần đầu: chép `cau-hinh.mau.json` thành `cau-hinh.json` rồi điền; tạo KOL riêng theo `assets/README.md` (đặt `kol.json` + `kol-chuan.png` vào `thu_muc_kol`). Rồi `python -X utf8 scripts/kiem_may.py`.
+- Lần đầu: chép `assets/cau-hinh.mau.json` thành `<xưởng>/cau-hinh/kol-mac-thu-mot-khung.json` rồi điền (không sửa trong thư mục skill; script vẫn đọc được `cau-hinh.json` cũ nếu có); tạo KOL riêng theo `assets/README.md` (đặt `kol.json` + `kol-chuan.png` vào `thu_muc_kol`). Rồi `python -X utf8 scripts/kiem_may.py`.
 - Thư mục video: `<thu_muc_lam_viec>/akNN-<ten>/` (phải nằm trong thư mục đang mở Claude Code để đính ảnh lên Muse). Chép `kol-chuan.png` từ `thu_muc_kol` vào đó.
 - Trình duyệt: Claude in Chrome, `list_connected_browsers` → chọn đúng trình duyệt đã đăng nhập Muse (muse.ai) và Shopee (người dùng tự đăng nhập). Tab riêng, đóng khi xong. Nhiều chat dùng chung Muse thì chạy lần lượt, không gửi song song.
 
@@ -42,7 +42,7 @@ ffmpeg bảng 2 khung/giây, dò cắt cảnh (`select='gt(scene,0.08)'` và đ�
 Shopee tìm `&sortBy=sales`, mở trang bằng hồ sơ đã đăng nhập (chưa đăng nhập không thấy "Đã bán" và đánh giá). `get_page_text` lấy tên, giá, Đã bán, đánh giá, màu, mô tả, lời khách; bấm "Bảng quy đổi kích cỡ" chụp bảng size. Lấy id ảnh từ thẻ `img`, tải `https://down-vn.img.susercontent.com/file/<id>` vào `shopee/`, ghép bảng đánh số. Ghi `nguon.md` theo mẫu `references/mau-nguon.md`: bảng **Được nói** (cột 1 là các cụm được nói, cách nhau dấu phẩy — cổng nguồn đọc cột này) và **Không nói** (chỗ nhà bán ghi mâu thuẫn, như "Nỉ" mà mô tả là "dù").
 
 ## Bước 3: video.json, ảnh KOL mặc đồ (khoảng 4 phút trên Muse)
-1. Chép `video.mau.json` thành `video.json`, điền `ten`, `mo_ta` (màu, chất, cổ, khóa, túi, bo, dáng), `phoi` (quần/chân váy, giày), `chi_tiet_khoa` (3–6 chi tiết dễ sai, ghi cả cái KHÔNG được thành; lưng áo luôn có một dòng vì có cảnh quay lưng), `anh_nha_ban`.
+1. Chép `assets/video.mau.json` thành `video.json`, điền `ten`, `mo_ta` (màu, chất, cổ, khóa, túi, bo, dáng), `phoi` (quần/chân váy, giày), `chi_tiet_khoa` (3–6 chi tiết dễ sai, ghi cả cái KHÔNG được thành; lưng áo luôn có một dòng vì có cảnh quay lưng), `anh_nha_ban`.
 2. `python -X utf8 scripts/viet_lenh.py anh <thư mục>` → `lenh-anh.txt`. Muse đoạn chat mới: đính `kol-chuan.png` TRƯỚC, rồi ảnh trải phẳng đúng màu + ảnh cận cổ/khóa. Tải 2 ảnh.
 3. Chọn ảnh mặt giống nhất, áo đúng từng chi tiết (soi túi tay áo: Muse hay thêm túi khóa kiểu MA-1), đùi đẹp → `anh-goc.png`. `python -X utf8 scripts/cat_khung.py <thư mục> --kx <tâm người − 0,34>` (đoán tự động hay lệch vì giá treo áo) → `goc-khung.png` (khung đầu–giữa đùi, kh 0,68), mở `xem-khung.jpg` soát.
 4. **Cổng khóa mặt ảnh gốc:** `python -X utf8 scripts/khoa_mat.py anh <thư mục>` → `khoa-mat/to-anh.jpg`. Giao `soi-mat-trang-diem-kol` (mặt, trang điểm, đùi) rồi `soi-ao-xoay-lung-kol` (áo). Ghi điểm: `khoa_mat.py cham <thư mục> anh-goc.png mat=.. chan=.. ao=.. --nguoi <agent>`. Dưới 4 là làm lại ảnh.

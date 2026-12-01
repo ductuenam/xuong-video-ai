@@ -21,7 +21,7 @@ description: Phần dựng hình và trộn tiếng DÙNG CHUNG cho edit-video-l
 | `scripts/tron_tieng.py` | Nhạc tự nhỏ khi có giọng, tiếng động tự tạo, chuẩn âm lượng |
 | `scripts/dung.mjs` | Vẽ khung hình và xuất hình |
 | `scripts/xuong_chung.py` | Nối với `video-ngan-nguoi-noi`, tạo dự án theo ngày |
-| `engine/src/` | Mã đồ họa |
+| `assets/engine/src/` | Mã đồ họa |
 | `references/phong-cach.md` | **Luật phong cách. Đọc trước khi soạn bảng cảnh** |
 | `references/bang-canh.md` | Cách ghi bảng cảnh và tiếng |
 
@@ -29,6 +29,6 @@ description: Phần dựng hình và trộn tiếng DÙNG CHUNG cho edit-video-l
 
 - Mã đồ họa được chép vào thư mục riêng `src-do-hoa` trong bộ dựng đã cài. Không đụng thư mục `src` của skill cũ. Mỗi lần chỉ dựng **một video**.
 - **Không thêm thư viện.** Bộ cài không tự cài thư viện mới vào bộ dựng đã có.
-- Thêm biểu tượng: chép nguyên dữ liệu nét của lucide vào `netBieuTuong.ts`, giữ phần bản quyền ở đầu tệp và `engine/LICENSE-lucide.txt`.
+- Thêm biểu tượng: chép nguyên dữ liệu nét của lucide vào `netBieuTuong.ts`, giữ phần bản quyền ở đầu tệp và `assets/engine/LICENSE-lucide.txt`.
 - Sửa thành phần chữ: chiều cao dòng từ 1,25, chừa chỗ cho dấu, không đặt `overflow: hidden` sát chữ. Chạy `thu-dau` rồi xem ảnh, mọi dấu phải hiện đủ.
 - **Sửa phần hình hay tiếng thì phải đối chiếu với hai video mẫu** trước khi phát hành: `../edit-video-loi-that/references/doi-chieu-VM0001.md` và `../video-chia-se-kien-thuc/references/doi-chieu-VM0002.md`. Video mẫu chỉ có ở máy của đội phát triển. Máy học viên không có và không cần có.

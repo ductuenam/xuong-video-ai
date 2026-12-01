@@ -24,7 +24,7 @@ Nhịp của VM0002, dùng để tham khảo:
 | Cách làm | Một sơ đồ lớn, nhánh hiện dần theo lời, cuối cùng khoanh nhánh được chọn | `den` |
 | Chốt | Ghép các phần → lý do → lựa chọn | `kem` |
 
-Chọn kiểu cảnh trong `mau/huong-dan-tung-buoc/MAU.md`. **Không dùng một kiểu cho cả video:** hai cảnh liền nhau nên khác bố cục hoặc khác loại hình. Đổi nền khi chuyển sang phần mới.
+Chọn kiểu cảnh trong `assets/mau/huong-dan-tung-buoc/MAU.md`. **Không dùng một kiểu cho cả video:** hai cảnh liền nhau nên khác bố cục hoặc khác loại hình. Đổi nền khi chuyển sang phần mới.
 
 ## 3. Chữ, sơ đồ, tư liệu
 

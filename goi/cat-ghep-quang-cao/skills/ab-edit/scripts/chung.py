@@ -8,27 +8,48 @@ from datetime import datetime
 from pathlib import Path
 
 def cau_hinh_xuong():
-    """Đọc <bộ não>/.claude/xuong-video.json do bộ cài ghi: từ thư mục skill đi lên, rồi từ thư mục đang mở đi lên.
+    """Đọc cấu hình xưởng: ưu tiên XUONG_VIDEO_JSON -> .claude/xuong-video.json -> .agents/xuong-video.json.
     Thêm thư mục ffmpeg, node của xưởng vào đầu PATH của tiến trình này."""
+    ung_vien = []
+    if os.environ.get("XUONG_VIDEO_JSON"):
+        ung_vien.append(Path(os.environ["XUONG_VIDEO_JSON"]))
     for goc in (Path(__file__).resolve(), Path.cwd().resolve()):
         for p in (goc, *goc.parents):
-            f = p / ".claude" / "xuong-video.json"
-            if f.is_file():
-                c = json.loads(f.read_text(encoding="utf-8"))
-                for d in reversed(c.get("bin", [])):
-                    if d and d not in os.environ.get("PATH", "").split(os.pathsep):
-                        os.environ["PATH"] = d + os.pathsep + os.environ.get("PATH", "")
-                return c
+            ung_vien.append(p / ".claude" / "xuong-video.json")
+            ung_vien.append(p / ".agents" / "xuong-video.json")
+    for f in ung_vien:
+        if f.is_file():
+            c = json.loads(f.read_text(encoding="utf-8"))
+            for d in reversed(c.get("bin", [])):
+                if d and d not in os.environ.get("PATH", "").split(os.pathsep):
+                    os.environ["PATH"] = d + os.pathsep + os.environ.get("PATH", "")
+            return c
     return {}
 
 
 XUONG = cau_hinh_xuong()
 SKILL = Path(__file__).resolve().parent.parent
-CFG =json.loads((SKILL / "config.json").read_text(encoding="utf-8"))
-# Thư mục làm việc. Ưu tiên: AVS_STUDIO > config.json "studio" (đặt rõ thì dùng bố cục cũ 02/05/06/07) >
+XUONG_GOC = Path(XUONG["xuong"]) if XUONG.get("xuong") else None
+
+
+def doc_config():
+    """Đọc cấu hình riêng: ưu tiên AB_EDIT_CONFIG -> <XUONG>/cau-hinh/ab-edit.json -> SKILL/cau-hinh.json (hoặc config.json cũ) -> SKILL/assets/config.mau.json."""
+    mau_p = SKILL / "assets" / "config.mau.json"
+    mau = json.loads(mau_p.read_text(encoding="utf-8")) if mau_p.is_file() else {}
+    ung = [os.environ.get("AB_EDIT_CONFIG")]
+    if XUONG_GOC:
+        ung.append(XUONG_GOC / "cau-hinh" / "ab-edit.json")
+    ung.extend([SKILL / "cau-hinh.json", SKILL / "config.json"])
+    for p in ung:
+        if p and Path(p).is_file():
+            return {**mau, **json.loads(Path(p).read_text(encoding="utf-8"))}
+    return mau
+
+
+CFG = doc_config()
+# Thư mục làm việc. Ưu tiên: AVS_STUDIO > cấu hình "studio" (đặt rõ thì dùng bố cục cũ 02/05/06/07) >
 # xưởng (xuong-video.json, bố cục mới) > "video-studio" (cách cũ khi không có xưởng).
 _RIENG = os.environ.get("AVS_STUDIO") or CFG.get("studio")
-XUONG_GOC = Path(XUONG["xuong"]) if XUONG.get("xuong") else None
 if _RIENG or not XUONG_GOC:
     STUDIO = Path(_RIENG or "video-studio")
     SOURCE_THO = STUDIO / "02-source-tho"
@@ -45,7 +66,8 @@ else:
     BACKUP = STUDIO / "_backup"
 # Nhạc/tiếng dùng chung của xưởng: <xưởng>/tai-nguyen/nhac|am/ (tra tệp trong chi-muc.csv, cột `tep`)
 KHO_CHUNG = (XUONG_GOC / "tai-nguyen") if XUONG_GOC else None
-BRANDS = SKILL / "brands"
+THU_MUC_BRANDS = ([XUONG_GOC / "cau-hinh" / "brands"] if XUONG_GOC else []) + [SKILL / "brands", SKILL / "assets" / "brands"]
+BRANDS = (XUONG_GOC / "cau-hinh" / "brands") if XUONG_GOC else (SKILL / "assets" / "brands")
 
 # Đuôi file KHÔNG BAO GIỜ được xoá bằng script (bài học sự cố 14/10/2026)
 MEDIA_EXT = {".mp4", ".mov", ".mkv", ".mxf", ".avi", ".mp3", ".wav", ".m4a", ".aac", ".flac", ".png", ".jpg", ".jpeg", ".webp"}
@@ -85,13 +107,18 @@ def ma_hoa(bitrate: str = "40M") -> list:
 
 
 def doc_brand(ten_hoac_file: str | None = None) -> dict:
-    """Đọc brands/<tên>.json (hoặc đường dẫn file). Khoá bắt đầu bằng _ là ghi chú."""
+    """Đọc hồ sơ thương hiệu từ <XUONG>/cau-hinh/brands/<tên>.json -> SKILL/brands/ -> SKILL/assets/brands/ (hoặc đường dẫn file)."""
     ten = ten_hoac_file or CFG.get("brand_mac_dinh", "_mau")
     p = Path(ten)
-    if not p.exists():
-        p = BRANDS / (ten if ten.endswith(".json") else f"{ten}.json")
-    if not p.exists():
-        raise SystemExit(f"Không thấy thương hiệu: {ten_hoac_file}. Có: {', '.join(x.stem for x in BRANDS.glob('*.json'))}")
+    if not p.is_file():
+        ten_tep = ten if ten.endswith(".json") else f"{ten}.json"
+        for tm in THU_MUC_BRANDS:
+            if (tm / ten_tep).is_file():
+                p = tm / ten_tep
+                break
+    if not p.is_file():
+        co = sorted({x.stem for tm in THU_MUC_BRANDS if tm.is_dir() for x in tm.glob("*.json")})
+        raise SystemExit(f"Không thấy thương hiệu: {ten_hoac_file}. Có: {', '.join(co)}")
     return json.loads(p.read_text(encoding="utf-8"))
 
 

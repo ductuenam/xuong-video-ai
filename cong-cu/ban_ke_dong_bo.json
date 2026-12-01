@@ -1,0 +1,63 @@
+{
+  "_ghi_chu": "Bản kê xuất bản 1 chiều (Fail-Closed) từ <TRAM_0>/home/skills/ sang goi/*/skills/. TUYỆT ĐỐI chỉ đọc đúng 13 skill trong danh sách dưới đây; mọi skill nội bộ khác của Trạm #0 không bao giờ được quét hay chép.",
+  "phien_ban_ban_ke": "1.0.0",
+  "che_do": "fail-closed",
+  "thanh_phan_cho_phep": [
+    "SKILL.md",
+    "scripts",
+    "references",
+    "assets"
+  ],
+  "goi": {
+    "video-nguoi-noi": [
+      "video-ngan-nguoi-noi",
+      "cap-nhat-xuong"
+    ],
+    "cat-ghep-quang-cao": [
+      "ab-edit",
+      "anh-bia-video",
+      "video-ngan-hyperframes"
+    ],
+    "kol-ai": [
+      "kol-ban-quan-ao",
+      "kol-lookbook",
+      "kol-mac-thu-mot-khung",
+      "kol-review-nghi-duong",
+      "video-cay-canh"
+    ],
+    "video-gioi-thieu-va-chia-se": [
+      "edit-video-loi-that",
+      "video-chia-se-kien-thuc",
+      "bo-dung-do-hoa"
+    ]
+  },
+  "bo_qua_ten": [
+    "evals",
+    "__pycache__",
+    "node_modules",
+    ".cache",
+    ".DS_Store",
+    "Thumbs.db",
+    "cau-hinh.json",
+    "config.json",
+    "kol.json",
+    "du-an.json",
+    "video.json",
+    "anh-goc-kol.png",
+    "mat-chuan.png",
+    "kol-chuan.png"
+  ],
+  "bo_qua_tien_to": [
+    ".env"
+  ],
+  "bo_qua_duoi": [
+    ".pyc",
+    ".pyo",
+    ".kdbx"
+  ],
+  "nhac_mau_cho_phep": [
+    "goi/kol-ai/skills/kol-lookbook/assets/nhac-mau/",
+    "goi/kol-ai/skills/video-cay-canh/assets/nhac-mau/"
+  ],
+  "gioi_han_nhac_mau_mb": 2.0
+}

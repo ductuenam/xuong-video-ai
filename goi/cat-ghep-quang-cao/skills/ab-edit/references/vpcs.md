@@ -1,6 +1,6 @@
 # VPCS — tránh vi phạm chính sách quảng cáo (Facebook/Instagram/TikTok Ads)
 
-Áp cho mọi thương hiệu; danh sách riêng từng ngành nằm trong `brands/<tên>.json › vpcs` và được `scripts/vpcs_check.py` soát tự động (phần CHỮ).
+Áp cho mọi thương hiệu; danh sách riêng từng ngành lưu tại `<xưởng>/cau-hinh/brands/<tên>.json › vpcs` (mẫu ở `assets/brands/`) và được `scripts/vpcs_check.py` soát tự động (phần CHỮ).
 Đây là kinh nghiệm thực tế để giảm rủi ro bị từ chối quảng cáo, không phải tư vấn pháp lý — luôn đối chiếu file "từ ngữ cần né" khách gửi kèm order.
 
 ## Chữ trên hình

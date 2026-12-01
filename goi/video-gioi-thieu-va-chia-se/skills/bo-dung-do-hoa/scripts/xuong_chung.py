@@ -6,8 +6,19 @@ import subprocess
 import sys
 from pathlib import Path
 
+def _tim_skill(goc_skill: Path, ten_skill: str) -> Path:
+    ngang = goc_skill.parent / ten_skill
+    if (ngang / "SKILL.md").is_file():
+        return ngang
+    if len(goc_skill.parents) >= 3:
+        for p in sorted(goc_skill.parents[2].glob(f"*/skills/{ten_skill}")):
+            if (p / "SKILL.md").is_file():
+                return p
+    return ngang
+
+
 GOC = Path(__file__).resolve().parent.parent
-CU = GOC.parent / "video-ngan-nguoi-noi" / "scripts"
+CU = _tim_skill(GOC, "video-ngan-nguoi-noi") / "scripts"
 if not (CU / "chung.py").is_file():
     sys.exit("✘ Thiếu phần gốc của xưởng (video-ngan-nguoi-noi). Hãy chạy lại câu lệnh cài Xưởng Video AI.")
 sys.path.insert(0, str(CU))

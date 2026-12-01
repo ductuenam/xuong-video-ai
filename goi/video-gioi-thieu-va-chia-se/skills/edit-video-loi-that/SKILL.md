@@ -1,6 +1,6 @@
 ---
 name: edit-video-loi-that
-description: Edit video người dùng TỰ QUAY theo cách giữ nguyên lời thật và nhịp nói thật - chọn lần nói tốt, bỏ chỗ vấp, thêm phụ đề, chữ nhấn, ảnh thật và nhạc nhẹ, giữ nguyên hình nền gốc. Có hai lần duyệt (lời, ảnh mẫu). Dùng khi người dùng nói "Edit video giới thiệu bản thân tôi tự quay", "Giữ lời thật của tôi, thêm chữ nhấn và ảnh", "Edit tự nhiên theo mạch tôi nói". Không dùng cho câu ngắn "Edit video <tên file> cho tôi" hoặc "Dựng video giới thiệu bản thân theo cấu trúc BNI" (dùng video-ngan-nguoi-noi), cắt livestream hay biến thể quảng cáo (dùng ab-edit), video không có người quay (dùng video-chia-se-kien-thuc). Câu nói hợp cả hai skill thì hỏi đúng một câu rồi làm.
+description: "Edit video người dùng TỰ QUAY theo cách giữ nguyên lời thật và nhịp nói thật - chọn lần nói tốt, bỏ chỗ vấp, thêm phụ đề, chữ nhấn, ảnh thật và nhạc nhẹ, giữ nguyên hình nền gốc. Có hai lần duyệt (lời, ảnh mẫu). Dùng khi người dùng nói \"Edit video giới thiệu bản thân tôi tự quay\", \"Giữ lời thật của tôi, thêm chữ nhấn và ảnh\", \"Edit tự nhiên theo mạch tôi nói\". Không dùng cho câu ngắn \"Edit video <tên file> cho tôi\" hoặc \"Dựng video giới thiệu bản thân theo cấu trúc BNI\" (dùng video-ngan-nguoi-noi), cắt livestream hay biến thể quảng cáo (dùng ab-edit), video không có người quay (dùng video-chia-se-kien-thuc). Câu nói hợp cả hai skill thì hỏi đúng một câu rồi làm."
 ---
 
 # Edit video giữ lời thật
@@ -15,12 +15,12 @@ description: Edit video người dùng TỰ QUAY theo cách giữ nguyên lời 
 
 ## Cách làm
 
-Đường dẫn xưởng và Python nằm trong `.claude/xuong-video.json` của bộ não (mục `xuong`, `python`); **không viết cứng `08_`**. Chạy các lệnh bằng đúng Python đó. `<SKILL>` là thư mục chứa tệp này, `<BỘ DỰNG>` là `<SKILL>/../bo-dung-do-hoa`.
+Đường dẫn xưởng và Python nằm trong `.claude/xuong-video.json` hoặc `.agents/xuong-video.json` của bộ não (mục `xuong`, `python`); **không viết cứng `08_`**. Chạy các lệnh bằng đúng Python đó. `<SKILL>` là thư mục chứa tệp này, `<BỘ DỰNG>` là skill anh em `bo-dung-do-hoa` (`<SKILL>/../bo-dung-do-hoa`).
 
-1. **Lấy thông tin:** đọc `references/hoi-thong-tin.md`.
+1. **Lấy thông tin:** đọc `references/hoi-thong-tin.md` (Tầng 2 kho chuẩn tra cả `<XUONG>/tai-nguyen/anh/CHI_MUC.md` cho ảnh dọc 9:16 WebP đa ngành và `<XUONG>/tai-nguyen/canh/CHI_MUC.md` cho cảnh video dọc 9:16).
 2. **Nghe lời:** `<SKILL>/scripts/cat_loi.py nghe "<file>" --ten "<tên video>"`
 3. **Duyệt lần 1, lời nói:** chọn đoạn theo `references/quy-trinh.md` mục 1–2. Được đồng ý rồi mới chạy `<SKILL>/scripts/cat_loi.py cat "<dự án>"`.
-4. **Soạn bảng cảnh và tiếng:** đọc `<BỘ DỰNG>/references/phong-cach.md`, `<BỘ DỰNG>/references/bang-canh.md` và `references/quy-trinh.md` mục 4–6. Bắt đầu từ mẫu trong `mau/gioi-thieu-ban-than/` (mẫu riêng của người dùng ở `<XUONG>/mau-cua-toi/` được ưu tiên).
+4. **Soạn bảng cảnh và tiếng:** đọc `<BỘ DỰNG>/references/phong-cach.md`, `<BỘ DỰNG>/references/bang-canh.md` và `references/quy-trinh.md` mục 4–6. Bắt đầu từ mẫu trong `assets/mau/gioi-thieu-ban-than/` (mẫu riêng của người dùng ở `<XUONG>/mau-cua-toi/` được ưu tiên).
 5. **Duyệt lần 2, ảnh mẫu:** `<BỘ DỰNG>/scripts/lam_video.py "<dự án>" anh-mau`. Tự xem **từng ảnh** theo `references/cham-diem.md`, sửa lỗi thấy được, rồi gửi ảnh cho người dùng.
 6. **Xuất video:** `<BỘ DỰNG>/scripts/lam_video.py "<dự án>" video`. Máy ít bộ nhớ thì thêm `--it-bo-nho`. Tự chấm lại, rồi đưa file trong `thanh-pham/`.
 

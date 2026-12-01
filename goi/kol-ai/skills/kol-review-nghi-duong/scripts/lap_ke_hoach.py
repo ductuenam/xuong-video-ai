@@ -5,12 +5,38 @@
 Có thể ghi đè từng cảnh bằng "cat" trong video.json: [[tu, den, zoom], ...].
 Ra ke-hoach.json (sửa tay được) rồi chạy dung_video.py.
 """
-import argparse, json, re
+import argparse, csv, json, re
 from pathlib import Path
-from chung import doc_json, ghi_json, do_dai, XUONG
+from chung import CFG, doc_json, ghi_json, do_dai, XUONG
 
-# Nhạc mặc định nằm trong xưởng: <xưởng>/tai-nguyen/nhac/nen-video-ngan/ (đường dẫn tuyệt đối lấy từ xuong-video.json do bộ cài ghi)
-NHAC_MAC_DINH = str(Path(XUONG.get("xuong") or "08_XUONG_VIDEO") / "tai-nguyen" / "nhac" / "nen-video-ngan" / "NH0001_hiphop-vlog-tre-trung.mp3")
+
+def _tim_nhac_mac_dinh():
+    """Lấy bài nhạc mặc định từ cấu hình riêng hoặc kho âm của <XUONG> (động, không viết cứng 08_XUONG_VIDEO)."""
+    if CFG.get("nhac_mac_dinh"):
+        return str(CFG["nhac_mac_dinh"])
+    goc_x = Path(XUONG["xuong"]) if XUONG.get("xuong") else None
+    if not goc_x:
+        for p in (Path.cwd().resolve(), *Path.cwd().resolve().parents):
+            if (p / "xuong.json").is_file() and (p / "tai-nguyen" / "nhac").is_dir():
+                goc_x = p
+                break
+            wz = p / "workspace" / "xuong-video"
+            if (wz / "xuong.json").is_file() and (wz / "tai-nguyen" / "nhac").is_dir():
+                goc_x = wz
+                break
+    if goc_x:
+        kho_nhac = goc_x / "tai-nguyen" / "nhac"
+        cm = kho_nhac / "chi-muc.csv"
+        if cm.is_file():
+            with open(cm, encoding="utf-8-sig") as f:
+                for r in csv.DictReader(f):
+                    if r.get("ma") == "NH0001" and r.get("tep"):
+                        return str(kho_nhac / r["tep"])
+        return str(kho_nhac / "nen-video-ngan" / "NH0001_hiphop-vlog-tre-trung.mp3")
+    return ""
+
+
+NHAC_MAC_DINH = _tim_nhac_mac_dinh()
 
 ZOOM = [1.0, 1.12, 1.2]   # trong một khối cú sau luôn gần hơn (đẩy vào như mẫu), không bao giờ lùi ra
 

@@ -1,6 +1,6 @@
 ---
 name: video-ngan-hyperframes
-description: Đường dự phòng cho skill video-ngan-nguoi-noi, dựng lớp hình của video ngắn bằng HyperFrames (HeyGen, giấy phép Apache-2.0, miễn phí cả doanh nghiệp) thay cho Remotion, giữ nguyên mọi mẫu cảnh, phụ đề, nhạc, nghiệm thu và nhận diện kênh. Dùng ngay khi Remotion lỗi, không render được, hỏng sau khi cập nhật, khi cần tránh giấy phép Remotion cho doanh nghiệp, khi người dùng nhắc HyperFrames, "render dự phòng", "bỏ Remotion", hoặc muốn so hai engine, kể cả khi không nói chữ "skill". Không dùng để viết kịch bản hay chọn cảnh: phần đó vẫn theo video-ngan-nguoi-noi.
+description: "Đường dự phòng cho skill video-ngan-nguoi-noi, dựng lớp hình của video ngắn bằng HyperFrames (HeyGen, giấy phép Apache-2.0, miễn phí cả doanh nghiệp) thay cho Remotion, giữ nguyên mọi mẫu cảnh, phụ đề, nhạc, nghiệm thu và nhận diện kênh. Dùng ngay khi Remotion lỗi, không render được, hỏng sau khi cập nhật, khi cần tránh giấy phép Remotion cho doanh nghiệp, khi người dùng nhắc HyperFrames, \"render dự phòng\", \"bỏ Remotion\", hoặc muốn so hai engine, kể cả khi không nói chữ \"skill\". Không dùng để viết kịch bản hay chọn cảnh: phần đó vẫn theo video-ngan-nguoi-noi."
 ---
 
 # Dựng video ngắn bằng HyperFrames (dự phòng)
@@ -18,7 +18,7 @@ Skill này chỉ thay **một khâu** của `video-ngan-nguoi-noi`: tạo `rende
 
 ## Cách hoạt động
 
-Mã cảnh vẫn là `engine/src/MoHinh.tsx` của skill chính, không vẽ lại. `engine-hf/shim/remotion.tsx` thay các hàm của Remotion (khung hình, lò xo, nội suy, video, ảnh) để cùng đoạn mã chạy trong trang HyperFrames: HyperFrames gửi giây hiện tại qua sự kiện `hf-seek`, trang vẽ lại đúng khung đó. Thêm mẫu cảnh mới ở skill chính là bản dự phòng có luôn, không sửa gì ở đây.
+Mã cảnh vẫn là `assets/engine/src/MoHinh.tsx` của skill chính, không vẽ lại. `assets/engine-hf/shim/remotion.tsx` thay các hàm của Remotion (khung hình, lò xo, nội suy, video, ảnh) để cùng đoạn mã chạy trong trang HyperFrames: HyperFrames gửi giây hiện tại qua sự kiện `hf-seek`, trang vẽ lại đúng khung đó. Thêm mẫu cảnh mới ở skill chính là bản dự phòng có luôn, không sửa gì ở đây.
 
 Font Be Vietnam Pro và Montserrat lấy từ gói `@fontsource` cài cục bộ, render không cần mạng.
 
@@ -28,7 +28,7 @@ Font Be Vietnam Pro và Montserrat lấy từ gói `@fontsource` cài cục bộ
 python scripts/cai_dat_hf.py
 ```
 
-Cài vào `<thư mục máy>/engine-hf` (khóa `may` trong `.claude/xuong-video.json`; không có cấu hình thì `~/.video-ngan/engine-hf`), tải Chrome riêng của HyperFrames, chạy `hyperframes doctor`. Các dòng ✗ whisper-cpp, Kokoro, MusicGen, Docker là tùy chọn, skill không dùng. Phiên bản ghim trong `engine-hf/package.json`; nâng phiên bản thì phải chạy lại phần thử ở mục "Kiểm sau khi sửa".
+Cài vào `<thư mục máy>/engine-hf` (khóa `may` trong `.claude/xuong-video.json` hoặc `.agents/xuong-video.json`; không có cấu hình thì `~/.video-ngan/engine-hf`), tải Chrome riêng của HyperFrames, chạy `hyperframes doctor`. Các dòng ✗ whisper-cpp, Kokoro, MusicGen, Docker là tùy chọn, skill không dùng. Phiên bản ghim trong `assets/engine-hf/package.json`; nâng phiên bản thì phải chạy lại phần thử ở mục "Kiểm sau khi sửa".
 
 ## Dựng
 

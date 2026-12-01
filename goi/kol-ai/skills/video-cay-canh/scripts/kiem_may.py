@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from chung import GOC_SKILL, doc_cau_hinh, in_utf8  # noqa: E402
+from chung import GOC_SKILL, XUONG, doc_cau_hinh, in_utf8  # noqa: E402
 
 
 def dong(ok, chu, sua=""):
@@ -29,18 +29,19 @@ def main():
     tot &= dong(bool(shutil.which("ffmpeg") and shutil.which("ffprobe")), "ffmpeg và ffprobe",
                 "Chạy: winget install Gyan.FFmpeg rồi mở lại Claude.")
     cfg, p = doc_cau_hinh()
-    if not dong(cfg is not None, "File cấu hình cau-hinh.json",
-                f"Chép {GOC_SKILL / 'cau-hinh.mau.json'} thành cau-hinh.json rồi điền."):
+    dich_cfg = (Path(XUONG["xuong"]) / "cau-hinh" / f"{GOC_SKILL.name}.json") if XUONG.get("xuong") else (GOC_SKILL / "cau-hinh.json")
+    if not dong(cfg is not None, f"File cấu hình ({dich_cfg})",
+                f"Chép {GOC_SKILL / 'assets' / 'cau-hinh.mau.json'} thành {dich_cfg} rồi điền."):
         tot = False
     else:
         for k in ("thu_muc_lam_viec", "thu_muc_tai_ve"):
             q = Path(cfg.get(k, ""))
-            tot &= dong(q.is_dir(), f"Thư mục {k}: {q}", "Tạo thư mục này hoặc sửa trong cau-hinh.json.")
+            tot &= dong(q.is_dir(), f"Thư mục {k}: {q}", f"Tạo thư mục này hoặc sửa trong {dich_cfg}.")
         nh = str(cfg.get("thu_muc_nhac") or "").strip()
         if nh.lower() == "khong":
             dong(True, "Không lót nhạc: chỉ xuất bản không nhạc, chọn nhạc lúc đăng")
         else:
-            q = Path(nh) if nh else Path(__file__).resolve().parent.parent / "nhac-mau"
+            q = Path(nh) if nh else Path(__file__).resolve().parent.parent / "assets" / "nhac-mau"
             n = len([x for x in q.glob("*") if x.suffix.lower() in (".mp3", ".m4a", ".wav")]) if q.is_dir() else 0
             ten = f"Thư mục nhạc riêng: {n} bài" if nh else f"Nhạc mẫu CC0 đi kèm gói: {n} bài"
             tot &= dong(n > 0, ten, "Thêm nhạc có bản quyền, để trống thu_muc_nhac (dùng nhạc mẫu) hoặc điền \"khong\".")

@@ -11,7 +11,7 @@ import numpy as np
 
 from chung import SKILL, thoi_luong, tim_ffmpeg
 
-MODEL = SKILL / "models" / "blaze_face_short_range.tflite"  # storage.googleapis.com/mediapipe-models (chính thức)
+MODEL = SKILL / "assets" / "models" / "blaze_face_short_range.tflite"  # storage.googleapis.com/mediapipe-models (chính thức)
 
 
 def khung(video, t, w=540):
@@ -38,7 +38,7 @@ def main():
 
     dur = thoi_luong(a.video)
     t0, t1 = a.tu if a.tu is not None else dur * 0.05, a.den if a.den is not None else dur * 0.95
-    # MediaPipe Tasks (bản ≥ 0.10 bỏ mp.solutions); model chính thức đi kèm skill trong models/
+    # MediaPipe Tasks (bản ≥ 0.10 bỏ mp.solutions); model chính thức đi kèm skill trong assets/models/
     opt = mp.tasks.vision.FaceDetectorOptions(base_options=mp.tasks.BaseOptions(model_asset_path=str(MODEL)), min_detection_confidence=0.5)
     det = mp.tasks.vision.FaceDetector.create_from_options(opt)
     kq = []

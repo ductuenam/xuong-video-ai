@@ -1,19 +1,19 @@
 ---
 name: kol-review-nghi-duong
-description: Làm video dọc 9:16 khoảng 45–55 giây, KOL AI (mặc định KOL riêng của bạn, mặt khóa y như video đã duyệt, trang điểm xinh hơn, đồ nghỉ dưỡng tông kem trắng be) đi review một khu nghỉ dưỡng, homestay, resort - 7 bối cảnh, cắt 2,5–4 giây một cú, KOL nói vào máy tự nhiên như vlog, phụ đề từ khóa vàng, ô ảnh góc "Ảnh chủ khu gửi", nhãn AI, nhạc nền - theo video mẫu "Anh chị làm du lịch, nghỉ dưỡng đâu rồi". Nhận ảnh chủ khu gửi (hoặc tạo bối cảnh minh họa), đặt KOL vào đúng từng chỗ trên Muse, viết lời theo khuôn 5 phần, tạo clip nói, dựng bằng script, rồi 4 agent giám sát chấm so với video mẫu. Dùng ngay khi người dùng muốn làm video review khu nghỉ, homestay, resort, villa, khách sạn, nhà gỗ, glamping bằng KOL AI hoặc người mẫu ảo, video chào dịch vụ làm video cho chủ khu du lịch, video giống mẫu nghỉ dưỡng, hoặc gửi ảnh khu nghỉ nhờ làm video, kể cả khi không nói chữ "skill". Không dùng cho video KOL bán quần áo (kol-ban-quan-ao), lookbook (kol-lookbook) hay video người thật nói.
+description: "Làm video dọc 9:16 khoảng 45–55 giây, KOL AI (mặc định KOL riêng của bạn, mặt khóa y như video đã duyệt, trang điểm xinh hơn, đồ nghỉ dưỡng tông kem trắng be) đi review một khu nghỉ dưỡng, homestay, resort - 7 bối cảnh, cắt 2,5–4 giây một cú, KOL nói vào máy tự nhiên như vlog, phụ đề từ khóa vàng, ô ảnh góc \"Ảnh chủ khu gửi\", nhãn AI, nhạc nền - theo video mẫu \"Anh chị làm du lịch, nghỉ dưỡng đâu rồi\". Nhận ảnh chủ khu gửi (hoặc tạo bối cảnh minh họa), đặt KOL vào đúng từng chỗ trên Muse, viết lời theo khuôn 5 phần, tạo clip nói, dựng bằng script, rồi 4 agent giám sát chấm so với video mẫu. Dùng ngay khi người dùng muốn làm video review khu nghỉ, homestay, resort, villa, khách sạn, nhà gỗ, glamping bằng KOL AI hoặc người mẫu ảo, video chào dịch vụ làm video cho chủ khu du lịch, video giống mẫu nghỉ dưỡng, hoặc gửi ảnh khu nghỉ nhờ làm video, kể cả khi không nói chữ \"skill\". Không dùng cho video KOL bán quần áo (kol-ban-quan-ao), lookbook (kol-lookbook) hay video người thật nói."
 ---
 
 # KOL AI review khu nghỉ dưỡng
 
-Chuẩn là video mẫu (51,3 giây; video mẫu không đi kèm kho công khai — muốn so cạnh thì tự đặt video mẫu của mình vào `video-mau/mau-nghi-duong.mp4` trong thư mục skill) và bản phân tích `references/phan-tich-mau.md` — đọc bản phân tích trước video đầu tiên. Video mới phải **không kém mẫu ở mặt nào** và **hơn mẫu ở mặt KOL** (mẫu bị đổi mặt giữa các cảnh).
+Chuẩn là video mẫu (51,3 giây; video mẫu không đi kèm kho công khai — muốn so cạnh thì tự đặt video mẫu của mình vào `assets/video-mau/mau-nghi-duong.mp4` trong thư mục skill) và bản phân tích `references/phan-tich-mau.md` — đọc bản phân tích trước video đầu tiên. Video mới phải **không kém mẫu ở mặt nào** và **hơn mẫu ở mặt KOL** (mẫu bị đổi mặt giữa các cảnh).
 
 **Bốn điều cốt lõi:**
-1. **Một KOL, một mặt, mọi cảnh.** Mọi ảnh KOL sửa từ ảnh chuẩn đã duyệt (`assets/anh-goc-kol.png` — KOL riêng của bạn, tự tạo theo `assets/README.md`), không bao giờ tạo mặt mới. Cổng `scripts/khoa_mat.py` + agent `nd-soi-mat-kol` + **người dùng duyệt mặt** (máy đạt chưa đủ: đã có lần agent nói "giống" mà người dùng nói "không giống").
+1. **Một KOL, một mặt, mọi cảnh.** Mọi ảnh KOL sửa từ ảnh chuẩn đã duyệt (lưu riêng trong `<xưởng>/cau-hinh/kol-review-nghi-duong/` và khai trong `<xưởng>/cau-hinh/kol-review-nghi-duong.json`, mẫu ở `assets/cau-hinh.mau.json`; xem `assets/README.md`), không bao giờ tạo mặt mới. Cổng `scripts/khoa_mat.py` + agent `nd-soi-mat-kol` + **người dùng duyệt mặt** (máy đạt chưa đủ: đã có lần agent nói "giống" mà người dùng nói "không giống").
 2. **Hình khớp lời.** Lập bảng cảnh trước: câu nào – bối cảnh nào – động tác gì. Nói đèn thì đứng cạnh đèn, nói hoàng hôn thì đang hoàng hôn.
 3. **Lời tự nhiên, đúng sự thật.** Khuôn 5 phần, câu ngắn, chữ đệm khẩu ngữ, không hứa sai, KOL tự nhận người mẫu ảo.
 4. **Giám sát trước khi giao.** 3 người soi chấm độc lập rồi `nd-giam-sat-cuoi` quyết. Giữ bản nháp và phiếu từng vòng.
 
-## Agent giám sát (bộ cài chép vào `.claude/agents` của bộ não)
+## Agent giám sát (bộ cài chép vào `.claude/agents` và giữ sẵn tại `assets/subagents/`)
 
 | Agent | Lúc dùng | Chấm |
 |---|---|---|
@@ -22,7 +22,7 @@ Chuẩn là video mẫu (51,3 giây; video mẫu không đi kèm kho công khai 
 | `nd-cham-so-mau` | Thành phẩm, đặt cạnh video mẫu | 10 mục dựng: nhịp, đẩy vào, hình khớp lời, chữ, ô ảnh, nhãn, nhạc, cảm giác |
 | `nd-giam-sat-cuoi` | Sau 3 người soi | ĐẠT / SỬA LẠI, kiểm chéo người soi |
 
-Giao agent chạy lần lượt, một agent một lúc (cho nhẹ máy). Đưa agent đường dẫn thư mục video, không dán ảnh vào lời giao. Agent mới cài chỉ nạp ở phiên sau: trong phiên đang chạy thì giao `general-purpose` với lời "đóng vai, làm đúng tệp `.claude/agents/<tên>.md`".
+Giao agent chạy lần lượt, một agent một lúc (cho nhẹ máy). Đưa agent đường dẫn thư mục video, không dán ảnh vào lời giao. Agent chưa nạp theo tên thì giao subagent đọc `assets/subagents/<tên>.md` (hoặc `.claude/agents/<tên>.md`).
 
 ## Trước khi bắt đầu
 
@@ -66,7 +66,7 @@ Giao agent chạy lần lượt, một agent một lúc (cho nhẹ máy). Đưa 
 `python scripts/lap_ke_hoach.py <thư mục video> --nhan-o-anh "Ảnh chủ khu gửi"` lập sẵn `ke-hoach.json` (Whisper lấy mốc chữ, cắt ở chỗ ngắt hơi, bỏ lặng dài, ngừng thêm sau câu hỏi, cảnh kết giữ 1,5 giây sau chữ cuối, đẩy vào 1,0 → 1,18 → 1,32, tự tính `toc_do` ≤ 1,08 để vừa ~53 giây). Ghi đè từng cảnh trong `video.json`: `"cat": [[tu, den, zoom, "ảnh phủ"], …]` (phần tử thứ 4 = phủ hình bằng ảnh, giữ tiếng: dùng khi lời nói về ảnh/view, hoặc che đoạn mặt lỗi), `"den_toi_da"` (cắt trước đoạn hỏng cuối clip). Kế hoạch gồm:
 - `mo_dau`: 0,9 giây ảnh bối cảnh c1 + ô vàng "Ảnh chủ khu gửi" (video thử: "Bối cảnh minh họa").
 - `doan`: mỗi cảnh 2–3 đoạn cắt **ở khoảng ngắt hơi giữa câu** (lấy mốc từ `so_loi.py`), đoạn sau `zoom` lớn hơn (1,0 → 1,2 → 1,35, `tam` vào mặt) hoặc `zoom_cuoi` để đẩy máy chậm; đoạn đầu mỗi cảnh có `o_anh` = ảnh bối cảnh đó. Cắt bỏ đoạn im lặng cuối clip (sau chữ cuối 0,15–0,3 giây). Nối lúc mắt mở.
-- `the` lấy từ `loi.json` (script đặt giờ theo `khi_noi`), `nhan_ai`, `nhan_kol`, `the_ket`, `nhac` (mặc định `tai-nguyen/nhac/nen-video-ngan/NH0001_hiphop-vlog-tre-trung.mp3` trong xưởng `08_XUONG_VIDEO`, đường dẫn tuyệt đối lấy từ `.claude/xuong-video.json`; muốn đổi thì truyền `--nhac`; Pixabay, −21 dB).
+- `the` lấy từ `loi.json` (script đặt giờ theo `khi_noi`), `nhan_ai`, `nhan_kol`, `the_ket`, `nhac` (mặc định bài `NH0001` trong `<Xưởng>/tai-nguyen/nhac/`, đường dẫn tuyệt đối lấy động từ `.claude/xuong-video.json` hoặc `.agents/xuong-video.json`; muốn đổi thì truyền `--nhac` hoặc đặt trong `<Xưởng>/cau-hinh/kol-review-nghi-duong.json`; Pixabay, −21 dB).
 - `python scripts/dung_video.py <thư mục video> --nhap` (bản nháp) → xem `phu-de.json` (sửa tay chữ sai), rồi `python scripts/dung_video.py <thư mục video> --chi-chu` (bản chuẩn). Mỗi vòng lưu `thanh-pham-vN.mp4`, không ghi đè vòng trước.
 
 ## Bước 7: Giám sát (10 phút)
@@ -94,7 +94,8 @@ Báo: đường dẫn thành phẩm, độ dài, điểm 4 agent, so với mẫu
 | `references/lam-tren-muse.md` | Thao tác Muse qua Claude in Chrome |
 | `references/ke-hoach-mau.json` | Kế hoạch dựng mẫu (video thử 23/11) |
 | `references/so-loi.md` | Sổ lỗi — đọc trước, ghi thêm sau |
-| `agents/*.md` | 4 agent giám sát |
+| `assets/subagents/*.md` | 4 agent giám sát (cũng được chép vào `.claude/agents`) |
+| `assets/cau-hinh.mau.json` | Mẫu cấu hình riêng (lưu tại `<xưởng>/cau-hinh/kol-review-nghi-duong.json`) |
 | `scripts/khoa_mat.py` | Cổng khóa mặt: tờ KOL, tờ mặt từng cảnh, chấm, duyệt, kiểm |
 | `scripts/soat_loi.py`, `so_loi.py` | Soát kịch bản; nghe lại clip so lời |
 | `scripts/lap_ke_hoach.py` | Lập kế hoạch dựng tự động từ mốc lời |
@@ -102,4 +103,4 @@ Báo: đường dẫn thành phẩm, độ dài, điểm 4 agent, so với mẫu
 | `scripts/dung_video.py` | Dựng: cân độ to từng clip, cắt đúng số khung (không lệch tiếng), đẩy máy, phủ ảnh, phụ đề từ khóa vàng không tách từ ghép, thẻ không tràn cảnh, ô ảnh, nhãn AI, thẻ kết, nhạc |
 | `scripts/tach_khung.py` | Tờ khung 1 giây/ô, đặt cạnh video mẫu |
 | `scripts/nhan_tai.py`, `cat_916.py` | Nhận tệp tải từ Muse; cắt ảnh chủ khu về 9:16 |
-| `video-mau/`, `video-thu/` | Video mẫu; video thử, bản nháp và phiếu từng vòng (giáo trình trước – sau) |
+| `assets/video-mau/` | Chỗ đặt video mẫu để so cạnh nhau |

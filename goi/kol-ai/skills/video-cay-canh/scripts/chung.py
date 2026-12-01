@@ -10,17 +10,22 @@ GOC_SKILL = Path(__file__).resolve().parent.parent
 
 
 def cau_hinh_xuong():
-    """Đọc <bộ não>/.claude/xuong-video.json do bộ cài ghi: từ thư mục skill đi lên, rồi từ thư mục đang mở đi lên.
+    """Đọc cấu hình xưởng: ưu tiên XUONG_VIDEO_JSON -> .claude/xuong-video.json -> .agents/xuong-video.json.
     Thêm thư mục ffmpeg, node của xưởng vào đầu PATH của tiến trình này."""
+    ung_vien = []
+    if os.environ.get("XUONG_VIDEO_JSON"):
+        ung_vien.append(Path(os.environ["XUONG_VIDEO_JSON"]))
     for goc in (Path(__file__).resolve(), Path.cwd().resolve()):
         for p in (goc, *goc.parents):
-            f = p / ".claude" / "xuong-video.json"
-            if f.is_file():
-                c = json.loads(f.read_text(encoding="utf-8"))
-                for d in reversed(c.get("bin", [])):
-                    if d and d not in os.environ.get("PATH", "").split(os.pathsep):
-                        os.environ["PATH"] = d + os.pathsep + os.environ.get("PATH", "")
-                return c
+            ung_vien.append(p / ".claude" / "xuong-video.json")
+            ung_vien.append(p / ".agents" / "xuong-video.json")
+    for f in ung_vien:
+        if f.is_file():
+            c = json.loads(f.read_text(encoding="utf-8"))
+            for d in reversed(c.get("bin", [])):
+                if d and d not in os.environ.get("PATH", "").split(os.pathsep):
+                    os.environ["PATH"] = d + os.pathsep + os.environ.get("PATH", "")
+            return c
     return {}
 
 
@@ -36,8 +41,12 @@ def in_utf8():
 
 
 def doc_cau_hinh(duong_dan=None):
-    """Tìm cau-hinh.json theo thứ tự: tham số, biến CAY_CANH_CAU_HINH, thư mục skill."""
-    for p in (duong_dan, os.environ.get("CAY_CANH_CAU_HINH"), GOC_SKILL / "cau-hinh.json"):
+    """Tìm cấu hình theo thứ tự: tham số -> CAY_CANH_CAU_HINH -> <XUONG>/cau-hinh/video-cay-canh.json -> GOC_SKILL/cau-hinh.json -> GOC_SKILL/assets/cau-hinh.mau.json."""
+    ung = [duong_dan, os.environ.get("CAY_CANH_CAU_HINH")]
+    if XUONG.get("xuong"):
+        ung.append(Path(XUONG["xuong"]) / "cau-hinh" / f"{GOC_SKILL.name}.json")
+    ung.extend([GOC_SKILL / "cau-hinh.json", GOC_SKILL / "assets" / "cau-hinh.mau.json"])
+    for p in ung:
         if p and Path(p).is_file():
             cfg = json.loads(Path(p).read_text(encoding="utf-8"))
             # thu_muc_lam_viec để trống hoặc còn là chữ mẫu "<...>" → <xưởng>/du-an/video-cay-canh khi có xưởng
@@ -53,7 +62,7 @@ def doc_du_an(thu_muc):
     d = Path(thu_muc)
     f = d / "du-an.json" if d.is_dir() else d
     if not f.is_file():
-        sys.exit(f"Không thấy du-an.json trong {thu_muc}. Chép mẫu từ {GOC_SKILL / 'du-an.mau.json'}.")
+        sys.exit(f"Không thấy du-an.json trong {thu_muc}. Chép mẫu từ {GOC_SKILL / 'assets' / 'du-an.mau.json'}.")
     return f.parent, json.loads(f.read_text(encoding="utf-8"))
 
 

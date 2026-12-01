@@ -1,6 +1,6 @@
 # Phân tích video mẫu "Anh chị làm du lịch, nghỉ dưỡng đâu rồi"
 
-Tệp: `video-mau/mau-nghi-duong.mp4`. Phân tích 23/11/2026 bằng FFmpeg (dò cắt cảnh, khung 1–2 hình/giây) và Whisper large-v3 (lời có mốc từng chữ). Khung lưu ở `phan-tich-mau/khung/`, tờ khung có giờ `to_01–03.jpg`, khung lớn `zoom6.jpg`, lời `loi.json`.
+Tệp: `assets/video-mau/mau-nghi-duong.mp4`. Phân tích 23/11/2026 bằng FFmpeg (dò cắt cảnh, khung 1–2 hình/giây) và Whisper large-v3 (lời có mốc từng chữ). Khung lưu ở `phan-tich-mau/khung/`, tờ khung có giờ `to_01–03.jpg`, khung lớn `zoom6.jpg`, lời `loi.json`.
 
 ## 1. Thông số
 

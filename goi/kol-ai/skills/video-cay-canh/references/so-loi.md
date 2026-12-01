@@ -12,7 +12,7 @@ Mỗi khi người dùng chê hoặc Claude tự bắt lỗi, ghi một dòng v�
 | 20/11/2026 | Muse chặn tạo video "country or region" | Tài khoản bị xếp vùng chưa mở | Dùng tài khoản dự phòng; tài khoản bị chặn chỉ làm ảnh |
 | 20/11/2026 | Muse chỉ tạo 4 ảnh mỗi lượt | Giới hạn của Muse | `lap_lenh.py` chia lượt 4 cảnh |
 | 20/11/2026 | File tải về nằm lại bừa trong Downloads | `gom_file.py` chỉ chép | `gom_file.py` chuyển hẳn file gốc vào `tai-ve-goc/` của dự án |
-| 20/11/2026 | Video không nhạc thì im, khách tưởng hỏng | Gói không kèm nhạc vì nhạc trend có bản quyền | Kèm nhạc CC0 (nay là 8 bài cắt sẵn đoạn hay) trong `nhac-mau/`, `dung.py` tự lót khi `thu_muc_nhac` để trống |
+| 20/11/2026 | Video không nhạc thì im, khách tưởng hỏng | Gói không kèm nhạc vì nhạc trend có bản quyền | Kèm nhạc CC0 (nay là 8 bài cắt sẵn đoạn hay) trong `assets/nhac-mau/`, `dung.py` tự lót khi `thu_muc_nhac` để trống |
 | 22/11/2026 | Video thử bị chê "cực kỳ chán" dù hình đẹp | Nhạc CC0 chọn theo tên bài, không đo: tối, đục (430–630 Hz), lót từ đoạn dạo đầu | Thay 8 bài sáng cắt sẵn đoạn hay; `dung.py` chọn theo không khí cảnh và có cổng đo nhạc (lô chốt 14/14 qua, video bị chê 2/2 trượt) |
 | 22/11/2026 | Cảnh lối trúc thua lô đã duyệt | Toàn một màu xanh, không nước, không đèn: giống rừng hoang hơn sân vườn có thiết kế | `kho-canh.md` mục "Ba thứ phải có"; `lap_lenh.py` nhắc khi thiếu ánh sáng có hướng, điểm nhấn màu, nước |
 | 23/11/2026 | Không ai so video thử với video đã duyệt | Thiếu người chấm so mẫu | Agent `sku-cc-cham-so-mau` + `to_so_sanh.py`; chỉ giao khi không thua mặt nào |

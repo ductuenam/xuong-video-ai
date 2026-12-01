@@ -9,7 +9,8 @@
   "goi_da_cai": [
     "video-nguoi-noi",
     "cat-ghep-quang-cao",
-    "kol-ai"
+    "kol-ai",
+    "video-gioi-thieu-va-chia-se"
   ],
   "dieu_kien_theo_skill": {
     "anh-bia-video": ["khoa-google-vertex"],
@@ -28,6 +29,7 @@
   },
   "loai_tai_nguyen": [
     "canh",
+    "anh",
     "nhac",
     "am"
   ],

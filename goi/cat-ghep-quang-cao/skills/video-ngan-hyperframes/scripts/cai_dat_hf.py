@@ -10,17 +10,22 @@ from pathlib import Path
 
 
 def cau_hinh_xuong():
-    """Đọc <bộ não>/.claude/xuong-video.json do bộ cài ghi: từ thư mục skill đi lên, rồi từ thư mục đang mở đi lên.
+    """Đọc cấu hình xưởng: ưu tiên XUONG_VIDEO_JSON -> .claude/xuong-video.json -> .agents/xuong-video.json.
     Thêm thư mục ffmpeg, node của xưởng vào đầu PATH của tiến trình này."""
+    ung_vien = []
+    if os.environ.get("XUONG_VIDEO_JSON"):
+        ung_vien.append(Path(os.environ["XUONG_VIDEO_JSON"]))
     for goc in (Path(__file__).resolve(), Path.cwd().resolve()):
         for p in (goc, *goc.parents):
-            f = p / ".claude" / "xuong-video.json"
-            if f.is_file():
-                c = json.loads(f.read_text(encoding="utf-8"))
-                for d in reversed(c.get("bin", [])):
-                    if d and d not in os.environ.get("PATH", "").split(os.pathsep):
-                        os.environ["PATH"] = d + os.pathsep + os.environ.get("PATH", "")
-                return c
+            ung_vien.append(p / ".claude" / "xuong-video.json")
+            ung_vien.append(p / ".agents" / "xuong-video.json")
+    for f in ung_vien:
+        if f.is_file():
+            c = json.loads(f.read_text(encoding="utf-8"))
+            for d in reversed(c.get("bin", [])):
+                if d and d not in os.environ.get("PATH", "").split(os.pathsep):
+                    os.environ["PATH"] = d + os.pathsep + os.environ.get("PATH", "")
+            return c
     return {}
 
 
@@ -41,7 +46,7 @@ def main():
     if not shutil.which("ffmpeg"):
         sys.exit("✘ Chưa có FFmpeg trên PATH.")
     ENGINE_HF.mkdir(parents=True, exist_ok=True)
-    shutil.copytree(GOC / "engine-hf", ENGINE_HF, dirs_exist_ok=True)
+    shutil.copytree(GOC / "assets" / "engine-hf", ENGINE_HF, dirs_exist_ok=True)
     print("Cài gói (hyperframes, react, font tiếng Việt)…")
     subprocess.run([NPM, "install", "--no-fund", "--no-audit"], cwd=ENGINE_HF, check=True)
     print("Tải Chrome riêng cho HyperFrames…")

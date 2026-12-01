@@ -8,7 +8,7 @@ import argparse
 import datetime as dt
 import json
 import os
-from chung import cau_hinh_xuong
+from chung import CFG, STUDIO, XUONG_GOC, cau_hinh_xuong
 
 cau_hinh_xuong()  # thêm ffmpeg/node của xưởng vào PATH
 import shutil
@@ -19,11 +19,11 @@ from pathlib import Path
 
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 SKILL = Path(__file__).resolve().parent.parent
-CFG = json.loads((SKILL / "config.json").read_text(encoding="utf-8"))
 KHO = Path(CFG["kho_tai_nguyen"])
 VAULT = Path(CFG["obsidian_vault"])
 RA = VAULT / CFG.get("obsidian_thu_muc", "00-Inbox/AI/Claude/Kho tai nguyen video")
-CACHE = SKILL / ".cache" / "kho_tai_nguyen.json"
+_CACHE_DIR = (STUDIO / ".cache") if XUONG_GOC else (SKILL / ".cache")
+CACHE = _CACHE_DIR / "kho_tai_nguyen.json"
 
 AUDIO = {".mp3", ".wav", ".m4a", ".aac", ".ogg", ".flac"}
 VIDEO = {".mp4", ".mov", ".webm", ".mkv"}
@@ -177,7 +177,7 @@ DAU = (f"> Ghi chú **tự sinh** — đừng sửa tay (lần chạy sau sẽ g
        f"> Kho: `{KHO}` · quét {dt.datetime.now():%d/%m/%Y %H:%M}\n\n")
 
 
-NHAC_PT = SKILL / ".cache" / "nhac_phan_tich.json"   # thẻ nhạc do phan_tich_nhac.py sinh
+NHAC_PT = _CACHE_DIR / "nhac_phan_tich.json"   # thẻ nhạc do phan_tich_nhac.py sinh
 ICON_LOI = {"khong": "🎻", "nghi": "❓", "co": "🎤"}
 NHAC = "Kho tai nguyen video - Nhac nen"
 

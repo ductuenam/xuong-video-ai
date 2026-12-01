@@ -5,7 +5,7 @@ Dùng:
   python viet_lenh.py video <thư mục video> → tin1.txt (2 cảnh nói s1-noi, s2-noi), loi1.txt, loi2.txt
 
 KOL lấy từ <thu_muc_kol>/kol.json (cau-hinh.json). video.json trong thư mục video có:
-  ten, mo_ta, chi_tiet_khoa[], phoi (đồ phối), v1, l1, v2, l2  (mẫu: video.mau.json của skill)
+  ten, mo_ta, chi_tiet_khoa[], phoi (đồ phối), v1, l1, v2, l2  (mẫu: assets/video.mau.json của skill)
 Các câu về giọng, nét mặt, mắt, máy đứng yên, quay lưng, dứt lời là phần chặn lỗi đã học: không sửa,
 chỉ đổi mô tả trang phục, động tác chi tiết và lời. Lời qua 2 cổng: độ dài/chữ viết tắt và CỔNG NGUỒN.
 """

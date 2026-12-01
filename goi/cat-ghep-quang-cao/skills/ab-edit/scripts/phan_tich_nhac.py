@@ -15,13 +15,13 @@ import numpy as np
 
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 sys.path.insert(0, str(Path(__file__).parent))
-from chung import tim_ffmpeg  # noqa: E402
+from chung import CFG, STUDIO, XUONG_GOC, tim_ffmpeg  # noqa: E402
 
 SKILL = Path(__file__).resolve().parent.parent
-CFG = json.loads((SKILL / "config.json").read_text(encoding="utf-8"))
 KHO = Path(CFG["kho_tai_nguyen"])
-CACHE_KHO = SKILL / ".cache" / "kho_tai_nguyen.json"
-OUT = SKILL / ".cache" / "nhac_phan_tich.json"
+_CACHE_DIR = (STUDIO / ".cache") if XUONG_GOC else (SKILL / ".cache")
+CACHE_KHO = _CACHE_DIR / "kho_tai_nguyen.json"
+OUT = _CACHE_DIR / "nhac_phan_tich.json"
 AST = "MIT/ast-finetuned-audioset-10-10-0.4593"
 
 LA_SFX = ("sfx", "sound effect", "kho-am-thanh")

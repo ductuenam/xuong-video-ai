@@ -7,7 +7,7 @@ import shutil
 import subprocess
 from pathlib import Path
 
-from chung import BRANDS, CFG, STUDIO, XUONG, XUONG_GOC, tim_ffmpeg
+from chung import BRANDS, CFG, STUDIO, THU_MUC_BRANDS, XUONG, XUONG_GOC, tim_ffmpeg
 
 THIEU = []
 
@@ -49,7 +49,7 @@ if STUDIO.is_dir():
             if not (STUDIO / d).is_dir():
                 ng(f"Thư mục {d}", "chạy tao_du_an.py một lần sẽ tự tạo")
 else:
-    ng("Thư mục studio", f"chạy tao_du_an.py một lần sẽ tự tạo, hoặc sửa 'studio' trong config.json (đang là {STUDIO})")
+    ng("Thư mục studio", f"chạy tao_du_an.py một lần sẽ tự tạo, hoặc sửa 'studio' trong <xưởng>/cau-hinh/ab-edit.json (đang là {STUDIO})")
 
 # FFmpeg + bộ lọc
 try:
@@ -92,7 +92,7 @@ for ten, vi, cai in [("faster-whisper", "nghe lời tiếng Việt", "faster-whi
 
 # Chrome (quay khối chữ / đồ hoạ HTML)
 ch = Path(CFG.get("chrome", ""))
-ok("Google Chrome", str(ch)) if ch.exists() else ng("Google Chrome", "cài Chrome hoặc sửa 'chrome' trong config.json")
+ok("Google Chrome", str(ch)) if ch.exists() else ng("Google Chrome", "cài Chrome hoặc sửa 'chrome' trong <xưởng>/cau-hinh/ab-edit.json")
 
 # GPU
 g = chay(["nvidia-smi", "--query-gpu=name,memory.total", "--format=csv,noheader"])
@@ -104,6 +104,6 @@ for ten in ("bebas", "montserrat", "bevietnam"):
     print(f"  {'✔' if any(ten in f for f in fonts) else '⚠'} Font {ten} {'đã cài' if any(ten in f for f in fonts) else 'chưa cài — khối chữ dùng Google Fonts dự phòng'}")
 
 # Thương hiệu
-br = sorted(p.stem for p in BRANDS.glob("*.json") if not p.stem.startswith("_"))
-ok("Thương hiệu", ", ".join(br)) if br else ng("Thương hiệu", "chép brands/_mau.json thành brands/<tên>.json")
+br = sorted({p.stem for d in THU_MUC_BRANDS if d.is_dir() for p in d.glob("*.json") if not p.stem.startswith("_")})
+ok("Thương hiệu", ", ".join(br)) if br else ng("Thương hiệu", "chép assets/brands/_mau.json thành <xưởng>/cau-hinh/brands/<tên>.json")
 print("→ Đủ công cụ." if not THIEU else f"→ Còn thiếu {len(THIEU)} mục ✘ ở trên.")

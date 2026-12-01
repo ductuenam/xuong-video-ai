@@ -91,5 +91,5 @@
  ],
  "phach": 0.5265,
  "nen": "phong",
- "_ghi_chu": "Mẫu kế hoạch của một video ĐẠT 9,02/10 (nền phòng khách, 3 bộ). phach/nhac_tu ở đây là của bài nhạc dùng lúc đó, KHÔNG phải bài trong nhac-mau/ (bài đó: phach 0.4839, nhac_tu 4.274). Đổi bài thì đo lại bằng scripts/do_phach.py. Ảnh góc cảnh toàn 0,38 là cho nền phòng; phông trơn dùng 0,30. Mỗi đoạn: clip, tu, den (giây trong clip), bo, goc_cao, goc_vi_tri."
+ "_ghi_chu": "Mẫu kế hoạch của một video ĐẠT 9,02/10 (nền phòng khách, 3 bộ). phach/nhac_tu ở đây là của bài nhạc dùng lúc đó, KHÔNG phải bài trong assets/nhac-mau/ (bài đó: phach 0.4839, nhac_tu 4.274). Đổi bài thì đo lại bằng scripts/do_phach.py. Ảnh góc cảnh toàn 0,38 là cho nền phòng; phông trơn dùng 0,30. Mỗi đoạn: clip, tu, den (giây trong clip), bo, goc_cao, goc_vi_tri."
 }

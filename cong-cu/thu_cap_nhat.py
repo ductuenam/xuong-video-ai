@@ -27,7 +27,7 @@ if T.exists():
 R, KN, MAY, NHA, RAC = T / 'repo', T / 'kn', T / 'may', T / 'nha', T / 'rac'
 B = T / 'Bộ Não Thử'
 os.environ.update(XUONG_NHA=str(NHA), XUONG_THU_RAC=str(RAC))
-for k in ('XUONG_XEM', 'XUONG_DON_BAN_CU', 'XUONG_CAI_LAI', 'XUONG_THU_O_TRONG'):
+for k in ('XUONG_XEM', 'XUONG_DON_BAN_CU', 'XUONG_CAI_LAI', 'XUONG_THU_O_TRONG', 'XUONG_TRAM_SO_0'):
     os.environ.pop(k, None)
 for d in ('cai', 'cong-cu', 'goi', 'xuong-mau', 'third_party'):
     shutil.copytree(KHO / d, R / d, ignore=shutil.ignore_patterns('__pycache__', 'node_modules'))
@@ -114,13 +114,23 @@ def dong_goi(v):
 sua_pb(phien_ban_tai_nguyen='v0', phien_ban='0.9.0', goi_nganh={}, co_gi_moi={'0.9.1': 'Dòng thử có gì mới của bản 0.9.1.'})
 dong_goi('v1')
 
+# ================= T0 Chuẩn hóa cấu trúc 13 skill (SOP-03) & Cổng Zero-Leakage
+CHO_PHEP_SKILL = {'SKILL.md', 'scripts', 'references', 'assets'}
+ds_skill_kho = sorted((KHO / 'goi').glob('*/skills/*'))
+kiem(len(ds_skill_kho) == 13 and all({p.name for p in sk.iterdir()} <= CHO_PHEP_SKILL for sk in ds_skill_kho),
+     'T0 SOP-03: đủ 13 skill trong goi/*/skills/*/ chỉ chứa {SKILL.md, scripts, references, assets}')
+r_rori = subprocess.run([sys.executable, '-X', 'utf8', str(KHO / 'cong-cu' / 'dong_bo_tram_0.py'), '--kiem-ro-ri'],
+                        capture_output=True, text=True, encoding='utf-8')
+kiem(r_rori.returncode == 0 and 'KIỂM RÒ RỈ XANH' in r_rori.stdout,
+     'T0 Zero-Leakage: dong_bo_tram_0.py --kiem-ro-ri đạt XANH')
+
 # ---- nạp bộ cài, thay các bước nặng bằng bản giả
 sys.path.insert(0, str(R / 'cai'))
 import cai_xuong as cx  # noqa: E402
 import an_toan  # noqa: E402
 cx.ffmpeg_node = lambda may: {}
 cx.thu_vien = lambda uv, gpu: None
-cx.engine = lambda nguon, may: MAY / 'engine'
+cx.engine = lambda nguon, may, *a, **k: MAY / 'engine'
 cx.whisper = lambda ram, gpu: 'small'
 cx.dung_thu = lambda xuong, may: True
 cx.ram_gb = lambda: 8
@@ -155,9 +165,12 @@ rc, out = chay()
 X = cx.xuong_da_cai(B)
 kiem(rc == 0 and X and 'Tải gói kho-canh-nhe' in out, 'T1 cài mới: tải gói đủ, xưởng sẵn sàng')
 kiem((B / '.agents' / 'skills' / 'cap-nhat-xuong' / 'SKILL.md').is_file()
+     and (B / '.claude' / 'xuong-video.json').is_file()
+     and (B / '.agents' / 'xuong-video.json').is_file()
+     and (X / 'cau-hinh').is_dir()
      and (B / 'AGENTS.md').is_file()
      and 'đồng bộ tài nguyên video' in (B / 'AGENTS.md').read_text(encoding='utf-8'),
-     'T1 Antigravity: đồng bộ đủ .agents/skills/ và AGENTS.md')
+     'T1 Antigravity + Đa trạm: đồng bộ đủ .agents/skills/, xuong-video.json kép, cau-hinh/ và AGENTS.md')
 kiem((X / '.dau-van-tay.json').is_file(), 'T3 chuẩn bị: bộ cài ghi dấu vân tay tệp đã cài')
 rc, out = chay()
 kiem('ĐÃ LÀ BẢN MỚI NHẤT' in out and 'Kiểm máy' not in out, 'T2 không có gì mới: báo một dòng, không chạy bước nào')
@@ -301,10 +314,11 @@ kiem('PHÁT HIỆN BẢN CŨ' not in out, 'T9 lần sau: không còn dấu vết
 rc, out = chay(XUONG_CAI_LAI='1')
 kiem(rc == 0 and 'Kiểm máy' in out and 'đã có, bỏ qua tải' in out, 'cài lại: chạy đủ bước, không tải lại tài nguyên')
 
-# ================= T14 Trạm ZAIOS (2 mặt phẳng: Founder + Thương hiệu)
+# ================= T14 Trạm ZAIOS Khách hàng (ZAIOS.md + home/ + workspace/)
 dong_goi('v3')  # dựng gói đủ v3 để thử cài mới trên Trạm ZAIOS
 Z = T / 'Tram-ZAIOS'
 (Z / 'data' / 'omnihub' / 'brands_knowledge' / 'zenotera' / 'brain').mkdir(parents=True)
+(Z / 'home' / 'skills').mkdir(parents=True)
 (Z / 'workspace').mkdir(parents=True)
 (Z / 'ZAIOS.md').write_text('# ZAIOS Test Station\n', encoding='utf-8')
 (Z / 'AGENTS.md').write_text('<!-- GENERATED FILE - DO NOT EDIT -->\n', encoding='utf-8')
@@ -315,13 +329,23 @@ with contextlib.redirect_stdout(buf_z):
     rc_z = cx.main()
 xz = cx.xuong_da_cai(Z)
 bdz = (xz / 'BAN_DO_BO_NAO.md').read_text(encoding='utf-8') if xz else ''
-kiem(rc_z == 0 and xz == Z / 'workspace' / 'xuong-video', 'T14 ZAIOS: đặt xưởng gọn trong workspace/xuong-video')
+kiem(rc_z == 0 and xz == Z / 'workspace' / 'xuong-video' and (xz / 'cau-hinh').is_dir(),
+     'T14 ZAIOS Khách: đặt xưởng gọn trong workspace/xuong-video kèm cau-hinh/')
 kiem('Lớp A — Bộ Não Founder' in bdz and 'Lớp B — Bộ Não Thương Hiệu' in bdz and '`zenotera`' in bdz,
-     'T14 ZAIOS: sinh BAN_DO_BO_NAO.md 2 lớp Founder + Thương hiệu')
+     'T14 ZAIOS Khách: sinh BAN_DO_BO_NAO.md 2 lớp Founder + Thương hiệu')
 kiem((Z / '.claude' / 'skills' / 'cap-nhat-xuong' / 'SKILL.md').is_file()
      and (Z / '.agents' / 'skills' / 'cap-nhat-xuong' / 'SKILL.md').is_file()
+     and (Z / '.claude' / 'xuong-video.json').is_file()
+     and (Z / '.agents' / 'xuong-video.json').is_file()
      and (Z / 'AGENTS.md').read_text(encoding='utf-8') == '<!-- GENERATED FILE - DO NOT EDIT -->\n',
-     'T14 ZAIOS: đồng bộ skill Claude + Antigravity và không sửa AGENTS.md gốc')
+     'T14 ZAIOS Khách: đồng bộ skill + xuong-video.json cho cả Claude & Antigravity, không sửa AGENTS.md gốc')
+ten_13_skill = {sk.name for sk in ds_skill_kho}
+da_home_z = {d.name for d in (Z / 'home' / 'skills').iterdir() if d.is_dir() and (d / 'SKILL.md').is_file()}
+fm_home = (Z / 'home' / 'skills' / 'video-ngan-nguoi-noi' / 'SKILL.md').read_text(encoding='utf-8')
+kiem(da_home_z == ten_13_skill
+     and 'scope: "station-global"' in fm_home
+     and (Z / 'home' / 'skills' / 'video-ngan-nguoi-noi' / 'assets' / 'engine' / 'package.json').is_file(),
+     'T14 ZAIOS Khách: chép đủ 13 skill vào home/skills/ (có metadata station-global + bảo toàn assets/)')
 
 # ================= T15 Gói mở rộng theo ngành (xem + tải theo yêu cầu + ghi nhớ goi_da_tai)
 if 'anh' in chon:
@@ -339,6 +363,44 @@ if 'anh' in chon:
     xj_z = json.loads((xz / 'xuong.json').read_text(encoding='utf-8'))
     kiem(rc_t == 0 and 'nganh/lam-dep' in (xj_z.get('goi_da_tai') or {}) and 'lam-dep' in (xz / 'tai-nguyen' / 'anh' / 'CHI_MUC.md').read_text(encoding='utf-8'),
          'T15 Gói ngành: XUONG_THEM_NGANH tải đúng gói lam-dep, lưu goi_da_tai và cập nhật CHI_MUC.md')
+
+# ================= T16 Chế độ Trạm số 0 (che_do="tram-so-0") & Xuất 1 chiều dong_bo_tram_0.py
+Z0 = T / 'Tram-So-0'
+(Z0 / 'ZAIOS.md').parent.mkdir(parents=True, exist_ok=True)
+(Z0 / 'ZAIOS.md').write_text('# ZAIOS Station 0\n', encoding='utf-8')
+(Z0 / 'workspace' / 'xuong-video' / 'tai-nguyen').mkdir(parents=True)
+(Z0 / 'workspace' / 'xuong-video' / 'xuong.json').write_text(
+    json.dumps({'che_do': 'tram-so-0', 'phien_ban': '0.1.0', 'phien_ban_tai_nguyen': 'v1'}), encoding='utf-8')
+shutil.copytree(Z / 'home' / 'skills', Z0 / 'home' / 'skills')
+dau_tram_0 = '\n<!-- DẤU CHỦ QUYỀN TRẠM SỐ 0 KHÔNG ĐƯỢC GHI ĐÈ -->\n'
+sk_t0 = Z0 / 'home' / 'skills' / 'video-ngan-nguoi-noi' / 'SKILL.md'
+sk_t0.write_text(sk_t0.read_text(encoding='utf-8') + dau_tram_0, encoding='utf-8')
+(Z0 / 'home' / 'skills' / 'skill-noi-bo-rieng' / 'evals').mkdir(parents=True)
+(Z0 / 'home' / 'skills' / 'skill-noi-bo-rieng' / 'SKILL.md').write_text('---\nname: skill-noi-bo-rieng\ndescription: Nội bộ\n---\n', encoding='utf-8')
+
+sys.argv = ['cai_xuong.py', '--bo-nao', str(Z0), '--may', str(MAY), '--nguon', str(R), '--uv', 'uv', '--goi', 'nhe']
+cx.canh_bao.clear()
+buf_z0 = io.StringIO()
+with contextlib.redirect_stdout(buf_z0):
+    rc_z0 = cx.main()
+xj_z0 = json.loads((Z0 / 'workspace' / 'xuong-video' / 'xuong.json').read_text(encoding='utf-8'))
+kiem(rc_z0 == 0
+     and dau_tram_0 in sk_t0.read_text(encoding='utf-8')
+     and not (Z0 / '.claude' / 'skills' / 'video-ngan-nguoi-noi').exists()
+     and xj_z0.get('che_do') == 'tram-so-0'
+     and 'Tải gói' not in buf_z0.getvalue()
+     and (Z0 / '.claude' / 'xuong-video.json').is_file()
+     and (Z0 / '.agents' / 'xuong-video.json').is_file(),
+     'T16 Trạm số 0: không tải zip R2, không ghi đè ngược home/skills/ hay .claude/.agents/skills/, giữ che_do="tram-so-0"')
+
+r_db = subprocess.run([sys.executable, '-X', 'utf8', str(R / 'cong-cu' / 'dong_bo_tram_0.py'), '--tram-0', str(Z0), '--ghi'],
+                      capture_output=True, text=True, encoding='utf-8')
+sk_xuat = (R / 'goi' / 'video-nguoi-noi' / 'skills' / 'video-ngan-nguoi-noi' / 'SKILL.md').read_text(encoding='utf-8')
+kiem(r_db.returncode == 0
+     and dau_tram_0 in sk_xuat
+     and 'scope: "station-global"' not in sk_xuat
+     and not list((R / 'goi').rglob('skill-noi-bo-rieng')),
+     'T16 Xuất 1 chiều dong_bo_tram_0.py: xuất đúng 13 skill từ home/skills/, lọc sạch metadata nội bộ và chặn skill ngoài bản kê')
 
 print('\nKẾT QUẢ:', 'ĐẠT HẾT' if ok else 'CÓ MỤC HỎNG')
 sys.exit(0 if ok else 1)

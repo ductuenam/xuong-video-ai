@@ -2,7 +2,7 @@
   python dung_hf.py <thư mục dự án> [--tu chuan-bi|bundle|anh-tinh|render|tiep] [--den <bước>] [--het]
 
 Dùng chung toàn bộ dữ liệu của skill video-ngan-nguoi-noi: doan.json, loi.txt, canh.json, props.json, public/.
-Mã cảnh vẫn là engine/src/MoHinh.tsx của skill chính, chạy qua lớp thay thế shim/ nên không phải vẽ lại cảnh nào.
+Mã cảnh vẫn là assets/engine/src/MoHinh.tsx của skill chính, chạy qua lớp thay thế shim/ nên không phải vẽ lại cảnh nào.
 
   chuan-bi  chạy dung.py của skill chính đến bước canh (master, phụ đề, props.json) nếu chưa có
   bundle    đóng app.js + font cục bộ + index.html vào render/hf/, liên kết public/ thành render/hf/assets/
@@ -23,24 +23,40 @@ from pathlib import Path
 
 
 def cau_hinh_xuong():
-    """Đọc <bộ não>/.claude/xuong-video.json do bộ cài ghi: từ thư mục skill đi lên, rồi từ thư mục đang mở đi lên.
+    """Đọc cấu hình xưởng: ưu tiên XUONG_VIDEO_JSON -> .claude/xuong-video.json -> .agents/xuong-video.json.
     Thêm thư mục ffmpeg, node của xưởng vào đầu PATH của tiến trình này."""
+    ung_vien = []
+    if os.environ.get("XUONG_VIDEO_JSON"):
+        ung_vien.append(Path(os.environ["XUONG_VIDEO_JSON"]))
     for goc in (Path(__file__).resolve(), Path.cwd().resolve()):
         for p in (goc, *goc.parents):
-            f = p / ".claude" / "xuong-video.json"
-            if f.is_file():
-                c = json.loads(f.read_text(encoding="utf-8"))
-                for d in reversed(c.get("bin", [])):
-                    if d and d not in os.environ.get("PATH", "").split(os.pathsep):
-                        os.environ["PATH"] = d + os.pathsep + os.environ.get("PATH", "")
-                return c
+            ung_vien.append(p / ".claude" / "xuong-video.json")
+            ung_vien.append(p / ".agents" / "xuong-video.json")
+    for f in ung_vien:
+        if f.is_file():
+            c = json.loads(f.read_text(encoding="utf-8"))
+            for d in reversed(c.get("bin", [])):
+                if d and d not in os.environ.get("PATH", "").split(os.pathsep):
+                    os.environ["PATH"] = d + os.pathsep + os.environ.get("PATH", "")
+            return c
     return {}
+
+
+def _tim_skill(goc_skill: Path, ten_skill: str) -> Path:
+    ngang = goc_skill.parent / ten_skill
+    if (ngang / "SKILL.md").is_file():
+        return ngang
+    if len(goc_skill.parents) >= 3:
+        for p in sorted(goc_skill.parents[2].glob(f"*/skills/{ten_skill}")):
+            if (p / "SKILL.md").is_file():
+                return p
+    return ngang
 
 
 XUONG_CFG = cau_hinh_xuong()
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-# Cùng nằm trong <bộ não>/.claude/skills/ nên lấy ngang hàng với skill này
-SKILL_CHINH = Path(__file__).resolve().parents[2] / "video-ngan-nguoi-noi"
+# Dò skill anh em video-ngan-nguoi-noi (cài phẳng hoặc trong kho goi/*/skills/)
+SKILL_CHINH = _tim_skill(Path(__file__).resolve().parent.parent, "video-ngan-nguoi-noi")
 sys.path.insert(0, str(SKILL_CHINH / "scripts"))
 from chung import GOC_SKILL, doc, ghi, ho_so  # noqa: E402
 
@@ -87,7 +103,7 @@ def b_bundle(da, h):
     if not (ENGINE_HF / "node_modules").exists():
         sys.exit("✘ Chưa cài engine dự phòng. Chạy: python cai_dat_hf.py")
     # Mã cảnh lấy từ skill chính mỗi lần dựng: sửa MoHinh.tsx ở đó là bản dự phòng có luôn
-    shutil.copytree(GOC_SKILL / "engine" / "src", ENGINE_HF / "src", dirs_exist_ok=True)
+    shutil.copytree(GOC_SKILL / "assets" / "engine" / "src", ENGINE_HF / "src", dirs_exist_ok=True)
     ghi(ENGINE_HF / "src" / "kenh.json", {k: h[k] for k in TRUONG_KENH})
     ra = da / "render" / "hf"
     ra.mkdir(parents=True, exist_ok=True)

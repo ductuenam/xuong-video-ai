@@ -75,11 +75,11 @@ def phu_de(ds, tu):
 
 
 def kiem(bang, da):
-    ma = (GOC / "engine" / "src" / "DoHoa.tsx").read_text(encoding="utf-8")
+    ma = (GOC / "assets" / "engine" / "src" / "DoHoa.tsx").read_text(encoding="utf-8")
     khoi = ma[ma.index("const DANH_SACH"):]
     cac_lop = set(re.findall(r"(?:'([\w-]+)'|\b(\w+)): [A-Z]\w+[,\s}]", khoi[:khoi.index("};")]))
     cac_lop = {a or b for a, b in cac_lop}
-    net = (GOC / "engine" / "src" / "thanh-phan" / "netBieuTuong.ts").read_text(encoding="utf-8")
+    net = (GOC / "assets" / "engine" / "src" / "thanh-phan" / "netBieuTuong.ts").read_text(encoding="utf-8")
     bieu_tuong = set(re.findall(r"^  (\w+): \[", net, re.M))
     loi, truoc = [], 0.0
 

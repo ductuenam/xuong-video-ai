@@ -5,8 +5,8 @@ Dùng:
   python viet_lenh.py anh  <thư mục video> → lenh-anh.txt (Bước 2: ảnh KOL mặc sản phẩm)
   python viet_lenh.py video <thư mục video> → tin1.txt (3 cảnh nói), tin2.txt (2 cảnh cận), loi1-3.txt
 
-kol.json nằm trong thu_muc_kol (mẫu: kol.mau.json của skill). video.json nằm trong thư mục video
-(mẫu: video.mau.json). Các câu về giọng, nét mặt, mắt, tay, dứt câu trước giây 8,5 là phần đã chạy đạt,
+kol.json nằm trong thu_muc_kol (mẫu: assets/kol.mau.json của skill). video.json nằm trong thư mục video
+(mẫu: assets/video.mau.json). Các câu về giọng, nét mặt, mắt, tay, dứt câu trước giây 8,5 là phần đã chạy đạt,
 không sửa; chỉ đổi mô tả trang phục, động tác chi tiết và lời.
 """
 import json
@@ -143,7 +143,7 @@ def main():
     d_kol = thu_muc(cfg, "thu_muc_kol")
     f_kol = d_kol / "kol.json"
     if not f_kol.is_file():
-        sys.exit(f"Chưa có {f_kol}. Chép kol.mau.json của skill vào đó rồi điền (Bước 0).")
+        sys.exit(f"Chưa có {f_kol}. Chép assets/kol.mau.json của skill vào đó rồi điền (Bước 0).")
     kol = json.loads(f_kol.read_text(encoding="utf-8"))
     if sys.argv[1] == "kol":
         kol.setdefault("mo_ta_chan", CHAN_MAC_DINH)

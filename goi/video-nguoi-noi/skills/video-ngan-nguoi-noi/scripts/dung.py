@@ -32,7 +32,7 @@ def b_script(ten, da):
 def dong_bo_engine(h, da=None):
     if not (ENGINE / "node_modules").exists():
         sys.exit(f"✘ Chưa cài engine ở {ENGINE}. Hãy chạy lại câu lệnh cài Xưởng Video AI.")
-    shutil.copytree(GOC_SKILL / "engine" / "src", ENGINE / "src", dirs_exist_ok=True)
+    shutil.copytree(GOC_SKILL / "assets" / "engine" / "src", ENGINE / "src", dirs_exist_ok=True)
     kenh = {k: h.get(k, "") for k in TRUONG_KENH}
     if str(kenh.get("ten", "")).strip().upper() == "TÊN KÊNH":  # hồ sơ mẫu chưa điền: không in chữ mẫu lên video (thử 24/11/2026)
         kenh["ten"] = ""

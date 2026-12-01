@@ -69,7 +69,7 @@ Chân bị che hết (váy dài, quần dài) thì chấm `chan=0` (không thấ
 | Mặt | Chạy thử với KOL mới do Muse tạo, mặt kém sang, không ai so với mặt chuẩn; người soát chỉ ghi "mặt giữ sát" | Cổng khóa mặt: tờ so mặt từng cảnh + phiếu điểm, dưới 4 là chặn; chọn KOL chuẩn có gương mặt ưa nhìn ngay ở Bước 0 |
 | Chân | Chân trần da hồng sẫm, đầu gối thâm, chân to ở cận chân, vẫn được giao | Câu chân trong lệnh ảnh và lệnh clip (`mo_ta_chan`); tờ so chân và số đo màu da trong cổng khóa mặt |
 | Áo | Áo dạ cổ lá sen bị vẽ thành cổ đứng, chấm là lỗi nhẹ rồi vẫn giao | `chi_tiet_khoa` trong video.json (ghi cả cái KHÔNG được thành); sai mẫu áo ở ảnh gốc là CHẶN |
-| Chấm | Chấm điểm tuyệt đối 8,6/10 mà không đặt cạnh video mẫu, video thua mẫu vẫn qua | Người soát vòng 2 so thành phẩm cạnh 2 video trong `video-mau/`; kém ở mặt nào là chưa giao |
+| Chấm | Chấm điểm tuyệt đối 8,6/10 mà không đặt cạnh video mẫu, video thua mẫu vẫn qua | Người soát vòng 2 so thành phẩm cạnh 2 video trong `assets/video-mau/`; kém ở mặt nào là chưa giao |
 | Mặt | Lệnh giọng "hào hứng" làm cảnh nói nghiêng đầu mạnh, cười toác lộ lợi, mặt tròn bè, mắt mở tròn, mày nhướn: cổng khóa mặt chấm 3, phải tạo lại | Câu giữ mặt trong lệnh: mặt thon, mắt hiền, không mở to mắt tròn, không nhướn mày, không cười toác, đầu nghiêng tối đa 10 độ; cảnh 1 mở bằng đứng thẳng vẫy chào, không nghiêng người |
 | Áo | Cảnh xoay: chân váy bí (gấu phồng) đổi thành váy xòe xếp ly giữa clip rồi đổi lại | Ghi kiểu váy vào `chi_tiet_khoa` kèm "không xếp ly, không xòe"; cổng khóa mặt soi cả trang phục cảnh 3 |
 | Muse | Tạo lại một cảnh với cùng tên tệp: trang hiện bản cũ ở cả hai thẻ, tải nhầm bản cũ | Đặt tên mới khi tạo lại (`s3-xoay-b.mp4`), so md5 với bản cũ trước khi dùng |

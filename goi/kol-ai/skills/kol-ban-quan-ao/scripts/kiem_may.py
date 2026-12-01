@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from chung import GOC_SKILL, doc_cau_hinh, in_utf8  # noqa: E402
+from chung import GOC_SKILL, XUONG, doc_cau_hinh, in_utf8  # noqa: E402
 
 
 def dong(ok, chu, sua=""):
@@ -31,9 +31,10 @@ def main():
     tot &= dong(bool(shutil.which("ffmpeg") and shutil.which("ffprobe")), "ffmpeg và ffprobe",
                 "Chạy: winget install Gyan.FFmpeg rồi mở lại Claude.")
     cfg = doc_cau_hinh(bat_buoc=False)
+    dich_cfg = (Path(XUONG["xuong"]) / "cau-hinh" / f"{GOC_SKILL.name}.json") if XUONG.get("xuong") else (GOC_SKILL / "cau-hinh.json")
     du = True  # cấu hình đã điền đủ chưa (không ảnh hưởng MÁY SẴN SÀNG)
-    if not dong(cfg is not None, "File cấu hình cau-hinh.json",
-                f"Chép {GOC_SKILL / 'cau-hinh.mau.json'} thành cau-hinh.json rồi điền."):
+    if not dong(cfg is not None, f"File cấu hình ({dich_cfg})",
+                f"Chép {GOC_SKILL / 'assets' / 'cau-hinh.mau.json'} thành {dich_cfg} rồi điền."):
         du = False
     else:
         for k in ("thu_muc_lam_viec", "thu_muc_tai_ve", "thu_muc_kho", "thu_muc_kol"):

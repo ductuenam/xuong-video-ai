@@ -1,6 +1,6 @@
 ---
 name: video-ngan-nguoi-noi
-description: Sản xuất trọn một video ngắn dọc 9:16 dạng người thật nói đầu và cuối, đoạn giữa là giọng trên mô hình đồ họa và cảnh AI: viết kịch bản từ video mẫu hoặc chủ đề, kiểm nguồn, nhắc tạo cảnh trám trên Google Flow, dựng từ file quay, tự nghiệm thu, làm ảnh bìa, viết content đăng kèm và giao đủ trong một thư mục. Dùng ngay khi người dùng muốn làm video review công cụ, video giải nỗi đau, viết kịch bản video ngắn, làm lại theo video mẫu, dựng file vừa quay theo phong cách kênh, viết caption cho video của kênh, hoặc câu ngắn "Edit video <tên file> cho tôi" (tự cắt lặng, nói hỏng, thêm phụ đề, nhạc; agent video-dung dựng, video-cham-diem chấm), hoặc "Dựng một video giới thiệu bản thân cho tôi theo cấu trúc BNI" (tự hỏi một lượt thông tin còn thiếu, tự ghi hồ sơ, tự dùng ảnh, video của người dùng nếu có, không có thì không mặt, giọng AI miễn phí), kể cả khi không nói chữ "skill". Không hỏi duyệt từng bước. Không dùng cho cắt livestream, làm biến thể quảng cáo hay dựng có duyệt từng bước (dùng skill ab-edit).
+description: "Sản xuất trọn một video ngắn dọc 9:16 dạng người thật nói đầu và cuối, đoạn giữa là giọng trên mô hình đồ họa và cảnh AI: viết kịch bản từ video mẫu hoặc chủ đề, kiểm nguồn, nhắc tạo cảnh trám trên Google Flow, dựng từ file quay, tự nghiệm thu, làm ảnh bìa, viết content đăng kèm và giao đủ trong một thư mục. Dùng ngay khi người dùng muốn làm video review công cụ, video giải nỗi đau, viết kịch bản video ngắn, làm lại theo video mẫu, dựng file vừa quay theo phong cách kênh, viết caption cho video của kênh, hoặc câu ngắn \"Edit video <tên file> cho tôi\" (tự cắt lặng, nói hỏng, thêm phụ đề, nhạc; agent video-dung dựng, video-cham-diem chấm), hoặc \"Dựng một video giới thiệu bản thân cho tôi theo cấu trúc BNI\" (tự hỏi một lượt thông tin còn thiếu, tự ghi hồ sơ, tự dùng ảnh, video của người dùng nếu có, không có thì không mặt, giọng AI miễn phí), kể cả khi không nói chữ \"skill\". Không hỏi duyệt từng bước. Không dùng cho cắt livestream, làm biến thể quảng cáo hay dựng có duyệt từng bước (dùn..."
 ---
 
 # Sản xuất video ngắn người nói
@@ -49,17 +49,17 @@ Không chắc file nào là file quay thì đối chiếu mặt với ảnh tron
 
 ## Chuẩn bị
 
-Bộ cài Xưởng Video AI đã cài sẵn phần mềm (Python, FFmpeg, Node, engine dựng, mô hình nghe lời), chép skill này vào `.claude/skills/` và agent vào `.claude/agents/` của Bộ Não AI. Claude luôn mở đúng Bộ Não AI (gọi là B). **Không tự cài gì thêm.** Thiếu phần mềm hoặc không thấy cấu hình thì báo "chưa cài Xưởng Video AI, hãy chạy lại câu lệnh cài" rồi dừng.
+Bộ cài Xưởng Video AI đã cài sẵn phần mềm (Python, FFmpeg, Node, engine dựng, mô hình nghe lời), chép skill này vào `.claude/skills/` và `.agents/skills/`, đồng thời chép agent vào `.claude/agents/` (và giữ bản trong `assets/subagents/` của skill để Antigravity/Codex đọc trực tiếp). Luôn mở đúng thư mục Bộ Não AI hoặc Trạm ZAIOS (gọi là B). **Không tự cài gì thêm.** Thiếu phần mềm hoặc không thấy cấu hình thì báo "chưa cài Xưởng Video AI, hãy chạy lại câu lệnh cài" rồi dừng.
 
-- **Cấu hình:** đọc `.claude/xuong-video.json` (từ B). Các khóa dùng: `xuong` (thư mục Xưởng), `python` (Python của bộ cài), `engine`, `whisper_model`, `goi_canh` (nhẹ hoặc đủ). Script tự đọc file này, tự thêm ffmpeg và node vào PATH.
-- **Thư mục kênh = Xưởng** (thường `08_XUONG_VIDEO/`, tên thật lấy từ khóa `xuong`). Trong đó: `ho-so-kenh.json`, `du-an/`, `thanh-pham/`, `anh-video-cua-toi/`, `mau-cua-toi/`, `tai-nguyen/canh|nhac|am/`. Mọi chỗ ghi `<thư mục kênh>` trong tài liệu này chính là Xưởng. Không tạo `du-an/` ở chỗ khác.
-- **Cách chạy script** (từ B, đặt `PYTHONUTF8=1`): `"<python trong .claude/xuong-video.json>" .claude/skills/video-ngan-nguoi-noi/scripts/<x>.py ...`. Các ví dụ `python <x>.py` bên dưới đều hiểu là cách chạy này, không dùng `python` của máy.
-- **Việc cần khóa hoặc tài khoản** (Flow, giọng nhân bản, Google...): xem `08_XUONG_VIDEO/CHUAN_BI_THEM.md` trước, thiếu thì nói người dùng chuẩn bị theo file đó, không tự đoán.
+- **Cấu hình:** đọc `.claude/xuong-video.json` hoặc `.agents/xuong-video.json` (ưu tiên biến môi trường `XUONG_VIDEO_JSON` → `.claude/xuong-video.json` → `.agents/xuong-video.json`). Các khóa dùng: `xuong` (thư mục Xưởng), `python` (Python của bộ cài), `engine`, `whisper_model`, `goi_canh` (nhẹ hoặc đủ). Script tự đọc file này, tự thêm ffmpeg và node vào PATH.
+- **Thư mục kênh = Xưởng** (Trạm ZAIOS thường là `workspace/xuong-video/`, Bộ Não Đơn Giản thường là `08_XUONG_VIDEO/`; tên thật luôn lấy từ khóa `xuong`). Trong đó: `ho-so-kenh.json`, `du-an/`, `thanh-pham/`, `anh-video-cua-toi/`, `mau-cua-toi/`, `cau-hinh/`, `tai-nguyen/canh|anh|nhac|am/`. Mọi chỗ ghi `<thư mục kênh>` hoặc `<Xưởng>` trong tài liệu này chính là Xưởng. Không tạo `du-an/` ở chỗ khác.
+- **Cách chạy script** (từ B, đặt `PYTHONUTF8=1`): `"<python trong xuong-video.json>" "<thư mục skill>/scripts/<x>.py" ...`. Các ví dụ `python <x>.py` bên dưới đều hiểu là cách chạy này, không dùng `python` của máy.
+- **Việc cần khóa hoặc tài khoản** (Flow, giọng nhân bản, Google...): xem `<Xưởng>/CHUAN_BI_THEM.md` trước, thiếu thì nói người dùng chuẩn bị theo file đó, không tự đoán.
 
 0. Cần trang nhắc lời khi quay: `python nhac_loi.py <dự án>`, đọc từ `loi-thoai.txt`.
 1. `ho-so-kenh.json` nằm ở Xưởng (bộ cài tạo từ `references/ho-so-kenh.mau.json`). Không thấy thì báo chưa cài Xưởng Video AI.
 2. Mỗi video một thư mục: `<Xưởng>/du-an/<số>-<tên>/`.
-3. **Chọn cảnh:** mở `tai-nguyen/canh/CHI_MUC.md` (bảng nhóm và mô tả) và `tai-nguyen/canh/chi-muc.csv`; cần nhìn thì xem ảnh `tai-nguyen/canh/xem-truoc/<mã>.jpg`. Không mở lần lượt video. Mã cảnh dạng `CA0116`. Cảnh riêng của học viên ở `tai-nguyen/canh/cua-toi/` (tên `<mã>.mp4`).
+3. **Chọn cảnh và ảnh minh họa kho chuẩn:** mở `<Xưởng>/tai-nguyen/canh/CHI_MUC.md` (video cảnh dọc 9:16, mã `CA…`) và `<Xưởng>/tai-nguyen/anh/CHI_MUC.md` (kho 838+ ảnh dọc 9:16 WebP đa ngành, mã `AN…`); cần nhìn thì xem ảnh `tai-nguyen/<canh|anh>/xem-truoc/<mã>.jpg`. Không mở lần lượt video. Tư liệu riêng của học viên ở `tai-nguyen/<canh|anh>/cua-toi/` (lưu ý ảnh `ai_tao=co` chỉ dùng minh họa ý/không khí, không giả làm khách thật hay chủ kênh thật).
 4. **Chọn nhạc, tiếng:** `tai-nguyen/nhac/CHI_MUC.md`, `tai-nguyen/am/CHI_MUC.md` (cả phần "Của riêng học viên" cuối tệp). Chọn nhạc theo cột **Tâm trạng** (từ điển cố định trong `references/tu-dien-am.json`: vui, am-ap, soi-dong, tin-cay, sang-trong, thu-gian, cam-xuc, truyen-cam-hung, a-dong, thanh-tinh) và **Hợp video**; đổi bài giữa các video. Chọn tiếng theo cột **Dùng khi**. Gọi bằng mã (`NH0012`, `AM0031`, `UNH0001`). Máy tự lo phần còn lại: cắt nhạc đúng độ dài video, bắt đầu ở cột Bắt đầu, bài ngắn thì nối vòng, chỉnh to nhỏ theo giọng, đặt giây mạnh nhất của tiếng trùng lúc hình đổi. Không chỉnh dB bằng tay.
 5. **Học viên thêm nhạc, tiếng của mình** ("Thêm bài nhạc / tiếng này vào kho"): làm đúng mục "Thêm nhạc, tiếng vào kho" bên dưới, không tự chép tệp vào `tai-nguyen/`.
 
@@ -127,7 +127,7 @@ Sửa sau khi đã xuất: `--tu master` khi sửa đoạn cắt, `--tu phu-de` 
 
 Mã thoát 2 ở bước `canh` nghĩa là thiếu clip trong `tai-nguyen/canh/`: chọn lại mã khác trong `CHI_MUC.md` (script có in gợi ý), hoặc quay lại bước 3.
 
-Remotion lỗi bundle hoặc render, hoặc cần dựng cho đơn vị không có giấy phép Remotion: dùng skill `video-ngan-hyperframes`. Skill đó chạy cùng `canh.json` và cùng mã cảnh `engine/src/MoHinh.tsx`, chỉ thay bước tạo `hinh-cam.mp4`, rồi quay lại đây từ bước `tron`. Thêm mẫu cảnh mới ở đây là bản dự phòng có luôn; sửa `MoHinh.tsx` chỉ được dùng các hàm Remotion mà `engine-hf/shim/remotion.tsx` của skill đó đã có (AbsoluteFill, Img, OffthreadVideo, Sequence, interpolate, spring, staticFile, useCurrentFrame), dùng hàm khác thì thêm vào shim trong cùng lần sửa.
+Remotion lỗi bundle hoặc render, hoặc cần dựng cho đơn vị không có giấy phép Remotion: dùng skill `video-ngan-hyperframes`. Skill đó chạy cùng `canh.json` và cùng mã cảnh `assets/engine/src/MoHinh.tsx`, chỉ thay bước tạo `hinh-cam.mp4`, rồi quay lại đây từ bước `tron`. Thêm mẫu cảnh mới ở đây là bản dự phòng có luôn; sửa `MoHinh.tsx` chỉ được dùng các hàm Remotion mà `assets/engine-hf/shim/remotion.tsx` của skill đó đã có (AbsoluteFill, Img, OffthreadVideo, Sequence, interpolate, spring, staticFile, useCurrentFrame), dùng hàm khác thì thêm vào shim trong cùng lần sửa.
 
 ## Không quay: giọng AI và clip kho
 
@@ -173,13 +173,16 @@ Khung chỉ giữ mạch; lời do bạn viết cho hợp từng người. Thư�
 
 Làm 6 bước, mục tiêu dưới 12 phút kể cả hỏi đáp. Tự quay giọng thì lâu hơn, tùy lúc người dùng gửi tệp.
 
-**1. Đọc hồ sơ từ Bộ Não AI (1 phút).** Thư mục đang mở chính là bộ não. Đang mở trong Bộ Não AI Khởi Động thì vào thẳng việc video, không chạy lời chào nạp bộ não của CLAUDE.md.
-- **Đọc gì:** `INDEX.md`, rồi các ngăn 01–05 (hồ sơ cá nhân, sản phẩm và bảng giá, khách hàng, giọng văn). Tìm thêm bằng Grep tối đa 2 lần, hoặc `sb_search`, `sb_read` nếu có. Không thấy hồ sơ thì tìm `ho-so-bni.md` trong Xưởng.
+**1. Đọc hồ sơ từ Bộ Não AI / Trạm ZAIOS (1 phút).** Đọc `<Xưởng>/BAN_DO_BO_NAO.md` đầu tiên để biết loại trạm đang mở (không chạy lời chào nạp bộ não của CLAUDE.md/AGENTS.md):
+- **Đọc gì:**
+  - *Trên Bộ Não Đơn Giản:* đọc `INDEX.md`, rồi các ngăn `01_`–`06_` ánh xạ trong `BAN_DO_BO_NAO.md` (`ho-so`, `san-pham`, `khach-hang`, `giong-van`, `media`). Tìm thêm bằng Grep tối đa 2 lần, hoặc `sb_search`, `sb_read` nếu có.
+  - *Trên Trạm ZAIOS (2 mặt phẳng: Founder OS + OmniHub Brand Brain):* đi đúng bảng chỉ mục trong `<Xưởng>/BAN_DO_BO_NAO.md` — tra Lớp A (Founder OS qua CLI `daily find/brief/life-map`) và Lớp B (kho tri thức thương hiệu `data/omnihub/brands_knowledge/<brand_id>/brain/`; nếu có từ 2 thương hiệu trở lên thì hỏi đúng 1 câu chọn thương hiệu). Tuân thủ Zero Blind Scan, không chạm `app/`, `bin/`, `licensing/`, `runtime/`.
+  - Không thấy hồ sơ thì tìm `<Xưởng>/ho-so-bni.md`.
 - **Sổ BNI:** `<Xưởng>/mau-cua-toi/bni/so-bni.json`, nếu có (câu dễ nhớ, giọng, mảng đã nói, lời xin để dành `deDanh`).
   - Sổ có tuần cũ thì đây là bài tuần (`"kieu": "tuan"`), trừ khi người dùng nói làm lại video giới thiệu.
   - Sổ có `cauDeNhoDuyet` hoặc `xinDuyet` là `false` thì ở bước 2 hỏi lại cho chốt.
 - **Cần có:** tên và tên hiện trên video; làm gì, cho ai; một điều thật làm người ta tin; người muốn được giới thiệu tới; giọng và xưng hô; câu dễ nhớ; liên hệ. Thiếu thì hỏi ở bước 2, hoặc xử lý theo mục 4 của công thức. Lời chỉ lấy từ hồ sơ và câu trả lời, không bịa.
-- **Ảnh, video của chính họ:** nằm ở ngăn media (xem "Sổ media" trong `INDEX.md`). CHÉP (không di chuyển) 1–5 tệp vào thư mục `anh/` của dự án (bước 5), đặt tên có số đầu theo vai:
+- **Ảnh, video của chính họ:** tìm theo mục `media` trong `<Xưởng>/BAN_DO_BO_NAO.md` (Bộ Não Đơn Giản: ngăn `06_...`; Trạm ZAIOS: `home/assets/`, `exports/kho_anh/`, `data/omnihub/media_vault/<brand_id>/`, `workspace/*/resources/`) và `<Xưởng>/anh-video-cua-toi/`. CHÉP (không di chuyển) 1–5 tệp vào thư mục `anh/` của dự án (bước 5), đặt tên có số đầu theo vai:
   - `1-` mặt rõ (mở bài)
   - `2-` đang làm việc
   - `3-` bằng chứng (đông người, kết quả, sản phẩm)
@@ -191,14 +194,16 @@ Làm 6 bước, mục tiêu dưới 12 phút kể cả hỏi đáp. Tự quay gi
   - Thiếu vai nào thì máy tự dùng lại ảnh khác, cảnh kết quay về ảnh mặt.
   - Thẻ có danh sách (`viec`, `dong`) thì nhịp đó không hiện ảnh.
   - Video chỉ lấy 8 giây đầu. Video và ảnh quay ngang được giữ trọn khung, đặt trên nền mờ.
-- **Thư mục kênh = Xưởng** (xem mục "Chuẩn bị"). `du-an/` chỉ nằm trong Xưởng, không tạo trong các ngăn 01–07.
+- **Thư mục kênh = Xưởng** (xem mục "Chuẩn bị"). `du-an/` chỉ nằm trong Xưởng, không tạo ngoài Xưởng.
 
 **2. Hỏi MỘT lượt, chỉ hỏi cái còn thiếu.** Dùng mục 7 của công thức: gom trong một tin, đánh số, chữ dễ hiểu, mỗi câu một ví dụ trả lời ngắn. Người bận hoặc hồ sơ mỏng thì chỉ hỏi 3 câu. Không hỏi lại thứ hồ sơ đã có. Chờ trả lời rồi làm tiếp.
 - Không rõ là giới thiệu lần đầu hay bài tuần thì mặc định giới thiệu lần đầu.
 - Người dùng xin độ dài khác thì làm theo mục 1 của công thức: 60 giây làm được, 15 giây thì nói chưa làm được.
 - Ý nào họ bỏ trống thì làm theo mục 4 của công thức, không bịa.
 
-**3. Ghi hồ sơ.** Ghi các câu trả lời thành MỘT ghi chú mới (không sửa ghi chú cũ): có công cụ `sb_create` thì tạo "Ho so ca nhan BNI - <tên>" (tự vào `00-Inbox/AI/...`); không có công cụ đó thì ghi `ho-so-bni.md` trong Xưởng. Báo họ tên ghi chú. Lần sau đọc lại ghi chú này, không hỏi lại. **Bộ Não AI có luật "chưa duyệt không ghi":** luôn ghi `ho-so-bni.md` trong Xưởng để dựng ngay, KHÔNG ghi vào các ngăn 01–07 khi chưa được duyệt. Cuối bước 6, trong lúc báo kết quả, đề xuất một bảng ngắn: ý nào thêm vào mục "Nhật ký bổ sung" ở cuối `01_CA_NHAN_VA_THUONG_HIEU/ho_so_founder_va_thuong_hieu.md` (chưa có mục đó thì đề xuất tạo ở cuối file; kèm ngày, không xóa dòng cũ), cất video vào `06_KHO_MEDIA_VA_TAI_LIEU_GOC/video/` tên `yyyy-mm-dd_thuong-hieu_gioi-thieu-bni.mp4`, thêm 1 dòng "Sổ media" trong `INDEX.md` và 1 dòng `NHAT_KY_PHAN_LOAI.md`; họ gõ OK thì mới ghi đúng các chỗ đó.
+**3. Ghi hồ sơ.** Ghi các câu trả lời thành MỘT ghi chú mới (không sửa ghi chú cũ): có công cụ `sb_create` thì tạo "Ho so ca nhan BNI - <tên>" (tự vào `00-Inbox/AI/...`); không có công cụ đó thì ghi `<Xưởng>/ho-so-bni.md`. Báo họ tên ghi chú. Lần sau đọc lại ghi chú này, không hỏi lại. **Luật "chưa duyệt không ghi vào Bộ Não":** luôn ghi `<Xưởng>/ho-so-bni.md` để dựng ngay, KHÔNG tự ghi vào Bộ Não khi chưa được duyệt. Cuối bước 6, trong lúc báo kết quả, đề xuất ngắn gọn tùy loại trạm (theo `<Xưởng>/BAN_DO_BO_NAO.md`):
+- *Nếu là Bộ Não Đơn Giản (có các ngăn `01_`..`06_`):* đề xuất ý nào thêm vào mục "Nhật ký bổ sung" ở cuối `01_CA_NHAN_VA_THUONG_HIEU/ho_so_founder_va_thuong_hieu.md` (kèm ngày, không xóa dòng cũ), cất video vào `06_KHO_MEDIA_VA_TAI_LIEU_GOC/video/` tên `yyyy-mm-dd_thuong-hieu_gioi-thieu-bni.mp4`, thêm 1 dòng "Sổ media" trong `INDEX.md` và 1 dòng `NHAT_KY_PHAN_LOAI.md`; người dùng gõ OK mới ghi.
+- *Nếu là Trạm ZAIOS (có `ZAIOS.md`):* **tuyệt đối không tự tạo các thư mục `01_CA_NHAN...` hay `06_KHO_MEDIA...`**; giữ thành phẩm ở `<Xưởng>/thanh-pham/`, và lập phiếu đề xuất cập nhật thông tin mới vào Founder OS hoặc ngăn tri thức thương hiệu OmniHub khi người dùng duyệt OK.
 
 **4. Viết 2–3 bản khác giọng, cho chọn (2 phút).** Theo mục 1, 3, 5, 6, 8 của công thức. Mỗi bản:
 - Đi đúng mạch 5 nhịp.
@@ -246,7 +251,7 @@ Lời đã chốt vẫn là phụ đề; bảng "Có file người dẫn tự qu
 
 Rồi chạy `python bni.py "<dự án>" --kiem` (vài giây). Sửa tới khi hết dòng ✘; dòng ⚠ thì tự cân nhắc theo người.
 
-**6. Dựng và chấm bằng agent, không hỏi duyệt thêm (4–6 phút).** Giao agent `video-dung` (kèm đường dẫn dự án đã có 3 tệp ở bước 5, thư mục kênh, có ảnh hay không) dựng theo đoạn dưới; xong giao agent `video-cham-diem` chấm độc lập. Phiếu SỬA LẠI thì gửi lại `video-dung` sửa, tối đa 3 vòng. Báo người dùng: đường dẫn video, tên ghi chú hồ sơ, phiếu chấm, thời gian. Agent nằm ở `.claude/agents/` của bộ não (bộ cài chép sẵn; agent mới chép chỉ nhận ở phiên Claude mở sau đó). Chưa thấy agent thì tự làm đoạn dưới rồi chấm theo thang trong `.claude/skills/video-ngan-nguoi-noi/agents/video-cham-diem.md`.
+**6. Dựng và chấm bằng agent, không hỏi duyệt thêm (4–6 phút).** Giao agent `video-dung` (kèm đường dẫn dự án đã có 3 tệp ở bước 5, thư mục kênh, có ảnh hay không) dựng theo đoạn dưới; xong giao agent `video-cham-diem` chấm độc lập. Phiếu SỬA LẠI thì gửi lại `video-dung` sửa, tối đa 3 vòng. Báo người dùng: đường dẫn video, tên ghi chú hồ sơ, phiếu chấm, thời gian. Agent nằm ở `.claude/agents/` của bộ não hoặc ngay trong `assets/subagents/` của skill này. Chưa thấy agent theo tên thì đọc `assets/subagents/video-dung.md` và `assets/subagents/video-cham-diem.md` để thực hiện và chấm đúng thang.
 
 Đoạn dựng (agent `video-dung` làm, 3–4 phút): Dự án `<Xưởng>/du-an/<yyyy-mm-dd>_bni-<tên không dấu>/`, rồi:
 ```bash
@@ -271,14 +276,14 @@ Luật đi kèm (máy kiểm): `loai.txt` có `gioi-thieu` thì `tao_giong.py`, 
 
 Không hỏi duyệt từng bước. Mục tiêu bản 30 giây: khoảng 10 phút kể cả chấm. Tìm file người dùng nói (thư mục làm việc, Downloads, Desktop; trùng tên thì lấy file mới nhất và nói rõ đã lấy file nào). Câu có "30 giây", "ngắn", "reels" thì `--dai 30` (hoặc số giây họ nói); không nói độ dài thì giữ trọn lời (bỏ `--dai`). Rồi:
 
-0. Thư mục kênh = Xưởng (đọc từ `.claude/xuong-video.json`); thiếu cấu hình hoặc thiếu `ho-so-kenh.json` thì báo "chưa cài Xưởng Video AI, chạy lại câu lệnh cài" rồi dừng.
+0. Thư mục kênh = Xưởng (đọc từ `.claude/xuong-video.json` hoặc `.agents/xuong-video.json`); thiếu cấu hình hoặc thiếu `ho-so-kenh.json` thì báo "chưa cài Xưởng Video AI, chạy lại câu lệnh cài" rồi dừng.
 1. **Bước 1, nghe và chia câu (1 phút):** `python edit.py "<Xưởng>" "<file quay>" [--dai 30]`. Script tự cắt viền đen (màn ngang trong khung dọc thì đặt giữa, nền mờ), nghe lời (đoạn Whisper lạc tiếng thì tự nghe lại), BỎ ậm ừ, lần nói hỏng (cả khi có "ờ" xen giữa), chữ lặp liền ("nhân viên nhân viên"), nói lại giữa câu, lặp ở chỗ nối, câu Whisper bịa; ghi `bo-cat.txt`; chia lời thành câu đánh số trong `cau.txt` (giờ, số giây, chữ) và một `chon.json` nháp, rồi DỪNG. Lời đã nghe lưu ở `nghe.json`, chạy lại không phải nghe lại.
 2. **Cảnh của chính người dùng (nếu có):** `anh-video-cua-toi` có ảnh, video (hoặc ngăn media của bộ não thì CHÉP sang đó) thì `python canh_toi.py "<dự án>"` ra mã TOI1…, ưu tiên dùng trong `minhHoa` trước clip kho.
 3. **Bước 2, Claude tự soạn `chon.json` (1–2 phút, không hỏi ai), giao agent `video-dung` hoặc tự làm:** đọc `cau.txt`, ghi:
    - `tieuDe`: "DÒNG 1|DÒNG 2", mỗi dòng ≤ 14 ký tự, đúng ý người nói ở câu đầu (đọc trong `cau.txt`, không cần nghe thử riêng).
    - `doan`: các câu giữ, đúng thứ tự gốc (không đảo). Bản 30 giây (25–35 giây): câu chào hoặc móc câu nêu chủ đề → 2–3 ý chính rõ nhất (định nghĩa, ví dụ cụ thể, kết quả, con số) → câu kết trọn ý. Bỏ câu rào đón, lặp ý, bỏ dở. Chỉ lấy một khúc của câu dài thì thêm `"chu": "<chép đúng chữ khúc đó từ cau.txt>"`; khúc phải là ý trọn.
    - `minhHoa` cho 2–4 khúc (bản 30 giây: 2–3; video 1–2 phút: 3–5), chiếm khoảng 30–50% thời lượng, KHÔNG ở câu đầu và câu cuối, hai cảnh minh họa không liền nhau:
-     - Câu nêu khái niệm, hình ảnh: `{"loai": "flow-chu", "ten": "<TOI1 hoặc mã clip>", "tren": "...", "duoi": "..."}`. Clip kho lấy trong `tai-nguyen/canh/CHI_MUC.md` (mã `CA…`; cần nhìn thì xem `xem-truoc/<mã>.jpg`) có `nhom`, mô tả khớp ĐÚNG ý câu VÀ hợp nghề người nói, mỗi clip một lần; kho không có cảnh hợp nghề (làm bánh, spa, nông sản...) thì KHÔNG nhét cảnh công nghệ lạc đề: dùng TOI hoặc thẻ đồ họa bên dưới, và báo người dùng thả 3–5 ảnh, clip ngắn cửa hàng, sản phẩm vào `anh-video-cua-toi` rồi gõ lại lệnh. Chữ ≤ 14 ký tự lấy từ lời nói ở 2 giây đầu cảnh (chữ hiện ngay khi vào cảnh). Script tự cắt cảnh clip ≤ 7,5 giây.
+     - Câu nêu khái niệm, hình ảnh: `{"loai": "flow-chu", "ten": "<TOI1 hoặc mã clip/ảnh>", "tren": "...", "duoi": "..."}`. Tư liệu kho chuẩn tra cả `<Xưởng>/tai-nguyen/canh/CHI_MUC.md` (video cảnh dọc 9:16, mã `CA…`) và `<Xưởng>/tai-nguyen/anh/CHI_MUC.md` (ảnh minh họa dọc 9:16 WebP đa ngành, mã `AN…`; cần nhìn thì xem `xem-truoc/<mã>.jpg`) có `nhom`/`nganh`, mô tả khớp ĐÚNG ý câu VÀ hợp nghề người nói, mỗi tư liệu một lần; kho không có tư liệu hợp nghề thì KHÔNG nhét cảnh công nghệ lạc đề: dùng TOI hoặc thẻ đồ họa bên dưới, và báo người dùng thả 3–5 ảnh, clip ngắn cửa hàng, sản phẩm vào `anh-video-cua-toi` rồi gõ lại lệnh. Chữ ≤ 14 ký tự lấy từ lời nói ở 2 giây đầu cảnh (chữ hiện ngay khi vào cảnh). Script tự cắt cảnh clip ≤ 7,5 giây.
      - Câu liệt kê việc, bước, lợi ích: `{"loai": "danh-sach-buoc", "tren": "...", "buoc": [{"ten": "..."}...]}` tối đa 5; mục viết đúng chữ người nói để script tự đặt mốc sáng đúng lúc nói.
      - So sánh hai phía: `hai-phe`, `truoc-sau`; số liệu: `nguoi-so`; nói chuyện với AI: `khung-chat`. Trường xem `references/mo-hinh-canh.md`; thiếu `moc` thì script tự đặt. Một cảnh phủ luôn câu kế tiếp (danh sách nói qua 2 câu): thêm `"gop": 1`.
      - Mọi chữ trên cảnh (kể cả `tren`, `duoi`) chỉ lấy từ lời của khúc đã chọn, không lấy từ câu đã bỏ.
@@ -332,4 +337,4 @@ Báo người dùng: đường dẫn, thời lượng, kết quả nghiệm thu,
 
 Hai cổng chặn trước khi tốn thời gian: `tao_giong.py` chặn bản đọc có vế trung bình dưới 9 chữ (máy sẽ đọc rời), nhắc khi dưới 10; `lap_canh.py` đo tiêu đề bằng phông thật, chặn chữ sẽ tràn dòng trước khi bundle.
 
-Mỗi góp ý của người dùng hay lỗi tự sửa được thì đưa ngay vào skill: tài liệu trong `references/`, mã trong `scripts/` hoặc `engine/`, hoặc thêm một bước kiểm cho máy bắt được. Ghi lỗi vào `references/loi-da-gap.md`. Chạy lại `scripts/hoi_quy.py` trong cùng lần đó.
+Mỗi góp ý của người dùng hay lỗi tự sửa được thì đưa ngay vào skill: tài liệu trong `references/`, mã trong `scripts/` hoặc `assets/engine/`, hoặc thêm một bước kiểm cho máy bắt được. Ghi lỗi vào `references/loi-da-gap.md`. Chạy lại `scripts/hoi_quy.py` trong cùng lần đó.

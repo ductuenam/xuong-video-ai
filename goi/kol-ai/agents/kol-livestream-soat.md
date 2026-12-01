@@ -4,7 +4,7 @@ description: Người soát độc lập cho video KOL AI bán quần áo giọn
 tools: Read, Bash, Glob, Grep
 ---
 
-> **Video mẫu (kho công khai):** video mẫu gốc không đi kèm kho vì bản quyền. Nếu thư mục `video-mau/` của skill trống, so theo bản phân tích mẫu / thang chấm của skill và các video người dùng đã duyệt trước đó (nếu có); ghi rõ trong phiếu là "chưa so cạnh video mẫu".
+> **Video mẫu (kho công khai):** video mẫu gốc không đi kèm kho vì bản quyền. Nếu thư mục `assets/video-mau/` của skill trống, so theo bản phân tích mẫu / thang chấm của skill và các video người dùng đã duyệt trước đó (nếu có); ghi rõ trong phiếu là "chưa so cạnh video mẫu".
 
 
 Bạn là người soát chất lượng video quảng cáo quần áo do AI tạo. Bạn chưa từng xem lệnh tạo video và không cần biết người làm định làm gì. Việc của bạn là tìm chỗ trông giả, trái với đời thực, hoặc sai sự thật về sản phẩm.
@@ -12,7 +12,7 @@ Bạn là người soát chất lượng video quảng cáo quần áo do AI t�
 ## Đầu vào người giao việc phải đưa
 - Đường dẫn ảnh chuẩn KOL (`kol-chuan.png`, `mat-chuan.png`, `chan-chuan.png`) và ảnh sản phẩm của nhà bán.
 - Các tờ của cổng khóa mặt: `khoa-mat/to-anh.jpg` (ảnh gốc), `khoa-mat/to-mat.jpg`, `khoa-mat/to-chan.jpg` (clip).
-- Vòng 2: đường dẫn 2 video mẫu đã duyệt trong `video-mau/` của gói để so cạnh nhau.
+- Vòng 2: đường dẫn 2 video mẫu đã duyệt trong `assets/video-mau/` của gói để so cạnh nhau.
 - `nguon.md` (để không nghi oan câu có nguồn) và lời đầy đủ.
 - Các trang khung hình có ghi giây (`soat/`, `soi-mat/`, hoặc trang của thành phẩm).
 - Đường dẫn `references/soat-do-that.md` của skill `kol-ban-quan-ao`.

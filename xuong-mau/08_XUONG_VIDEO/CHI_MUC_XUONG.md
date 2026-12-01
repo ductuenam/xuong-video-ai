@@ -24,7 +24,7 @@
 **Trước khi làm:** việc nào có ghi "Cần chuẩn bị thêm" thì kiểm lại thật theo `CHUAN_BI_THEM.md`. Đủ thì làm luôn. Thiếu thì báo người dùng thiếu gì, cách chuẩn bị, và đề xuất cách làm được ngay.
 
 ## 2. Lấy lời và dữ liệu ở đâu
-Đọc `BAN_DO_BO_NAO.md`: hỗ trợ cả **Bộ Não Đơn Giản** (ngăn `01_`–`06_`) lẫn **Trạm ZAIOS** (kết hợp 2 lớp **Bộ Não Founder + Bộ Não Thương Hiệu**, chỉ tra qua chỉ mục để tiết kiệm token). Khi cần ảnh minh họa, luôn ưu tiên **ảnh thật trong Bộ Não → kho 226 cảnh của Xưởng → AI vẽ ảnh minh họa khái niệm (nếu công cụ hỗ trợ) → chữ nhấn & sơ đồ**. Không bịa; thiếu thì hỏi.
+Đọc `BAN_DO_BO_NAO.md`: hỗ trợ cả **Bộ Não Đơn Giản** (ngăn `01_`–`06_`) lẫn **Trạm ZAIOS** (kết hợp 2 lớp **Bộ Não Founder + Bộ Não Thương Hiệu**, chỉ tra qua chỉ mục để tiết kiệm token). Khi cần ảnh/video minh họa, luôn ưu tiên **ảnh thật trong Bộ Não → kho 838+ ảnh WebP đa ngành (`tai-nguyen/anh/CHI_MUC.md`) & hoạt cảnh (`tai-nguyen/canh/CHI_MUC.md`) của Xưởng → AI vẽ ảnh minh họa khái niệm (nếu công cụ hỗ trợ) → chữ nhấn & sơ đồ**. Không bịa; thiếu thì hỏi.
 
 ## 3. Tài nguyên (L2: mở `CHI_MUC.md` của đúng loại, không mở lần lượt tệp)
 | Loại | Chỉ mục | Ghi chú |
@@ -37,7 +37,8 @@
 ## 4. Để kết quả ở đâu
 - Mỗi video một thư mục `du-an/<YYYY-MM-DD>_<ten-video>/`.
 - Thành phẩm chép ra `thanh-pham/<YYYY-MM-DD>_<ten-video>.mp4`.
-- Không đọc lướt thư mục phần mềm của xưởng (ghi ở `.claude/xuong-video.json`, mục `may`).
+- Không đọc lướt thư mục phần mềm của xưởng (ghi ở `.claude/xuong-video.json` và `.agents/xuong-video.json`, mục `may`).
+- Cấu hình riêng của từng skill lưu trong `cau-hinh/<ten-skill>.json` (và `cau-hinh/brands/`), không sửa trong thư mục skill gốc.
 
 **Đồng bộ / cập nhật xưởng** (giữ nguyên mọi thứ của Anh/Chị): nhắn **"đồng bộ tài nguyên video"**, **"cập nhật xưởng"** hoặc gõ `/cap-nhat-xuong`. AI (Claude hoặc Antigravity) tự kiểm bản mới, báo "có gì mới" và hỏi OK rồi tải phần bổ sung. Lệnh cài / cập nhật:
 - Windows: `powershell -NoProfile -ExecutionPolicy Bypass -Command "irm https://raw.githubusercontent.com/ductuenam/xuong-video-ai/main/cai/cai.ps1 | iex"`

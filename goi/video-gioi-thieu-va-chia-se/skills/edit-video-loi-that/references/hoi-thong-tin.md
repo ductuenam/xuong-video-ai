@@ -14,7 +14,7 @@ Tìm trong bộ não trước, theo `<XUONG>/BAN_DO_BO_NAO.md` (hỗ trợ cả 
 ## Thác chọn nguyên liệu minh họa 4 tầng (tự động, linh hoạt)
 
 1. **Tầng 1 — Ưu tiên đồ thật của người dùng:** Tìm trong `media` ghi ở `BAN_DO_BO_NAO.md` (Bộ Não Đơn Giản: `06_KHO_MEDIA_VA_TAI_LIEU_GOC/`; Trạm ZAIOS: kết hợp cả kho ảnh Founder `home/assets/`, `exports/kho_anh/` lẫn kho Thương hiệu `data/omnihub/media_vault/<brand_id>/`, ưu tiên đọc tệp chỉ mục `CHI_MUC_MEDIA.md` nếu có) + `<XUONG>/anh-video-cua-toi/` + `<XUONG>/tai-nguyen/canh/cua-toi/`.
-2. **Tầng 2 — Kho 226 hoạt cảnh sẵn có của Xưởng:** Nếu Tầng 1 chưa có ảnh phù hợp cho câu đó, mở `<XUONG>/tai-nguyen/canh/CHI_MUC.md` (và `xem-truoc/<mã>.jpg`) để chọn cảnh khớp nghĩa (không chèn cảnh lạc đề).
+2. **Tầng 2 — Kho chuẩn của Xưởng (ảnh dọc 9:16 WebP đa ngành + hoạt cảnh 9:16):** Nếu Tầng 1 chưa có tư liệu phù hợp cho câu đó, tra cả `<XUONG>/tai-nguyen/anh/CHI_MUC.md` (kho 838+ ảnh minh họa dọc 9:16 WebP đa ngành, xem `tai-nguyen/anh/xem-truoc/<mã>.jpg`; lưu ý ảnh `ai_tao=co` chỉ dùng minh họa ý/không khí, không giả làm khách hay chủ kênh thật) và `<XUONG>/tai-nguyen/canh/CHI_MUC.md` (video cảnh dọc 9:16, xem `tai-nguyen/canh/xem-truoc/<mã>.jpg`) để chọn tư liệu khớp nghĩa, đúng ngành (không chèn cảnh lạc đề).
 3. **Tầng 3 — AI tự vẽ ảnh minh họa dọc 9:16** *(khi công cụ đang dùng hỗ trợ, ví dụ Antigravity hoặc máy có khóa tạo ảnh)*: Chỉ vẽ cho **ý tưởng, khái niệm, thao tác minh họa** — **tuyệt đối không vẽ giả mặt người dùng, sản phẩm thật hay giấy chứng nhận/thành tích thật**. Luôn đưa vào bảng **Duyệt lần 2** để người dùng duyệt.
 4. **Tầng 4 — Tối giản tinh tế:** Nếu vẫn chưa có ảnh phù hợp (hoặc công cụ không hỗ trợ vẽ ảnh) → giữ hình người nói + phóng nhẹ góc máy + dùng **chữ nhấn, sơ đồ (`so-do`), số đếm (`so-dem`)** ngay phía trên đầu.
 
@@ -22,7 +22,7 @@ Không ghi thông tin mới vào bộ não khi chưa được đồng ý. Làm x
 
 ## Nếu chưa quay
 
-Gợi ý nói tự nhiên theo mẫu trong `mau/gioi-thieu-ban-than/MAU.md`. Không cần học thuộc lời. Dặn người dùng:
+Gợi ý nói tự nhiên theo mẫu trong `assets/mau/gioi-thieu-ban-than/MAU.md`. Không cần học thuộc lời. Dặn người dùng:
 
 - Giữ điện thoại dọc, ngang tầm mắt; có ánh sáng trước mặt; phòng yên tĩnh.
 - Chừa khoảng trống trên đầu để đặt chữ nhấn.

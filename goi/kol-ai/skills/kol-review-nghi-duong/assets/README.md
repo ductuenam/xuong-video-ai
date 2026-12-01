@@ -14,10 +14,10 @@ Nhớ gắn nhãn nội dung AI khi đăng (KOL ảo), và không để KOL gi�
 
 ## Tên tệp skill `kol-review-nghi-duong` cần
 
-Đặt ngay trong thư mục `assets/` này:
+Lưu riêng trong `<xưởng>/cau-hinh/kol-review-nghi-duong/` và khai đường dẫn trong `<xưởng>/cau-hinh/kol-review-nghi-duong.json` (mẫu ở `assets/cau-hinh.mau.json`; tương thích ngược nếu đặt trong `assets/`):
 
 | Tệp | Là gì |
 |---|---|
 | `anh-goc-kol.png` | Ảnh chuẩn toàn thân đã chốt ở bước 3 (Muse đính làm "ảnh 1" mọi lệnh) |
-| `mat-chuan.png` | Ảnh cận mặt cắt từ `anh-goc-kol.png` (mặt rõ, chính diện, hai mắt mở), dùng cho cổng `scripts/khoa_mat.py`. Muốn dùng ảnh khác cho một video thì ghi `"kol_chuan": "<đường dẫn>"` trong `video.json` |
+| `mat-chuan.png` | Ảnh cận mặt cắt từ `anh-goc-kol.png` (mặt rõ, chính diện, hai mắt mở), dùng cho cổng `scripts/khoa_mat.py`. Muốn dùng ảnh khác cho một video thì ghi `"kol_chuan": "<đường dẫn>"` trong `video.json` hoặc `<xưởng>/cau-hinh/kol-review-nghi-duong.json` |
 | `fonts/` (tuỳ chọn) | Phông Be Vietnam Pro nếu máy chưa cài |

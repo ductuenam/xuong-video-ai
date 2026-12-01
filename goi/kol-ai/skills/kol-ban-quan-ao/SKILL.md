@@ -1,6 +1,6 @@
 ---
 name: kol-ban-quan-ao
-description: Làm video dọc 9:16 khoảng 28 giây, một KOL AI riêng của shop (gương mặt và căn phòng cố định) mặc sản phẩm và nói giọng người bán hàng livestream chuyên nghiệp, 3 cảnh nói xen 2 cảnh cận chi tiết, cuối lùi máy ra toàn thân mời nhắn. Tất cả ảnh và clip tạo trên Muse (muse.ai) qua Claude in Chrome; dựng, so lời, soi mắt, khớp màu chạy trên máy bằng Python và FFmpeg. Từ link Shopee hoặc ảnh sản phẩm, skill lập nguồn, tạo ảnh KOL mặc đồ, viết lời có nguồn, sinh lệnh Muse, tự soát, dựng, cho người soát độc lập chấm rồi lưu kho. Dùng ngay khi người dùng muốn làm video KOL bán quần áo, video người mẫu AI giới thiệu quần áo, video livestream bán hàng bằng AI, dựng KOL riêng cho shop, nhờ KOL mặc thử một mẫu áo, chọn sản phẩm Shopee để làm video, làm thêm video bán quần áo, kể cả khi không nói chữ "skill".
+description: "Làm video dọc 9:16 khoảng 28 giây, một KOL AI riêng của shop (gương mặt và căn phòng cố định) mặc sản phẩm và nói giọng người bán hàng livestream chuyên nghiệp, 3 cảnh nói xen 2 cảnh cận chi tiết, cuối lùi máy ra toàn thân mời nhắn. Tất cả ảnh và clip tạo trên Muse (muse.ai) qua Claude in Chrome; dựng, so lời, soi mắt, khớp màu chạy trên máy bằng Python và FFmpeg. Từ link Shopee hoặc ảnh sản phẩm, skill lập nguồn, tạo ảnh KOL mặc đồ, viết lời có nguồn, sinh lệnh Muse, tự soát, dựng, cho người soát độc lập chấm rồi lưu kho. Dùng ngay khi người dùng muốn làm video KOL bán quần áo, video người mẫu AI giới thiệu quần áo, video livestream bán hàng bằng AI, dựng KOL riêng cho shop, nhờ KOL mặc thử một mẫu áo, chọn sản phẩm Shopee để làm video, làm thêm video bán quần áo, kể cả khi không nói chữ \"skill\"."
 ---
 
 # KOL AI bán quần áo giọng livestream (chạy trên Muse)
@@ -9,7 +9,7 @@ Cách làm này đã cho ra 5 video mẫu được chủ kênh duyệt ngày 20/
 
 **Bốn điều cốt lõi, đừng đổi khi chưa thử:**
 - **Một KOL, một phòng, mọi video. KOL là gương mặt của shop: tuyệt đối không được sai mặt. Da mặt trắng sáng mịn, không nốt ruồi, không chấm nâu.** Mọi ảnh đều sửa từ `kol-chuan.png`, chỉ thay trang phục. Không tạo mặt mới cho từng video. Mặt, chân và mẫu áo phải qua **cổng khóa mặt** (`scripts/khoa_mat.py`) ở ảnh gốc và ở từng cảnh; chưa qua thì script viết lệnh, dựng, lưu kho đều dừng.
-- **Chuẩn là video mẫu, không phải điểm.** Video mới đặt cạnh video trong `video-mau/` của gói và không được kém ở mặt, da, chân, áo, giọng, nhịp chèn cận. Kém thì chưa giao, dù điểm cao.
+- **Chuẩn là video mẫu, không phải điểm.** Video mới đặt cạnh video trong `assets/video-mau/` của gói và không được kém ở mặt, da, chân, áo, giọng, nhịp chèn cận. Kém thì chưa giao, dù điểm cao.
 - **Lời 35–44 chữ mỗi cảnh, giọng livestream, câu nét mặt bắt buộc.** Đây là phần đã thử nhiều vòng mới đạt; `viet_lenh.py` sinh đúng nguyên văn.
 - **Cận che nối, lùi máy ra toàn thân.** Tiếng chạy liền; hình xen cảnh cận đúng lúc lời nói về chi tiết đó, đồng thời che chỗ nối và đoạn mắt xấu.
 
@@ -17,16 +17,16 @@ Video là nội dung bán hàng dùng người ảo: phần đúng sự thật v
 
 ## Trước khi bắt đầu
 
-1. `python scripts/kiem_may.py`. Còn ✘ thì sửa theo dòng → bên dưới. Lần đầu: chép `cau-hinh.mau.json` thành `cau-hinh.json`, hỏi người dùng từng mục rồi điền.
+1. `python scripts/kiem_may.py`. Còn ✘ thì sửa theo dòng → bên dưới. Lần đầu: chép `assets/cau-hinh.mau.json` thành `<xưởng>/cau-hinh/kol-ban-quan-ao.json` (không sửa trực tiếp trong thư mục skill; script vẫn đọc được `cau-hinh.json` cũ nếu có), hỏi người dùng từng mục rồi điền.
 2. Trình duyệt: `list_connected_browsers` → `select_browser` → mở muse.ai, thấy ô "Nhắn tin". Shopee cần hồ sơ đã đăng nhập (chưa đăng nhập bị chặn ở trang kiểm tra). Không đăng nhập thay người dùng.
-3. Mỗi video một thư mục trong `thu_muc_lam_viec`, đặt tên `NN-ten-ngan` (ví dụ `01-vay-len-nau`). `thu_muc_lam_viec` và `thu_muc_kol` phải nằm trong thư mục Claude Code đang mở, vì trình duyệt chỉ đính được ảnh từ đó lên Muse.
-4. Chưa có `kol.json` trong `thu_muc_kol` → làm Bước 0 trước.
+3. Mỗi video một thư mục trong `thu_muc_lam_viec`, đặt tên `NN-ten-ngan` (ví dụ `01-vay-len-nau`). `thu_muc_lam_viec` và `thu_muc_kol` phải nằm trong thư mục đang mở, vì trình duyệt chỉ đính được ảnh từ đó lên Muse.
+4. Chưa có `kol.json` trong `thu_muc_kol` → làm Bước 0 trước (xem thêm `references/huong-dan-tao-kol.md`).
 
 Cách thao tác Muse (đính ảnh, gửi lệnh, tải ảnh, tải clip, lỗi hay gặp): `references/lam-tren-muse.md`. Đọc trước lần đầu.
 
 ## Bước 0: Dựng KOL riêng (một lần cho cả shop; chạy thử đo được khoảng 3 phút trên Muse, chưa kể lúc chọn ảnh)
 
-1. Chép `kol.mau.json` vào `thu_muc_kol` thành `kol.json`. Hỏi người dùng: tên KOL, cách gọi khách ("cả nhà", "các chị"), giọng (miền Bắc/miền Nam), mô tả gương mặt, mô tả phòng. Gợi ý sẵn theo mẫu nếu họ chưa nghĩ ra.
+1. Chép `assets/kol.mau.json` vào `thu_muc_kol` thành `kol.json`. Hỏi người dùng: tên KOL, cách gọi khách ("cả nhà", "các chị"), giọng (miền Bắc/miền Nam), mô tả gương mặt, mô tả phòng. Gợi ý sẵn theo mẫu nếu họ chưa nghĩ ra.
    - Muốn dùng mặt người thật (chủ shop, nhân viên): **phải có sự đồng ý bằng văn bản của người đó**, đặt ảnh chân dung vào `thu_muc_kol` và điền `anh_khach`.
    - Không dựng gương mặt giống người nổi tiếng.
 2. `python scripts/viet_lenh.py kol` → `lenh-kol.txt`. Gửi trên Muse (đính ảnh khách nếu có). Tải 4 ảnh về, ghép cho người dùng chọn 1.
@@ -43,7 +43,7 @@ Cách thao tác Muse (đính ảnh, gửi lệnh, tải ảnh, tải clip, lỗi
 
 ## Bước 2: Ảnh KOL mặc sản phẩm và ảnh cắt (khoảng 4 phút)
 
-1. Chép `video.mau.json` vào thư mục video thành `video.json`, điền `ten` và `mo_ta` (màu, chất, cổ, tay, dáng, chiều dài, chi tiết, đồ phối, giày). Áo khoác thì phối áo trong và quần/váy hợp; váy, chân váy thì đổi cả bộ theo ảnh phối của nhà bán.
+1. Chép `assets/video.mau.json` vào thư mục video thành `video.json`, điền `ten` và `mo_ta` (màu, chất, cổ, tay, dáng, chiều dài, chi tiết, đồ phối, giày). Áo khoác thì phối áo trong và quần/váy hợp; váy, chân váy thì đổi cả bộ theo ảnh phối của nhà bán.
    - `chi_tiet_khoa`: 2–5 chi tiết dễ bị vẽ sai, ghi cả cái KHÔNG được thành ("cổ lá sen bẻ tròn màu kem, không phải cổ đứng", "đúng 4 cúc", "túi có nắp ở thân dưới, không có túi ngực"). Script chèn nguyên văn vào lệnh ảnh và lệnh clip; thiếu mục này thì không ra lệnh.
    - **Chân:** bộ đồ lộ chân (váy, chân váy ngắn, quần short) thì lệnh đã có câu chân từ `mo_ta_chan` của `kol.json`. Nếu ảnh nhà bán phối quần tất, tất cao, bốt thì phối theo, che chân gọn hơn. Không tự thêm tất trắng cao gối khi nhà bán không phối.
 2. `python scripts/viet_lenh.py anh <thư mục video>` → `lenh-anh.txt`. Trên Muse, đoạn chat mới: đính **`kol-chuan.png` trước**, rồi 1–2 ảnh nhà bán đã cắt bỏ mặt người mẫu và chữ quảng cáo. Gửi, tải 2 ảnh về.
@@ -112,7 +112,7 @@ Lập `ke-hoach.json`: hai danh sách đoạn `tieng` và `hinh` (tệp, từ gi
 
 - Ghép lời đã cắt thành `loi-tp.txt`, chạy `python scripts/so_loi.py <thành phẩm>=loi-tp.txt`: không được có chữ THỪA ở chỗ cắt.
 - `python scripts/tach_khung_soat.py <thành phẩm> --out-dir soat-tp` và `python scripts/soi_mat.py <thành phẩm> --out-dir soat-tp`; xem kỹ quanh mỗi chỗ chuyển và đuôi video.
-- Giao agent `kol-livestream-soat` (vòng 2) chấm thành phẩm **đặt cạnh 2 video trong `video-mau/`** (tờ khung 1 giây/ô của cả ba). **Chỉ giao khi ≥ 8,5/10, không lỗi CHẶN và không kém video mẫu ở mặt nào** (mặt, da, chân, áo, giọng, nhịp chèn cận). Lỗi CHẶN hoặc kém video mẫu: sửa rồi soát lại đúng chỗ đó.
+- Giao agent `kol-livestream-soat` (vòng 2) chấm thành phẩm **đặt cạnh 2 video trong `assets/video-mau/`** (tờ khung 1 giây/ô của cả ba). **Chỉ giao khi ≥ 8,5/10, không lỗi CHẶN và không kém video mẫu ở mặt nào** (mặt, da, chân, áo, giọng, nhịp chèn cận). Lỗi CHẶN hoặc kém video mẫu: sửa rồi soát lại đúng chỗ đó.
 
 ## Bước 8: Lưu kho và giao
 
@@ -141,19 +141,20 @@ Cổng khóa mặt cũng chạy ở đây: `luu_kho.py` dừng nếu `khoa-mat/p
 - **Mặt KOL trôi qua các video:** luôn sửa ảnh từ `kol-chuan.png`, không sửa từ ảnh của video trước. Cổng khóa mặt chặn ngay ở ảnh gốc.
 - **Chân xấu (da sẫm, đầu gối thâm, chân to):** tạo lại ảnh gốc, nhắc lại câu chân; vẫn xấu thì đổi phối có quần tất, tất hoặc bốt nếu nhà bán có phối, hoặc chọn sản phẩm dài che chân.
 - **Script in tiếng Việt báo lỗi `charmap`:** chạy bằng `python -X utf8 …`.
-- **Máy không có card NVIDIA:** Whisper chạy chậm; mặc định theo máy (`whisper_model` trong `.claude/xuong-video.json`, thường là `small`). Muốn đặt riêng thì thêm `whisper_model` vào `cau-hinh.json` hoặc chạy `so_loi.py --model small`.
+- **Máy không có card NVIDIA:** Whisper chạy chậm; mặc định theo máy (`whisper_model` trong `.claude/xuong-video.json` hoặc `.agents/xuong-video.json`, thường là `small`). Muốn đặt riêng thì thêm `whisper_model` vào `<xưởng>/cau-hinh/kol-ban-quan-ao.json` hoặc chạy `so_loi.py --model small`.
 - **Cảnh nói nào cũng nhắm mắt ở chỗ không che được:** tạo lại riêng cảnh đó, nêu đúng giây và lỗi trong lệnh. Không quá 3 lần một cảnh. Không vá mắt bằng ghép vùng mắt.
 
 ## Tệp trong skill
 
 | Tệp | Dùng khi |
 |---|---|
-| `cau-hinh.mau.json`, `kol.mau.json`, `video.mau.json` | Mẫu cấu hình máy, KOL, từng video |
+| `assets/cau-hinh.mau.json`, `assets/kol.mau.json`, `assets/video.mau.json` | Mẫu cấu hình máy (lưu riêng ở `<xưởng>/cau-hinh/kol-ban-quan-ao.json`), KOL, từng video |
+| `references/huong-dan-tao-kol.md` | Hướng dẫn tự tạo KOL riêng |
 | `references/lam-tren-muse.md` | Thao tác Muse, lỗi Muse |
 | `references/lenh-mau.md` | Lệnh mẫu và lời mẫu đã đạt |
 | `references/soat-do-that.md` | Danh sách soát, cổng khóa mặt và sổ lỗi |
 | `references/mau-ghi-chu.md` | Mẫu `nguon.md` |
-| `agents/kol-livestream-soat.md` | Người soát độc lập (bộ cài chép vào `.claude/agents` của bộ não) |
+| `assets/subagents/kol-livestream-soat.md` | Người soát độc lập (bộ cài cũng chép vào `.claude/agents`) |
 | `scripts/khoa_mat.py` | Cổng khóa mặt, chân, mẫu áo: tờ so, phiếu chấm, chặn khi lệch |
-| `video-mau/` | Chỗ đặt video mẫu của bạn để so khi chấm (kho công khai không kèm video mẫu, xem `video-mau/README.md`) |
+| `assets/video-mau/` | Chỗ đặt video mẫu của bạn để so khi chấm (kho công khai không kèm video mẫu, xem `assets/video-mau/README.md`) |
 | `scripts/` | `kiem_may`, `viet_lenh`, `cat_anh`, `soat_lo`, `so_loi`, `soi_mat`, `tach_khung_soat`, `tim_khoang_ngat`, `nghe_thu`, `khop_mau_can`, `lui_may`, `dung_chen_can`, `luu_kho` |

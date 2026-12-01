@@ -27,7 +27,7 @@ def dung_hinh(da, ra, *them):
     if not (ENGINE / "node_modules").exists():
         sys.exit("✘ Chưa cài bộ dựng của xưởng. Hãy chạy lại câu lệnh cài Xưởng Video AI.")
     shutil.rmtree(ENGINE / NGUON, ignore_errors=True)
-    shutil.copytree(GOC / "engine" / "src", ENGINE / NGUON)
+    shutil.copytree(GOC / "assets" / "engine" / "src", ENGINE / NGUON)
     (da / "tu-lieu").mkdir(exist_ok=True)
     chay(["node", GOC / "scripts" / "dung.mjs", "--engine", ENGINE, "--src", NGUON, "--bang", da / "bang.json",
           "--public", da / "tu-lieu", "--ra", ra, *them])

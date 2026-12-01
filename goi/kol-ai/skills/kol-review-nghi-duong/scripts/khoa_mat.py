@@ -13,13 +13,15 @@ import sys, time, argparse
 from pathlib import Path
 import cv2, numpy as np
 from PIL import Image, ImageDraw, ImageFont
-from chung import GOC, doc_json, ghi_json, md5, do_dai, khung_tai, cat_mat, font, doc_anh_cv, ghi_anh_cv
+from chung import CFG, GOC, XUONG, doc_json, ghi_json, md5, do_dai, khung_tai, cat_mat, font, doc_anh_cv, ghi_anh_cv
 
 NGUONG = 4.0
 
 def anh_chuan(d):
     vj = doc_json(d / "video.json") if (d / "video.json").exists() else {}
-    p = Path(vj.get("kol_chuan") or GOC / "assets" / "mat-chuan.png")
+    rieng = (Path(XUONG["xuong"]) / "cau-hinh" / "kol-review-nghi-duong" / "mat-chuan.png") if XUONG.get("xuong") else None
+    chon = vj.get("kol_chuan") or CFG.get("kol_chuan") or (rieng if rieng and rieng.is_file() else GOC / "assets" / "mat-chuan.png")
+    p = Path(chon)
     if not p.is_absolute():
         p = d / p
     return doc_anh_cv(p)

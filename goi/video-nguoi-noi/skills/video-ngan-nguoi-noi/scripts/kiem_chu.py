@@ -5,7 +5,7 @@ Chạy trong lap_canh.py trước bước bundle, để khỏi mất một vòng
 Không tải được phông (mất mạng) thì chỉ cảnh báo, không chặn."""
 import json
 
-# Khớp engine/src/MoHinh.tsx: ChuLon (cảnh clip) và TieuDe (cảnh nền sáng)
+# Khớp assets/engine/src/MoHinh.tsx: ChuLon (cảnh clip) và TieuDe (cảnh nền sáng)
 # "rong" là độ rộng tối đa còn vừa một dòng, đo 13/11/2026 trên 18 tiêu đề đã dựng (23-skill-ben-trong):
 # cảnh clip có nền, vừa đến 972px, tràn từ 997px; nền sáng, vừa đến 1000px, tràn từ 1003px.
 KIEU_CLIP = {"fontSize": 104, "italic": True, "ls": -1.5, "rong": 1020}

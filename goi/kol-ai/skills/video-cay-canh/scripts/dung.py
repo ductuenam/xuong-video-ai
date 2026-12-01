@@ -3,8 +3,8 @@
 Dùng: python dung.py <du_an> [--chi c01,c03]
 Mỗi cảnh ra 2 file trong <du_an>/thanh-pham/:
   <ten>-khong-nhac.mp4   luôn có; đăng lên nền tảng nào cũng được, chọn nhạc trong thư viện nền tảng lúc đăng
-  <ten>[-CHI-FACEBOOK].mp4    có nhạc. thu_muc_nhac để trống → dùng 8 bài nhạc mẫu CC0 trong nhac-mau/ (đăng đâu cũng
-                         được), tự chọn bài hợp không khí cảnh theo nhac-mau/khong-khi.json, hoặc theo "nhac" của cảnh;
+  <ten>[-CHI-FACEBOOK].mp4    có nhạc. thu_muc_nhac để trống → dùng 8 bài nhạc mẫu CC0 trong assets/nhac-mau/ (đăng đâu cũng
+                         được), tự chọn bài hợp không khí cảnh theo assets/nhac-mau/khong-khi.json, hoặc theo "nhac" của cảnh;
                          điền thư mục → dùng nhạc trong đó; "khong" → không lót nhạc.
                          Nhạc tên CHI-FACEBOOK-* → file ra có chữ CHI-FACEBOOK, chỉ được đăng Facebook.
 Cuối cùng kiểm: khổ 720x1280, âm lượng quanh mức lufs, nhạc không tối đục (cổng đo nhạc). Thoát mã 1 nếu có file hỏng.
@@ -79,12 +79,12 @@ def main():
     cfg = cfg or {}
     toc = float(cfg.get("toc_do", 0.85))
     muc = float(cfg.get("lufs", -14))
-    # Để trống thu_muc_nhac = dùng 8 bài nhạc mẫu CC0 đi kèm gói (nhac-mau/), "khong" = không lót nhạc.
+    # Để trống thu_muc_nhac = dùng 8 bài nhạc mẫu CC0 đi kèm gói (assets/nhac-mau/), "khong" = không lót nhạc.
     gt = str(cfg.get("thu_muc_nhac") or "").strip()
     if gt.lower() == "khong":
         thu_nhac = None
     else:
-        thu_nhac = Path(gt) if gt else Path(__file__).resolve().parent.parent / "nhac-mau"
+        thu_nhac = Path(gt) if gt else Path(__file__).resolve().parent.parent / "assets" / "nhac-mau"
     nhac = sorted(p for p in thu_nhac.glob("*") if p.suffix.lower() in (".mp3", ".m4a", ".wav")) if thu_nhac else []
     kk = (thu_nhac / "khong-khi.json") if thu_nhac else None
     khong_khi = json.loads(kk.read_text(encoding="utf-8")) if kk and kk.is_file() else {}

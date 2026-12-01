@@ -1,7 +1,7 @@
 # Chuẩn dựng video Ads (AB Edit v2) — áp cho mọi thương hiệu
 
 Đúc kết từ các video đã dựng và được duyệt (một thương hiệu phong thủy: 2 video ads và 1 bản xào nấu, 10–13/10/2026).
-Phần riêng của từng thương hiệu (màu, font, logo, từ cấm, CTA) nằm trong `brands/<tên>.json`; mẫu điền: `brands/_mau.json`.
+Phần riêng của từng thương hiệu (màu, font, logo, từ cấm, CTA) lưu tại `<xưởng>/cau-hinh/brands/<tên>.json`; mẫu điền: `assets/brands/_mau.json`.
 
 ## 1. Thông số
 - Khổ mặc định **4:5 · 1440×1800 · 50fps** (Ads Facebook/Instagram). 3:4 (1440×1920) hoặc 9:16 (1080×1920) khi order yêu cầu.

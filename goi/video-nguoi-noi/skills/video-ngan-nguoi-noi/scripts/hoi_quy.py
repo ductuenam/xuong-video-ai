@@ -293,9 +293,9 @@ else:
 
 
 # Bản dự phòng HyperFrames (skill video-ngan-hyperframes) chạy MoHinh.tsx qua shim: chỉ có các hàm dưới đây.
-# Dùng thêm hàm Remotion khác thì phải thêm vào engine-hf/shim/remotion.tsx của skill đó rồi sửa danh sách này.
+# Dùng thêm hàm Remotion khác thì phải thêm vào assets/engine-hf/shim/remotion.tsx của skill đó rồi sửa danh sách này.
 SHIM_CO = {"AbsoluteFill", "Img", "OffthreadVideo", "Sequence", "interpolate", "spring", "staticFile", "useCurrentFrame"}
-src = (ND.parent / "engine" / "src" / "MoHinh.tsx").read_text(encoding="utf-8")
+src = (ND.parent / "assets" / "engine" / "src" / "MoHinh.tsx").read_text(encoding="utf-8")
 dung_ham = {x.strip() for m in re.findall(r"import\s*\{([^}]*)\}\s*from\s*'remotion'", src) for x in m.split(",") if x.strip()}
 thua = dung_ham - SHIM_CO
 hong += bool(thua)

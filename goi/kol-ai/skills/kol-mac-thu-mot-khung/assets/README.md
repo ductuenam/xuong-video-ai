@@ -14,7 +14,7 @@ Nhớ gắn nhãn nội dung AI khi đăng (KOL ảo), và không để KOL gi�
 
 ## Tên tệp skill `kol-mac-thu-mot-khung` cần
 
-Đặt trong thư mục `thu_muc_kol` (khai trong `cau-hinh.json`, mẫu ở `cau-hinh.mau.json`):
+Đặt trong thư mục `thu_muc_kol` (khai trong `<xưởng>/cau-hinh/kol-mac-thu-mot-khung.json`, mẫu ở `assets/cau-hinh.mau.json`):
 
 | Tệp | Là gì |
 |---|---|

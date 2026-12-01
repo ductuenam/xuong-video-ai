@@ -2,7 +2,7 @@
 
 Dùng: python to_so_sanh.py <du_an> [--mau <thư mục video mẫu>]
   Video thử: <du_an>/thanh-pham/*.mp4 có nhạc (bỏ bản -khong-nhac).
-  Video mẫu: mặc định thư mục video-mau/ trong skill (cài từ gói), hoặc --mau.
+  Video mẫu: mặc định thư mục assets/video-mau/ trong skill (cài từ gói), hoặc --mau.
 Ra <du_an>/so-sanh/:
   to-so-sanh.jpg   mỗi hàng một video, 6 khung cách đều; các hàng MẪU ở trên, THỬ ở dưới
   so-lieu.txt      độ dài, độ sáng nhạc, nhịp gõ, độ nét, độ rực màu, độ lệch khung đầu-cuối (máy đi bao xa)
@@ -45,7 +45,7 @@ def main():
     in_utf8()
     ap = argparse.ArgumentParser()
     ap.add_argument("du_an")
-    ap.add_argument("--mau", default=str(GOC_SKILL / "video-mau"))
+    ap.add_argument("--mau", default=str(GOC_SKILL / "assets" / "video-mau"))
     a = ap.parse_args()
     d, _ = doc_du_an(a.du_an)
     mau = sorted(p for p in Path(a.mau).glob("*.mp4"))[:3]
