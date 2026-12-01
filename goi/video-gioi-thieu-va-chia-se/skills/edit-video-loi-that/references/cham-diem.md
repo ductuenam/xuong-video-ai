@@ -1,6 +1,6 @@
 # Tự chấm
 
-Mở từng ảnh trong `render/anh-tinh`, không chỉ xem tờ ghép nhỏ. Sai mục nào thì sửa mục đó trước khi gửi. Muốn so kỹ hơn thì dùng bảng trong `doi-chieu-VM0001.md`.
+Mở từng ảnh trong `render/anh-tinh`, không chỉ xem tờ ghép nhỏ. Sai mục nào thì sửa mục đó trước khi gửi. Tham chiếu phong cách qua tờ lưới ảnh `../assets/assets/mau/to-khung-mau.jpg` và bảng `doi-chieu-VM0001.md` (học tinh thần thẩm mỹ, độ thoáng chữ và nhịp chuyển cảnh; biến hóa linh hoạt theo nội dung thật của người dùng, không rập khuôn cứng nhắc 100%).
 
 ## Ảnh mẫu
 

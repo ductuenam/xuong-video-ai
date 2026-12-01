@@ -1,0 +1,328 @@
+[
+ {
+  "ten": "c01",
+  "loi": "Chào mọi người, Mai đây! Dạo này trời hanh khô quá, da mọi người có bị căng rát không ạ?",
+  "the": [
+   {
+    "loai": "the",
+    "luc": "chào mọi người",
+    "chu": "Chào mọi người!",
+    "nen": [
+     255,
+     122,
+     26
+    ],
+    "mau": [
+     255,
+     255,
+     255
+    ],
+    "y": 1020,
+    "den_het": false,
+    "dai": 2.2,
+    "tieng": "pop",
+    "co": 46
+   },
+   {
+    "loai": "the",
+    "luc": "căng rát",
+    "chu": "Da căng rát?",
+    "y": 1060,
+    "tieng": "pop2",
+    "co": 46
+   }
+  ]
+ },
+ {
+  "ten": "c02",
+  "loi": "Mai đoán là có bạn bôi kem rất là nhiều mà da vẫn bong tróc, đúng không nào?",
+  "the": [
+   {
+    "loai": "the",
+    "luc": "bôi kem",
+    "chu": "Bôi nhiều vẫn khô",
+    "dong2": "vì sao nhỉ?",
+    "y": 1010,
+    "tieng": "go"
+   }
+  ]
+ },
+ {
+  "ten": "c03",
+  "loi": "Cái lỗi hay gặp nhất là mọi người rửa mặt bằng nước nóng, nó làm da mất nước nhanh lắm.",
+  "the": [
+   {
+    "loai": "the",
+    "luc": "nước nóng",
+    "chu": "Nước nóng ✗",
+    "nen": [
+     226,
+     60,
+     50
+    ],
+    "mau": [
+     255,
+     255,
+     255
+    ],
+    "y": 980,
+    "tieng": "pop",
+    "co": 46
+   }
+  ]
+ },
+ {
+  "ten": "c04",
+  "loi": "Bí quyết của Mai đơn giản thôi: rửa bằng nước ấm, rồi khóa ẩm ngay trong vòng một phút.",
+  "the": [
+   {
+    "loai": "quet",
+    "luc": "bí quyết",
+    "tieng": "whoosh"
+   },
+   {
+    "loai": "the",
+    "luc": "khóa ẩm",
+    "chu": "KHÓA ẨM TRONG 1 PHÚT",
+    "nen": [
+     255,
+     212,
+     0
+    ],
+    "mau": [
+     30,
+     26,
+     24
+    ],
+    "co": 48,
+    "y": 1040,
+    "tieng": "pop2"
+   }
+  ]
+ },
+ {
+  "ten": "c05",
+  "loi": "Lúc da còn hơi ẩm là lúc nó hút dưỡng chất tốt nhất đấy mọi người ạ.",
+  "the": [
+   {
+    "loai": "the",
+    "luc": "còn hơi ẩm",
+    "chu": "Da còn ẩm",
+    "y": 990,
+    "tieng": "pop",
+    "co": 46
+   },
+   {
+    "loai": "the",
+    "luc": "hút dưỡng chất",
+    "chu": "Hút dưỡng tốt nhất",
+    "nen": [
+     255,
+     122,
+     26
+    ],
+    "mau": [
+     255,
+     255,
+     255
+    ],
+    "y": 1130,
+    "co": 46,
+    "tieng": "pop2"
+   }
+  ]
+ },
+ {
+  "ten": "c06",
+  "loi": "Nhớ ba bước nhé: nước ấm, toner cấp ẩm, rồi kem dưỡng. Làm đủ ba bước đó là da mềm hẳn.",
+  "the": [
+   {
+    "loai": "the",
+    "luc": "nước ấm",
+    "chu": "1. Nước ấm",
+    "x": 120,
+    "y": 900,
+    "co": 38,
+    "tieng": "ding",
+    "den_luc": "làm đủ",
+    "buoc_them": 14
+   },
+   {
+    "loai": "the",
+    "luc": "toner",
+    "chu": "2. Toner cấp ẩm",
+    "x": 120,
+    "y": 1020,
+    "co": 38,
+    "tieng": "ding",
+    "den_luc": "làm đủ",
+    "buoc_them": 14
+   },
+   {
+    "loai": "the",
+    "luc": "kem dưỡng",
+    "chu": "3. Kem dưỡng",
+    "x": 120,
+    "y": 1140,
+    "co": 38,
+    "tieng": "ding",
+    "den_luc": "làm đủ",
+    "buoc_them": 14
+   }
+  ],
+  "an_phu_de_toi": "làm đủ"
+ },
+ {
+  "ten": "c07",
+  "loi": "Da vẫn còn khô? Đừng vội đổi kem nhé, cứ thoa thêm một lớp mỏng vào buổi tối.",
+  "the": [
+   {
+    "loai": "the",
+    "luc": "vẫn còn khô",
+    "chu": "Vẫn khô?",
+    "nen": [
+     226,
+     60,
+     50
+    ],
+    "mau": [
+     255,
+     255,
+     255
+    ],
+    "y": 980,
+    "tieng": "pop",
+    "co": 46
+   },
+   {
+    "loai": "the",
+    "luc": "thoa thêm",
+    "chu": "THÊM 1 LỚP BUỔI TỐI",
+    "nen": [
+     255,
+     212,
+     0
+    ],
+    "mau": [
+     30,
+     26,
+     24
+    ],
+    "co": 46,
+    "y": 1060,
+    "tieng": "pop2",
+    "buoc_them": 6
+   }
+  ]
+ },
+ {
+  "ten": "c08",
+  "loi": "Làm đều chừng một tuần thôi là mọi người thấy da nó căng mọng lên rõ luôn.",
+  "the": [
+   {
+    "loai": "the",
+    "luc": "một tuần",
+    "chu": "Sau 1 tuần",
+    "y": 980,
+    "tieng": "pop",
+    "co": 46
+   },
+   {
+    "loai": "the",
+    "luc": "căng mọng",
+    "chu": "Da căng mọng ▲▲▲",
+    "nen": [
+     34,
+     160,
+     90
+    ],
+    "mau": [
+     255,
+     255,
+     255
+    ],
+    "y": 1110,
+    "tieng": "ding",
+    "co": 46,
+    "buoc_them": 6
+   }
+  ]
+ },
+ {
+  "ten": "c09",
+  "loi": "Mà nói nhỏ nhé, Mai là nhân vật AI đấy, nhưng mẹo này là thật hết nha.",
+  "the": [
+   {
+    "loai": "rec",
+    "luc": "nói nhỏ",
+    "tieng": "rec"
+   },
+   {
+    "loai": "the",
+    "luc": "nhân vật AI",
+    "chu": "Mai là nhân vật AI",
+    "nen": [
+     30,
+     26,
+     24
+    ],
+    "mau": [
+     255,
+     212,
+     0
+    ],
+    "co": 54,
+    "y": 1080,
+    "tieng": "pop2"
+   }
+  ]
+ },
+ {
+  "ten": "c10",
+  "loi": "Mọi người bình luận ngay bên dưới nhé: da mình đang khô ở chỗ nào, Mai gợi ý cho từng người.",
+  "the": [
+   {
+    "loai": "the",
+    "luc": "bình luận",
+    "chu": "BÌNH LUẬN BÊN DƯỚI",
+    "dong2": "▼  ▼  ▼",
+    "nen": [
+     255,
+     122,
+     26
+    ],
+    "mau": [
+     255,
+     255,
+     255
+    ],
+    "co": 62,
+    "y": 1040,
+    "tieng": "tada"
+   }
+  ]
+ },
+ {
+  "ten": "c11",
+  "loi": "Hẹn gặp mọi người ở video sau nhé!",
+  "the": [
+   {
+    "loai": "the",
+    "luc": "hẹn gặp",
+    "chu": "Hẹn gặp video sau!",
+    "nen": [
+     255,
+     212,
+     0
+    ],
+    "mau": [
+     30,
+     26,
+     24
+    ],
+    "y": 1040,
+    "tieng": "tada"
+   }
+  ]
+ }
+]

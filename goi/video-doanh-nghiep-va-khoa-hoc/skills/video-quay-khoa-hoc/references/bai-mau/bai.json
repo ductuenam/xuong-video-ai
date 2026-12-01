@@ -1,0 +1,15 @@
+{
+ "khoa": "Claude cơ bản",
+ "so": "04",
+ "ten": "Công thức giao việc 5 phần và cách bắt Claude tự kiểm",
+ "tongKet": {
+  "y": [
+   "Một câu ngắn thì Claude chỉ có thể hỏi lại hoặc trả lời chung chung",
+   "Giao việc đủ 5 phần: vai trò, bối cảnh, việc cần làm, định dạng, ví dụ",
+   "Bắt Claude tự so bài với yêu cầu, chỉ chỗ chưa đạt rồi viết lại",
+   "Chưa ưng thì góp ý bằng con số và việc cụ thể"
+  ],
+  "baiTap": "Dùng khung 5 phần cho một việc bạn làm hằng ngày, thêm câu tự kiểm ở cuối."
+ },
+ "phutKeHoach": 8
+}

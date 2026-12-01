@@ -1,6 +1,6 @@
 {
-  "_ghi_chu": "Bản kê xuất bản 1 chiều (Fail-Closed) từ <TRAM_0>/home/skills/ sang goi/*/skills/. TUYỆT ĐỐI chỉ đọc đúng 13 skill trong danh sách dưới đây; mọi skill nội bộ khác của Trạm #0 không bao giờ được quét hay chép.",
-  "phien_ban_ban_ke": "1.0.0",
+  "_ghi_chu": "Bản kê xuất bản 1 chiều (Fail-Closed) từ <TRAM_0>/home/skills/ sang goi/*/skills/. TUYỆT ĐỐI chỉ đọc đúng 17 skill trong danh sách dưới đây; mọi skill nội bộ khác của Trạm #0 không bao giờ được quét hay chép.",
+  "phien_ban_ban_ke": "1.1.0",
   "che_do": "fail-closed",
   "thanh_phan_cho_phep": [
     "SKILL.md",
@@ -22,6 +22,8 @@
       "kol-ban-quan-ao",
       "kol-lookbook",
       "kol-mac-thu-mot-khung",
+      "kol-phoi-do",
+      "kol-noi",
       "kol-review-nghi-duong",
       "video-cay-canh"
     ],
@@ -29,6 +31,10 @@
       "edit-video-loi-that",
       "video-chia-se-kien-thuc",
       "bo-dung-do-hoa"
+    ],
+    "video-doanh-nghiep-va-khoa-hoc": [
+      "video-gioi-thieu-doanh-nghiep",
+      "video-quay-khoa-hoc"
     ]
   },
   "bo_qua_ten": [

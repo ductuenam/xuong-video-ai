@@ -82,3 +82,32 @@ def can(cmd):
 def chay(args, **kw):
     """Chạy lệnh, không bao giờ chờ bàn phím (tránh treo)."""
     return subprocess.run(args, stdin=subprocess.DEVNULL, **kw)
+
+
+_CO_NVENC = None
+
+
+def co_nvenc() -> bool:
+    global _CO_NVENC
+    if _CO_NVENC is None:
+        if os.environ.get("MA_HOA_CPU") == "1":
+            _CO_NVENC = False
+        else:
+            try:
+                r = subprocess.run(
+                    ["ffmpeg", "-hide_banner", "-v", "error", "-f", "lavfi", "-i", "color=c=black:s=256x256:d=0.2",
+                     "-c:v", "h264_nvenc", "-f", "null", "-"],
+                    capture_output=True, timeout=20
+                )
+                _CO_NVENC = (r.returncode == 0)
+            except Exception:
+                _CO_NVENC = False
+    return _CO_NVENC
+
+
+def chon_ma_hoa(crf=18, loc=False, nhanh=False, yeu=False) -> list[str]:
+    crf_i = int(float(crf))
+    them = ["-filter_threads", "4"] if loc else []
+    if co_nvenc():
+        return ["-c:v", "h264_nvenc", "-preset", "p4" if nhanh else "p5", "-rc", "vbr", "-cq", str(crf_i + 1), "-b:v", "0"] + them
+    return ["-c:v", "libx264", "-preset", "veryfast", "-crf", str(crf_i), "-threads", "2" if yeu else "4"] + them

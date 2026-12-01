@@ -1,6 +1,6 @@
 ---
 status: current
-version: 0.3.1
+version: 0.4.0
 updated: 2026-12-01
 owner: Founder Đức Tuệ Nam
 ---
@@ -8,7 +8,7 @@ owner: Founder Đức Tuệ Nam
 # BẢNG QUẢN TRỊ TỔNG HỆ THỐNG — XƯỞNG VIDEO AI
 
 > Sinh tự động bởi `python -I -X utf8 cong-cu/bao_cao_kho.py` ngày **2026-12-01**.  
-> **Phiên bản mã:** `0.3.1` · **Phiên bản tài nguyên:** `v3` · **Chạy song song:** Claude + Antigravity · **Tương thích:** Bộ Não Đơn Giản + Trạm ZAIOS.
+> **Phiên bản mã:** `0.4.0` · **Phiên bản tài nguyên:** `v3` · **Chạy song song:** Claude + Antigravity · **Tương thích:** Bộ Não Đơn Giản + Trạm ZAIOS.
 
 ---
 
@@ -16,7 +16,7 @@ owner: Founder Đức Tuệ Nam
 
 | Hạng mục | Số lượng hiện có | Ghi chú |
 |---|---:|---|
-| **Gói Skill** | **4 gói** (13 skill) | Tự động cài đủ 1 lần sang cả `.claude/skills/` & `.agents/skills/` |
+| **Gói Skill** | **5 gói** (17 skill) | Tự động cài đủ 1 lần sang cả `.claude/skills/` & `.agents/skills/` |
 | **Ảnh minh họa (`anh`)** | **838 ảnh** | WebP q=90 dọc `1080×1920`, đã qua Bộ Quy Tắc QA 8 tiêu chuẩn |
 | **Video minh họa (`canh`)** | **325 video** | MP4 dọc `720×1280` · 24fps · tắt tiếng |
 | **Nhạc nền (`nhac`)** | **31 bài** | Có nhãn tâm trạng, nhịp BPM, tự nối vòng & tự hạ dưới giọng |
@@ -30,7 +30,8 @@ owner: Founder Đức Tuệ Nam
 | Mã gói | Tên gói | Số skill | Danh sách skill | Điều kiện thêm |
 |---|---|---:|---|---|
 | `cat-ghep-quang-cao` | Cắt ghép, quảng cáo, ảnh bìa | 3 | `ab-edit`, `anh-bia-video`, `video-ngan-hyperframes` | ['khoa-google-vertex'], ['ram-16gb-nen-co'] |
-| `kol-ai` | KOL AI và bán hàng | 5 | `kol-ban-quan-ao`, `kol-lookbook`, `kol-mac-thu-mot-khung`, `kol-review-nghi-duong`, `video-cay-canh` | ['tai-khoan-muse', 'claude-in-chrome'] |
+| `kol-ai` | KOL AI, thời trang, du lịch và ngành hàng | 7 | `kol-ban-quan-ao`, `kol-lookbook`, `kol-mac-thu-mot-khung`, `kol-phoi-do`, `kol-noi`, `kol-review-nghi-duong`, `video-cay-canh` | ['tai-khoan-muse', 'claude-in-chrome'] |
+| `video-doanh-nghiep-va-khoa-hoc` | Video giới thiệu doanh nghiệp và bài khóa học quay màn hình | 2 | `video-gioi-thieu-doanh-nghiep`, `video-quay-khoa-hoc` | ['quay-man-hinh-windows'], ['tai-khoan-muse', 'claude-in-chrome'] |
 | `video-gioi-thieu-va-chia-se` | Video giữ lời thật và video chia sẻ kiến thức | 3 | `edit-video-loi-that`, `video-chia-se-kien-thuc`, `bo-dung-do-hoa` | Không (dùng ngay) |
 | `video-nguoi-noi` | Video người nói | 2 | `video-ngan-nguoi-noi`, `cap-nhat-xuong` | Không (dùng ngay) |
 

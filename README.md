@@ -1,6 +1,6 @@
 # Xưởng Video AI
 
-Kho chuẩn của bộ làm video cài vào **Bộ Não AI** hoặc **Trạm ZAIOS** bằng **một câu lệnh**. Trạng thái: mã **0.3.1** (AI tự động gợi ý gói tài nguyên đúng ngành không cần nhớ câu lệnh; chuẩn hóa 4 gói / 13 skill theo cấu trúc `assets/`, thêm kho ảnh minh họa dọc đa ngành + 15 gói mở rộng theo ngành, bảo toàn skill trên Trạm ZAIOS khi cập nhật hệ thống, hỗ trợ song song Claude + Antigravity); tài nguyên **v3** (838 ảnh minh họa dọc, 325 video cảnh, 31 nhạc nền, 47 tiếng hiệu ứng — chia thành Kho Chung Cốt Lõi + 15 Gói Ngành) trên Cloudflare R2.
+Kho chuẩn của bộ làm video cài vào **Bộ Não AI** hoặc **Trạm ZAIOS** bằng **một câu lệnh**. Trạng thái: mã **0.4.0** (mở rộng lên **5 gói / 17 skill** theo cấu trúc chuẩn `assets/`: thêm mới Video ảnh phối đồ, Video KOL AI nói đa ngành, Phim giới thiệu doanh nghiệp 16:9, Bài giảng khóa học tự quay màn hình 16:9 và nâng cấp toàn diện Video KOL review khu nghỉ dưỡng & địa danh du lịch; AI tự động gợi ý gói tài nguyên đúng ngành, tăng tốc dựng GPU NVIDIA, bảo toàn skill trên Trạm ZAIOS, hỗ trợ song song Claude + Antigravity); tài nguyên **v3** (838 ảnh minh họa dọc, 325 video cảnh, 31 nhạc nền, 47 tiếng hiệu ứng — chia thành Kho Chung Cốt Lõi + 15 Gói Ngành) trên Cloudflare R2.
 
 ## Cài & Đồng bộ (học viên — hỗ trợ cả Claude và Antigravity)
 
@@ -23,8 +23,9 @@ Mở **Claude** hoặc **Antigravity** **đúng thư mục Bộ Não AI**, dán 
 |---|---|
 | `goi/video-nguoi-noi/` | Edit video, video BNI, video người nói & đồng bộ xưởng: 2 skill, 2 agent. Không cần chuẩn bị gì |
 | `goi/cat-ghep-quang-cao/` | Cắt livestream, quảng cáo, ảnh bìa, HyperFrames: 3 skill, 1 agent (ảnh bìa vẽ AI cần khóa Google) |
-| `goi/kol-ai/` | KOL AI, lookbook, nghỉ dưỡng, cây cảnh: 5 skill, 20 agent (cần Muse + Claude in Chrome) |
+| `goi/kol-ai/` | KOL AI bán quần áo, phối đồ, KOL nói, lookbook, khu nghỉ dưỡng & địa danh du lịch, cây cảnh: 7 skill, 29 agent (cần Muse + Claude in Chrome) |
 | `goi/video-gioi-thieu-va-chia-se/` | Video tự quay giữ lời thật, video chia sẻ kiến thức: 2 skill + 1 bộ dựng dùng chung, gọi lại `video-nguoi-noi`. Không cần chuẩn bị gì |
+| `goi/video-doanh-nghiep-va-khoa-hoc/` | Phim giới thiệu doanh nghiệp / trường học 16:9, bài giảng khóa học tự quay màn hình 16:9: 2 skill, 5 agent |
 | `xuong-mau/08_XUONG_VIDEO/` | Khung ngăn mới sẽ chép vào bộ não học viên |
 | `tai-nguyen/<loai>/` | Chỉ mục từng loại (`canh`, `anh`, `nhac`, `am`) theo một khuôn chung. **Không chứa ảnh/video/nhạc nặng** (để ở R2) |
 | `cong-cu/` | Công cụ làm kho cho người làm kho (không phát cho học viên) |
@@ -33,6 +34,6 @@ Mở **Claude** hoặc **Antigravity** **đúng thư mục Bộ Não AI**, dán 
 | `phieu/` | Phiếu giao việc nội bộ, không đưa lên GitHub công khai |
 | `third_party/` | Giấy phép MIT của mã kế thừa |
 
-Cả 4 gói trong `goi/` **cài đủ một lần**, không chia cấp. Việc nào cần chuẩn bị thêm thì Claude kiểm lúc làm theo `xuong-mau/08_XUONG_VIDEO/CHUAN_BI_THEM.md`.
+Cả 5 gói trong `goi/` **cài đủ một lần**, không chia cấp. Việc nào cần chuẩn bị thêm thì Claude kiểm lúc làm theo `xuong-mau/08_XUONG_VIDEO/CHUAN_BI_THEM.md`.
 
 Các skill trong `goi/` kế thừa một phần mã nguồn mở (nguồn và giấy phép MIT: `third_party/`), đã sửa theo kiến trúc mới (`docs/KIEN_TRUC.md` mục 7).

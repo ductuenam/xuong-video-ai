@@ -16,7 +16,7 @@ python khop_mau_can.py --mau s2.mp4@7.0:0.30,0.45,0.42,0.62 \
 import argparse
 import sys
 import subprocess
-from chung import cau_hinh_xuong
+from chung import cau_hinh_xuong, chon_ma_hoa
 
 cau_hinh_xuong()  # thêm ffmpeg/node của xưởng vào PATH
 
@@ -67,7 +67,7 @@ def main():
     fps = c.get(cv2.CAP_PROP_FPS)
     w, h = int(c.get(3)), int(c.get(4))
     p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{w}x{h}",
-                          "-r", str(fps), "-i", "-", "-c:v", "libx264", "-crf", "14", "-pix_fmt", "yuv420p", a.ra],
+                          "-r", str(fps), "-i", "-", *chon_ma_hoa(14), "-pix_fmt", "yuv420p", a.ra],
                          stdin=subprocess.PIPE)
     c.set(cv2.CAP_PROP_POS_MSEC, a.tu * 1000)
     mau_ra = None

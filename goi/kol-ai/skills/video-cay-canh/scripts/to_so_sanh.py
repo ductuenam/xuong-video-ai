@@ -50,8 +50,9 @@ def main():
     d, _ = doc_du_an(a.du_an)
     mau = sorted(p for p in Path(a.mau).glob("*.mp4"))[:3]
     thu = sorted(p for p in (d / "thanh-pham").glob("*.mp4") if "khong-nhac" not in p.name)
-    if not mau or not thu:
-        sys.exit(f"✘ Cần ít nhất 1 video mẫu ({a.mau}) và 1 thành phẩm có nhạc ({d / 'thanh-pham'}).")
+    if not thu:
+        sys.exit(f"✘ Cần ít nhất 1 thành phẩm có nhạc ({d / 'thanh-pham'}).")
+    to_mau_tinh = GOC_SKILL / "assets" / "mau" / "to-khung-mau.jpg"
     ra = d / "so-sanh"
     ra.mkdir(exist_ok=True)
     hang, dong = [], ["loại | tên | dài (giây) | nhạc sáng (Hz) | nhịp gõ/giây | cổng nhạc | độ nét | độ rực màu % | máy đi (lệch khung đầu-cuối)"]
@@ -73,7 +74,9 @@ def main():
     tam.unlink()
     (ra / "so-lieu.txt").write_text("\n".join(dong) + "\n", encoding="utf-8")
     print("\n".join(dong))
-    print(f"\n✔ Tờ so sánh: {p}\n  (viền trắng bên trái = MẪU, viền tối = THỬ)")
+    print(f"\n✔ Tờ khung thành phẩm: {p}")
+    if not mau and to_mau_tinh.exists():
+        print(f"  ℹ Kho công khai dùng tờ lưới ảnh tham chiếu phong cách tại: {to_mau_tinh} (kèm references/doi-chieu-VM0003.md)")
 
 
 if __name__ == "__main__":

@@ -5,6 +5,8 @@ description: "Làm video dọc chia sẻ kiến thức hoặc hướng dẫn t�
 
 # Video chia sẻ kiến thức
 
+> **Tham chiếu phong cách & concept (`assets/mau/to-khung-mau.jpg` + `references/doi-chieu-VM0002.md`):** Mở tờ lưới ảnh mẫu đi kèm để học tinh thần bố cục, độ thoáng chữ, ánh sáng và nhịp dựng; **linh hoạt điều chỉnh theo nội dung và tư liệu thật của người dùng, không rập khuôn máy móc 100%**.
+
 **Đầu vào:** một chủ đề, một tài liệu hoặc một file giọng thu. **Đầu ra:** video dọc 9:16 trong `thanh-pham/`. Quy trình và phong cách đúc kết từ **video mẫu VM0002** (131 giây, 21 cảnh, đã được duyệt).
 
 ## Nói chuyện với người dùng

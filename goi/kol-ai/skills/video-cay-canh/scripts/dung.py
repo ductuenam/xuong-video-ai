@@ -16,7 +16,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from chung import can, chay, doc_cau_hinh, doc_du_an, in_utf8, ten_canh, thoi_luong  # noqa: E402
+from chung import XUONG, can, chay, chon_ma_hoa, doc_cau_hinh, doc_du_an, in_utf8, ten_canh, thoi_luong  # noqa: E402
 
 import numpy as np  # noqa: E402
 
@@ -114,8 +114,8 @@ def main():
              f"scale=720:1280:force_original_aspect_ratio=increase,crop=720:1280,"
              f"trim=0:{dai},setpts=PTS-STARTPTS,fade=t=in:d=0.4,format=yuv420p")
         kn = ra / f"{t}-khong-nhac.mp4"
-        chay([can("ffmpeg"), "-v", "error", "-y", "-i", str(f), "-vf", v, "-an", "-c:v", "libx264", "-crf", "18",
-              "-preset", "medium", "-movflags", "+faststart", str(kn)], check=True)
+        chay([can("ffmpeg"), "-v", "error", "-y", "-i", str(f), "-vf", v, "-an", *chon_ma_hoa(18, loc=True),
+              "-movflags", "+faststart", str(kn)], check=True)
         dong = f"{t}: {dai}s"
         if nhac:
             bai = chon_bai(c, nhac, khong_khi, da_dung) if khong_khi or c.get("nhac") else nhac[i % len(nhac)]

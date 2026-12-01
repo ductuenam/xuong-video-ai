@@ -86,7 +86,7 @@ def do_mat(im):
     except ImportError:
         return None
     W, H = im.size
-    mh = Path(__file__).resolve().parent / "mo-hinh" / "face_detection_yunet_2023mar.onnx"
+    mh = Path(__file__).resolve().parent.parent / "assets" / "models" / "face_detection_yunet_2023mar.onnx"
     if mh.is_file() and hasattr(cv2, "FaceDetectorYN"):  # YuNet (OpenCV Zoo, MIT) — chắc nhất, đi kèm gói
         bgr = cv2.cvtColor(np.asarray(im.convert("RGB")), cv2.COLOR_RGB2BGR)
         k = min(1.0, 960 / max(W, H))

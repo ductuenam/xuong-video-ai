@@ -1,6 +1,6 @@
 {
   "ten": "xuong-video-ai",
-  "phien_ban": "0.3.1",
+  "phien_ban": "0.4.0",
   "co_gi_moi": {
     "_ghi_chu": "Mỗi bản mới thêm một dòng, tiếng Việt dễ hiểu cho học viên; bộ cài in các dòng mới hơn bản học viên đang có.",
     "0.2.3": "Video giới thiệu bản thân BNI bản mới: lời viết riêng cho từng người, làm được bài 30 hoặc 60 giây, dùng ảnh riêng từng bài, tự thu giọng mình được.",
@@ -48,6 +48,11 @@
     ],
     "0.3.1": [
       "AI tự động gợi ý gói tài nguyên đúng ngành (không cần nhớ câu lệnh): mặc định tải sẵn kho chung gọn nhẹ; khi anh/chị làm video thuộc 1 trong 15 ngành có sẵn mà máy chưa tải, AI tự hỏi có muốn tải thêm bộ ảnh & video riêng của ngành đó về dùng ngay không."
+    ],
+    "0.4.0": [
+      "Mở rộng lên 17 quy trình làm video tự động trong 5 gói năng lực: thêm mới Video ảnh phối đồ theo phách nhạc (kol-phoi-do), Video KOL AI nói đa ngành (kol-noi), Phim giới thiệu doanh nghiệp / trường học 16:9 (video-gioi-thieu-doanh-nghiep) và Bài giảng khóa học tự quay màn hình 16:9 (video-quay-khoa-hoc).",
+      "Nâng cấp toàn diện Video KOL review khu nghỉ dưỡng & địa danh du lịch (kol-review-nghi-duong): hỗ trợ cả resort/homestay lẫn điểm du lịch công cộng, có 3 tầng kiểm định tự động trước và sau khi dựng.",
+      "Tích hợp sẵn Tờ lưới ảnh tham chiếu phong cách & concept (to-khung-mau.jpg) vào 11 quy trình chủ lực giúp AI học chuẩn gu thẩm mỹ, bố cục và nhịp dựng một cách linh hoạt mà không cần tải video mẫu nặng; tăng tốc dựng bằng card NVIDIA và đặt phụ đề thông minh dưới cằm."
     ]
   },
   "phien_ban_tai_nguyen": "v3",
@@ -101,7 +106,8 @@
       "goi/video-nguoi-noi",
       "goi/cat-ghep-quang-cao",
       "goi/kol-ai",
-      "goi/video-gioi-thieu-va-chia-se"
+      "goi/video-gioi-thieu-va-chia-se",
+      "goi/video-doanh-nghiep-va-khoa-hoc"
     ]
   },
   "whisper_theo_ram": {

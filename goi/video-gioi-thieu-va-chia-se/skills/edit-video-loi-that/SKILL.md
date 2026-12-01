@@ -5,6 +5,8 @@ description: "Edit video người dùng TỰ QUAY theo cách giữ nguyên lời
 
 # Edit video giữ lời thật
 
+> **Tham chiếu phong cách & concept (`assets/mau/to-khung-mau.jpg` + `references/doi-chieu-VM0001.md`):** Mở tờ lưới ảnh mẫu đi kèm để học tinh thần bố cục, độ thoáng chữ, ánh sáng và nhịp dựng; **linh hoạt điều chỉnh theo nội dung và tư liệu thật của người dùng, không rập khuôn máy móc 100%**.
+
 **Đầu vào:** một file tự quay; có thể kèm ảnh thật. **Đầu ra:** video dọc 9:16 trong `thanh-pham/`. Quy trình và phong cách đúc kết từ **video mẫu VM0001** (35 giây, đã được duyệt).
 
 ## Nói chuyện với người dùng

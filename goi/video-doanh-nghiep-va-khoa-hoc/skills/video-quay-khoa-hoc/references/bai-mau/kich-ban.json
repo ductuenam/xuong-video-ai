@@ -1,0 +1,547 @@
+{
+ "url_dau": "https://claude.ai/new",
+ "cho_dau": 5000,
+ "truoc": [
+  {
+   "lenh": "bam",
+   "chon": "button[aria-label=\"Hide sidebar\"]",
+   "cho": 800
+  }
+ ],
+ "buoc": [
+  {
+   "id": "b1",
+   "giong": "giong/b1.mp3",
+   "lam": [
+    {
+     "lenh": "di",
+     "chon": "[data-testid=\"chat-input\"]"
+    },
+    {
+     "lenh": "khoanh",
+     "chon": "[data-testid=\"chat-input\"]",
+     "ghi": "Ô giao việc cho Claude",
+     "giay": 4
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "giong": "giong/b2.mp3",
+   "lam": [
+    {
+     "lenh": "go",
+     "chon": "[data-testid=\"chat-input\"]",
+     "chu": "Viết bài quảng cáo cho shop của tôi",
+     "toc": 16
+    },
+    {
+     "lenh": "bam",
+     "chon": "[data-testid=\"chat-input-send\"]",
+     "cho": 800
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "giong": "giong/b3.mp3",
+   "lam": [
+    {
+     "lenh": "cho_xong",
+     "chon": "main",
+     "toi_da": 120
+    },
+    {
+     "lenh": "di",
+     "xy": [
+      640,
+      333
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "giong": "giong/b4.mp3",
+   "lam": [
+    {
+     "lenh": "cho",
+     "giay": 1
+    }
+   ]
+  },
+  {
+   "id": "c0",
+   "giong": "giong/c0.mp3",
+   "lam": [
+    {
+     "lenh": "goto",
+     "url": "minh-hoa/bang.html",
+     "cho": 1500
+    },
+    {
+     "lenh": "di",
+     "xy": [
+      640,
+      140
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c1",
+   "giong": "giong/c1.mp3",
+   "lam": [
+    {
+     "lenh": "khoanh",
+     "chon": "#r1",
+     "le": 6,
+     "ghi": "1. Vai trò",
+     "giay": 10
+    },
+    {
+     "lenh": "di",
+     "chon": "#r1 .ro"
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "giong": "giong/c2.mp3",
+   "lam": [
+    {
+     "lenh": "khoanh",
+     "chon": "#r2",
+     "le": 6,
+     "ghi": "2. Bối cảnh",
+     "giay": 11
+    },
+    {
+     "lenh": "di",
+     "chon": "#r2 .ro"
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "giong": "giong/c3.mp3",
+   "lam": [
+    {
+     "lenh": "khoanh",
+     "chon": "#r3",
+     "le": 6,
+     "ghi": "3. Việc cần làm",
+     "giay": 8
+    },
+    {
+     "lenh": "di",
+     "chon": "#r3 .ro"
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "giong": "giong/c4.mp3",
+   "lam": [
+    {
+     "lenh": "khoanh",
+     "chon": "#r4",
+     "le": 6,
+     "ghi": "4. Định dạng",
+     "giay": 10
+    },
+    {
+     "lenh": "di",
+     "chon": "#r4 .ro"
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "giong": "giong/c5.mp3",
+   "lam": [
+    {
+     "lenh": "khoanh",
+     "chon": "#r5",
+     "le": 6,
+     "ghi": "5. Ví dụ",
+     "giay": 8
+    },
+    {
+     "lenh": "di",
+     "chon": "#r5 .ro"
+    }
+   ]
+  },
+  {
+   "id": "d1",
+   "giong": "giong/d1.mp3",
+   "lam": [
+    {
+     "lenh": "goto",
+     "url": "https://claude.ai/new",
+     "cho": 2500,
+     "cho_thay": "[data-testid=\"chat-input\"]"
+    },
+    {
+     "lenh": "dan",
+     "chon": "[data-testid=\"chat-input\"]",
+     "chu": "Bạn là người viết quảng cáo Facebook cho cửa hàng nhỏ.\nBối cảnh: Tiệm Tre Xinh bán ống hút tre và hộp đựng bằng tre. Khách chính là các quán cà phê ở Hà Nội muốn bỏ ống hút nhựa.\nViệc cần làm: viết 1 bài đăng Facebook giới thiệu ống hút tre, mời chủ quán nhắn tin để nhận mẫu thử.\nĐịnh dạng: dưới 120 chữ, gồm 1 câu mở gây chú ý, 3 gạch đầu dòng nêu lợi ích, 1 câu kêu gọi nhắn tin. Không dùng từ phóng đại như \"tốt nhất\", \"số 1\".\nVí dụ giọng văn tôi thích: \"Ly cà phê ngon hơn khi không còn vị nhựa. Nhắn tiệm để nhận mẫu thử.\"",
+     "cho": 800
+    }
+   ]
+  },
+  {
+   "id": "d2",
+   "giong": "giong/d2.mp3",
+   "lam": [
+    {
+     "lenh": "khoanh",
+     "chon": "[data-testid=\"chat-input\"] p:has-text(\"Bạn là\")",
+     "ghi": "1. Vai trò",
+     "giay": 1.5,
+     "doi": true
+    },
+    {
+     "lenh": "khoanh",
+     "chon": "[data-testid=\"chat-input\"] p:has-text(\"Bối cảnh\")",
+     "ghi": "2. Bối cảnh",
+     "giay": 1.5,
+     "doi": true
+    },
+    {
+     "lenh": "khoanh",
+     "chon": "[data-testid=\"chat-input\"] p:has-text(\"Việc cần làm\")",
+     "ghi": "3. Việc cần làm",
+     "giay": 1.5,
+     "doi": true
+    },
+    {
+     "lenh": "khoanh",
+     "chon": "[data-testid=\"chat-input\"] p:has-text(\"Định dạng\")",
+     "ghi": "4. Định dạng",
+     "giay": 1.5,
+     "doi": true
+    },
+    {
+     "lenh": "khoanh",
+     "chon": "[data-testid=\"chat-input\"] p:has-text(\"Ví dụ\")",
+     "ghi": "5. Ví dụ",
+     "giay": 1.6
+    }
+   ]
+  },
+  {
+   "id": "b8",
+   "giong": "giong/b8.mp3",
+   "lam": [
+    {
+     "lenh": "bam",
+     "chon": "[data-testid=\"chat-input-send\"]",
+     "cho": 800
+    },
+    {
+     "lenh": "cho_xong",
+     "chon": "main",
+     "toi_da": 120
+    }
+   ]
+  },
+  {
+   "id": "b9",
+   "giong": "giong/b9.mp3",
+   "lam": [
+    {
+     "lenh": "di",
+     "xy": [
+      640,
+      300
+     ]
+    },
+    {
+     "lenh": "cho",
+     "giay": 1
+    }
+   ]
+  },
+  {
+   "id": "b10",
+   "giong": "giong/b10.mp3",
+   "lam": [
+    {
+     "lenh": "dan",
+     "chon": "[data-testid=\"chat-input\"]",
+     "chu": "Trước khi chốt, hãy tự kiểm bài vừa viết theo đúng 5 yêu cầu ở trên: liệt kê từng yêu cầu đạt hay chưa đạt, đếm số chữ, rồi viết lại bản cuối đã sửa.",
+     "cho": 600
+    },
+    {
+     "lenh": "bam",
+     "chon": "[data-testid=\"chat-input-send\"]",
+     "cho": 800
+    },
+    {
+     "lenh": "cho_xong",
+     "chon": "main",
+     "toi_da": 150
+    }
+   ]
+  },
+  {
+   "id": "b11",
+   "giong": "giong/b11.mp3",
+   "lam": [
+    {
+     "lenh": "cuon",
+     "dy": -700,
+     "giay": 1.2
+    },
+    {
+     "lenh": "khoanh",
+     "chon": "main table",
+     "le": 12,
+     "ghi": "Claude tự chấm từng yêu cầu",
+     "giay": 5,
+     "tuy_chon": true
+    },
+    {
+     "lenh": "cho",
+     "giay": 1
+    }
+   ]
+  },
+  {
+   "id": "e1",
+   "giong": "giong/e1.mp3",
+   "lam": [
+    {
+     "lenh": "goto",
+     "url": "https://claude.ai/new",
+     "cho": 2500,
+     "cho_thay": "[data-testid=\"chat-input\"]"
+    },
+    {
+     "lenh": "dan",
+     "chon": "[data-testid=\"chat-input\"]",
+     "chu": "Bạn là nhân viên chăm sóc khách hàng của Tiệm Tre Xinh.\nBối cảnh: khách đặt 50 ống hút tre, đơn giao trễ 3 ngày vì kho hết hàng. Email của khách: \"Tôi đặt hàng từ thứ Hai mà đến giờ vẫn chưa nhận được, quán tôi đang cần gấp. Shop làm ăn kiểu gì vậy?\"\nViệc cần làm: viết thư trả lời khách, xin lỗi, báo ngày giao mới là thứ Sáu, và miễn phí giao hàng cho đơn này.\nĐịnh dạng: dưới 100 chữ, xưng em, gọi anh/chị, không đổ lỗi cho bên giao hàng.\nVí dụ giọng văn: \"Em thành thật xin lỗi anh/chị vì để quán phải chờ.\"",
+     "cho": 800
+    }
+   ]
+  },
+  {
+   "id": "e2",
+   "giong": "giong/e2.mp3",
+   "lam": [
+    {
+     "lenh": "khoanh",
+     "chon": "[data-testid=\"chat-input\"] p:has-text(\"Bạn là\")",
+     "ghi": "1. Vai trò",
+     "giay": 2,
+     "doi": true
+    },
+    {
+     "lenh": "khoanh",
+     "chon": "[data-testid=\"chat-input\"] p:has-text(\"Bối cảnh\")",
+     "ghi": "2. Bối cảnh + email khách",
+     "giay": 2.2,
+     "doi": true
+    },
+    {
+     "lenh": "khoanh",
+     "chon": "[data-testid=\"chat-input\"] p:has-text(\"Việc cần làm\")",
+     "ghi": "3. Việc cần làm",
+     "giay": 2,
+     "doi": true
+    },
+    {
+     "lenh": "khoanh",
+     "chon": "[data-testid=\"chat-input\"] p:has-text(\"Định dạng\")",
+     "ghi": "4. Định dạng",
+     "giay": 2,
+     "doi": true
+    },
+    {
+     "lenh": "bam",
+     "chon": "[data-testid=\"chat-input-send\"]",
+     "cho": 800
+    }
+   ]
+  },
+  {
+   "id": "e3",
+   "giong": "giong/e3.mp3",
+   "lam": [
+    {
+     "lenh": "cho_xong",
+     "chon": "main",
+     "toi_da": 120
+    },
+    {
+     "lenh": "di",
+     "xy": [
+      640,
+      300
+     ]
+    }
+   ]
+  },
+  {
+   "id": "f1",
+   "giong": "giong/f1.mp3",
+   "lam": [
+    {
+     "lenh": "dan",
+     "chon": "[data-testid=\"chat-input\"]",
+     "chu": "Rút còn khoảng 60 chữ, bỏ câu cảm ơn ở đầu nếu có, thêm mã giảm 10% cho đơn sau là TRE10.",
+     "cho": 600
+    },
+    {
+     "lenh": "khoanh",
+     "chon": "[data-testid=\"chat-input\"]",
+     "ghi": "Góp ý cụ thể, có con số",
+     "giay": 4
+    },
+    {
+     "lenh": "cho",
+     "giay": 2
+    },
+    {
+     "lenh": "bam",
+     "chon": "[data-testid=\"chat-input-send\"]",
+     "cho": 800
+    }
+   ]
+  },
+  {
+   "id": "f2",
+   "giong": "giong/f2.mp3",
+   "lam": [
+    {
+     "lenh": "cho_xong",
+     "chon": "main",
+     "toi_da": 120
+    },
+    {
+     "lenh": "di",
+     "xy": [
+      640,
+      300
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g0",
+   "giong": "giong/g0.mp3",
+   "lam": [
+    {
+     "lenh": "goto",
+     "url": "minh-hoa/loi.html",
+     "cho": 1500
+    },
+    {
+     "lenh": "di",
+     "xy": [
+      640,
+      120
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g1",
+   "giong": "giong/g1.mp3",
+   "lam": [
+    {
+     "lenh": "khoanh",
+     "chon": "#l1",
+     "le": 6,
+     "ghi": "Lỗi 1",
+     "giay": 9
+    }
+   ]
+  },
+  {
+   "id": "g2",
+   "giong": "giong/g2.mp3",
+   "lam": [
+    {
+     "lenh": "khoanh",
+     "chon": "#l2",
+     "le": 6,
+     "ghi": "Lỗi 2",
+     "giay": 10
+    }
+   ]
+  },
+  {
+   "id": "g3",
+   "giong": "giong/g3.mp3",
+   "lam": [
+    {
+     "lenh": "khoanh",
+     "chon": "#l3",
+     "le": 6,
+     "ghi": "Lỗi 3",
+     "giay": 10
+    }
+   ]
+  },
+  {
+   "id": "g4",
+   "giong": "giong/g4.mp3",
+   "lam": [
+    {
+     "lenh": "khoanh",
+     "chon": "#l4",
+     "le": 6,
+     "ghi": "Lỗi 4",
+     "giay": 9
+    }
+   ]
+  },
+  {
+   "id": "h1",
+   "giong": "giong/h1.mp3",
+   "lam": [
+    {
+     "lenh": "goto",
+     "url": "minh-hoa/mau.html",
+     "cho": 1500
+    },
+    {
+     "lenh": "khoanh",
+     "chon": "#khung",
+     "le": 8,
+     "ghi": "Khung 5 phần",
+     "giay": 9
+    }
+   ]
+  },
+  {
+   "id": "h2",
+   "giong": "giong/h2.mp3",
+   "lam": [
+    {
+     "lenh": "khoanh",
+     "chon": "#kiem",
+     "le": 8,
+     "ghi": "Câu tự kiểm",
+     "giay": 8
+    }
+   ]
+  },
+  {
+   "id": "b12",
+   "giong": "giong/b12.mp3",
+   "lam": [
+    {
+     "lenh": "di",
+     "xy": [
+      640,
+      300
+     ]
+    }
+   ]
+  }
+ ]
+}

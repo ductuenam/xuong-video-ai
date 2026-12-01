@@ -1,0 +1,24 @@
+{
+  "nhac": "nhac/bai-mixkit-95bpm.mp3",
+  "nhac_tu": 0.0,
+  "phach": 0.6315,
+  "phach_moi_khung": 4,
+  "kieu_cap": "mot-bo",
+  "bia": {"anh": "anh/bo01-nua.png", "dong1": "Đi làm mặc gì?", "dong2": "6 set thu đông xinh mà ấm"},
+  "cap": [
+    ["anh/bo01-toan.png", "anh/bo01-nua.png"],
+    ["anh/bo02-toan.png", "anh/bo02-nua.png"],
+    ["anh/bo03-toan.png", "anh/bo03-nua.png"],
+    ["anh/bo04-toan.png", "anh/bo04-nua.png"],
+    ["anh/bo05-toan.png", "anh/bo05-nua.png"],
+    ["anh/bo06-toan.png", "anh/bo06-nua.png"]
+  ],
+  "nhan_dau": 1,
+  "nhan_y": 300,
+  "bia_y": 0.30,
+  "chuyen": "vet-sang",
+  "tu_chon_doan": true,
+  "le_toan": 0.07,
+  "gioi_han_dinh": 0.70,
+  "_ghi_chu": "phach + nhac_tu lấy từ do_phach.py. Đường dẫn tính từ thư mục chứa tệp này. Bài nhanh trên 110 nhịp/phút: phach_moi_khung 8. Chỗ đổi lệch đều ~15–20 ms: thêm \"bu_pha\": 0.015. Ảnh toàn thân thiếu khoảng trống trên đầu: \"le_toan\": 0.08."
+}

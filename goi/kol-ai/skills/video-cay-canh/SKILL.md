@@ -5,6 +5,8 @@ description: "Sản xuất hàng loạt video dọc 9:16 cho shop cây cảnh, s
 
 # Video cây cảnh: ảnh thiết kế chuyển động
 
+> **Tham chiếu phong cách & concept (`assets/mau/to-khung-mau.jpg` + `references/doi-chieu-VM0003.md`):** Mở tờ lưới ảnh mẫu đi kèm để học tinh thần bố cục, độ thoáng chữ, ánh sáng và nhịp dựng; **linh hoạt điều chỉnh theo nội dung và tư liệu thật của người dùng, không rập khuôn máy móc 100%**.
+
 Quy trình đã chạy thật ngày 20/11/2026: 10 cảnh khác nhau, ảnh và clip đều làm trên Muse, tự soi lỗi, dựng thành phẩm, khách duyệt "Đạt". Thời gian đo được: 10 ảnh khoảng 3 phút, 10 clip khoảng 3 phút (3 đoạn chat chạy song song), dựng khoảng 5 phút.
 
 **Ba điều cốt lõi, đừng đổi khi chưa thử:**

@@ -1,0 +1,21 @@
+face_landmarker.task — MediaPipe Face Landmarker (Face Mesh V2 + Blendshapes), Google LLC.
+Nguồn: https://ai.google.dev/edge/mediapipe/solutions/vision/face_landmarker
+Phát hành theo Apache License, Version 2.0 (được dùng, chép, phân phối lại cả cho mục đích thương mại; giữ thông báo này).
+Toàn văn giấy phép: https://www.apache.org/licenses/LICENSE-2.0
+
+Copyright 2023 The MediaPipe Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+
+Gói dùng mô hình này để đo độ mở mắt, lông mày, hướng nhìn, son và vùng mũ (scripts/soi_clip_tai.py, scripts/tu_soat_review.py).
+Không dùng để nhận dạng danh tính người.

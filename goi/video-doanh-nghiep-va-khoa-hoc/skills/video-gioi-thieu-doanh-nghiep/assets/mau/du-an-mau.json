@@ -1,0 +1,66 @@
+{
+  "ten": "video-v1",
+  "rong": 1920, "cao": 1080, "fps": 30,
+  "mau": {"chinh": [24, 104, 58], "nhan": [242, 107, 29], "phu": [49, 17, 102], "nen": [255, 248, 238]},
+  "phong": "tu-lieu/phong/BeVietnamPro-ExtraBold.ttf",
+  "phong_dam": "tu-lieu/phong/BeVietnamPro-Bold.ttf",
+  "logo": "tu-lieu/logo-nen-trong.png",
+  "nhac": "nhac.mp3",
+  "mo_dau": 3.0,
+  "nghi": 0.45,
+  "nhan_minh_hoa": "Hình ảnh minh họa",
+  "hien_chu": {"tháng một năm hai không hai bảy": "tháng 1/2027", "mười tháng mười hai": "10/12"},
+  "cum_khong_tach": ["giáo viên", "mầm non", "hồ sơ"],
+  "chu_lon": [
+    {"doan": "s02", "tu": 0.45, "den": 1.0, "dong1": "TRƯỜNG MẦM NON HOA SEN", "dong2": "DỰ KIẾN RA MẮT 01/2027"},
+    {"doan": "s04", "tu": 0.0, "den": 1.0, "dong1": "HỌC ĐỂ LÀM · RÈN ĐỂ TỰ CHỦ", "dong2": "SỐNG ĐỂ TRAO GIÁ TRỊ"},
+    {"doan": "s07", "tu": 0.15, "den": 1.0, "dong1": "NĂNG LỰC SỐNG", "dong2": "của con ngày mai"}
+  ],
+  "ket": {
+    "khau_hieu": "Yêu thương – Tự lập – Sáng tạo",
+    "hotline": "0900 000 000",
+    "lien_he": ["Fanpage: Trường Mầm non Hoa Sen", "lienhe@vi-du.vn"],
+    "dia_chi": ["Số 1 đường Ví Dụ, phường Mẫu, tỉnh Mẫu", "Cơ sở 2: Số 2 đường Ví Dụ, xã Mẫu"],
+    "dong_cuoi": "Tuyển giáo viên · Hạn nộp hồ sơ 10/12"
+  },
+  "doan": [
+    {"ma": "s01", "giu": 0.6, "chuong": null, "canh": [
+      {"kieu": "ai", "tep": "ai/n01.mp4", "tu": 0.3, "phan": 0.5},
+      {"kieu": "doc", "tep": "that/reel-01.mp4", "tu": 3.0, "phan": 0.5, "hop": [40, 180, 680, 1100], "cat_tren": 0.05}
+    ]},
+    {"ma": "s01b", "giu": 0.3, "chuong": null, "canh": [
+      {"kieu": "ba", "tep": ["that/reel-02.mp4", "that/reel-03.mp4", "that/reel-04.mp4"], "tu": [14.0, 2.0, 5.0], "ai": [false, false, false]}
+    ]},
+    {"ma": "s02", "giu": 1.2, "chuong": null, "canh": [
+      {"kieu": "anh", "tep": "tu-lieu/cong-phoi-canh.jpg", "nhan": "Hình ảnh phối cảnh", "phan": 0.45},
+      {"kieu": "ai", "tep": "ai/n13.mp4", "tu": 0.3, "phan": 0.55}
+    ]},
+    {"ma": "s03", "giu": 1.6, "chuong": null, "canh": [
+      {"kieu": "that", "tep": "tu-lieu/ban-do.mp4", "tu": 0}
+    ]},
+    {"ma": "s04", "giu": 0.8, "chuong": null, "canh": [
+      {"kieu": "ba", "tep": ["ai/n10.mp4", "ai/n05.mp4", "ai/n11.mp4"], "tu": [1.0, 1.0, 1.0], "ai": [true, true, true]}
+    ]},
+    {"ma": "s05", "giu": 0.3, "chuong": "MẦM NON", "canh": [
+      {"kieu": "ai", "tep": "ai/n02.mp4", "tu": 0.3},
+      {"kieu": "that", "tep": "that/lop-hoc.mp4", "tu": 4.0}
+    ]},
+    {"ma": "s06", "giu": 0.3, "chuong": "BÁN TRÚ", "canh": [
+      {"kieu": "ai", "tep": "ai/n06.mp4", "tu": 0.3, "phan": 0.34},
+      {"kieu": "ai", "tep": "ai/n07.mp4", "tu": 0.3, "phan": 0.33},
+      {"kieu": "ai", "tep": "ai/n08.mp4", "tu": 0.3, "phan": 0.33}
+    ]},
+    {"ma": "s07", "giu": 0.8, "chuong": null, "canh": [
+      {"kieu": "doc", "tep": "that/reel-05.mp4", "tu": 80.0}
+    ]},
+    {"ma": "s08", "giu": 0.2, "chuong": "TUYỂN DỤNG", "canh": [
+      {"kieu": "ai", "tep": "ai/n16.mp4", "tu": 0.3}
+    ]},
+    {"ma": "s09", "giu": 0.3, "chuong": null, "canh": [
+      {"kieu": "ket", "tep": null}
+    ]},
+    {"ma": "s10", "giu": 1.2, "chuong": null, "canh": [
+      {"kieu": "ket2", "tep": null}
+    ]}
+  ]
+}

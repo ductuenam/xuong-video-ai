@@ -13,7 +13,7 @@ căn giữa từ đỉnh ảnh toàn thân: 0.15,0,0.70,0.70). Máy lùi theo đ
 import argparse
 import json
 import subprocess
-from chung import cau_hinh_xuong
+from chung import cau_hinh_xuong, chon_ma_hoa
 
 cau_hinh_xuong()  # thêm ffmpeg/node của xưởng vào PATH
 import sys
@@ -45,7 +45,7 @@ def main():
     lenh = ["ffmpeg", "-v", "error", "-y"]
     if a.tu > 0:
         lenh += ["-ss", f"{a.tu:.3f}"]
-    lenh += ["-i", a.vao, "-vf", vf, "-c:v", "libx264", "-crf", "14", "-pix_fmt", "yuv420p", "-c:a", "copy", a.ra]
+    lenh += ["-i", a.vao, "-vf", vf, *chon_ma_hoa(14, loc=True), "-pix_fmt", "yuv420p", "-c:a", "copy", a.ra]
     subprocess.run(lenh, check=True)
     print(f"Xong {a.ra}: lùi máy từ khung {a.khung} ra toàn khung trong {d} giây")
 

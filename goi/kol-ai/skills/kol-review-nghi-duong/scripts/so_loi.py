@@ -1,12 +1,12 @@
 """Nghe lại clip/thành phẩm bằng Whisper và so với lời đã viết.
 
-  so_loi.py <tệp.mp4>=<tệp lời .txt hoặc chuỗi> [...] [--model small|large-v3] [--json ra.json]
-Mô hình mặc định: whisper_model của xưởng (xuong-video.json), không có thì small; máy có GPU CUDA thì large-v3.
+  so_loi.py <tệp.mp4>=<tệp lời .txt hoặc chuỗi> [...] [--json ra.json]
+Máy rất yếu: đặt biến RV_WHISPER=small trước khi chạy (nhanh hơn, kém chính xác hơn).
+Máy KHÔNG nghe được vùng miền: luôn nghe lại bằng tai (references/bang-kiem.md mục Nghe tai).
 In: chữ THIẾU / THỪA, chữ/giây, khoảng lặng > 0,7 giây, giây nói chữ cuối.
 """
 import argparse, difflib, json, re, sys
 from pathlib import Path
-from chung import XUONG
 
 def chuan(s):
     return re.findall(r"[\wÀ-ỹ]+", s.lower().replace("đ", "đ"))
@@ -14,11 +14,9 @@ def chuan(s):
 _m = None
 def nghe(p, model):
     global _m
-    from faster_whisper import WhisperModel
     if _m is None:
-        ten = model or XUONG.get("whisper_model")
-        try: _m = WhisperModel(ten or "large-v3", device="cuda", compute_type="float16")
-        except Exception: _m = WhisperModel(ten or "small", device="cpu", compute_type="int8")
+        from chung import mo_hinh_whisper
+        _m = mo_hinh_whisper()
     seg, _ = _m.transcribe(str(p), language="vi", word_timestamps=True, beam_size=5, vad_filter=False)
     w = []
     for s in seg:
@@ -28,12 +26,12 @@ def nghe(p, model):
     return w
 
 if __name__ == "__main__":
-    a = argparse.ArgumentParser(); a.add_argument("cap", nargs="+"); a.add_argument("--model", default=None); a.add_argument("--json")
+    a = argparse.ArgumentParser(); a.add_argument("cap", nargs="+"); a.add_argument("--json")
     x = a.parse_args(); kq = {}
     for cap in x.cap:
         tep, loi = cap.split("=", 1)
         loi = Path(loi).read_text(encoding="utf-8") if Path(loi).exists() else loi
-        w = nghe(tep, x.model); goc = chuan(loi); nghe_duoc = [t for t, _, _ in w]
+        w = nghe(tep, None); goc = chuan(loi); nghe_duoc = [t for t, _, _ in w]
         sm = difflib.SequenceMatcher(a=goc, b=nghe_duoc, autojunk=False)
         thieu, thua = [], []
         for op, i1, i2, j1, j2 in sm.get_opcodes():

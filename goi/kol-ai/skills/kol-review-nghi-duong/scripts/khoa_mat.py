@@ -6,24 +6,21 @@
   khoa_mat.py duyet <thư mục video> --nguoi "<tên>" --ghi "<lời duyệt>"                        người dùng duyệt mặt
   khoa_mat.py kiem <thư mục video>   in QUA / CHƯA QUA (thoát mã 1 khi chưa qua)
 
-Ảnh mặt chuẩn: video.json → "kol_chuan" (mặc định assets/mat-chuan.png).
+Ảnh mặt chuẩn: video.json → "kol_chuan" (mặc định <thư mục video>/kol/mat-chuan.png, rồi ../kol/mat-chuan.png).
 Ngưỡng: mỗi ảnh KOL và mỗi clip mặt ≥ 4/5, bộ đồ ≥ 4/5.
 """
 import sys, time, argparse
 from pathlib import Path
 import cv2, numpy as np
 from PIL import Image, ImageDraw, ImageFont
-from chung import CFG, GOC, XUONG, doc_json, ghi_json, md5, do_dai, khung_tai, cat_mat, font, doc_anh_cv, ghi_anh_cv
+from chung import GOC, doc_json, ghi_json, md5, do_dai, khung_tai, cat_mat, font, doc_anh_cv, ghi_anh_cv, duong_mat_chuan
 
 NGUONG = 4.0
 
 def anh_chuan(d):
-    vj = doc_json(d / "video.json") if (d / "video.json").exists() else {}
-    rieng = (Path(XUONG["xuong"]) / "cau-hinh" / "kol-review-nghi-duong" / "mat-chuan.png") if XUONG.get("xuong") else None
-    chon = vj.get("kol_chuan") or CFG.get("kol_chuan") or (rieng if rieng and rieng.is_file() else GOC / "assets" / "mat-chuan.png")
-    p = Path(chon)
-    if not p.is_absolute():
-        p = d / p
+    p = duong_mat_chuan(d)
+    if p is None or not p.exists():
+        sys.exit("Chưa có mặt chuẩn KOL: cần kol/mat-chuan.png (làm bước Làm quen trong SKILL.md) hoặc ghi \"kol_chuan\" trong video.json")
     return doc_anh_cv(p)
 
 def nhan(img, chu, co=20):
@@ -42,8 +39,18 @@ def ghep_doc(hang):
     return np.vstack([np.pad(h, ((0, 0), (0, r - h.shape[1]), (0, 0))) for h in hang])
 
 def danh_sach_canh(d):
+    """Clip có KOL phải qua cổng: clip nói của mọi cảnh + mọi video_phu có người trong ke-hoach.json
+    (tên chứa "-tt-" = cú toàn thân KOL). Bỏ sót cú toàn thân thì mặt lệch ở cú đó lọt tới người xem."""
     vj = doc_json(d / "video.json")
-    return [c for c in vj.get("canh", []) if (d / c.get("clip", "-")).exists()]
+    ds = [c for c in vj.get("canh", []) if (d / c.get("clip", "-")).exists()]
+    kh = d / "ke-hoach.json"
+    if kh.exists():
+        da = {c["clip"] for c in ds}
+        for dn in doc_json(kh).get("doan", []):
+            vp = dn.get("video_phu", "")
+            if "-tt-" in vp and vp not in da and (d / vp).exists():
+                ds.append({"id": vp, "clip": vp}); da.add(vp)
+    return ds
 
 def lenh_kol(d):
     co = 260

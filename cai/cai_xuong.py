@@ -30,7 +30,7 @@ MAC = sys.platform == 'darwin'
 NODE_BAN = 'v22.12.0'
 # ctranslate2 ghim 4.8.2: bản 4.9.1 mới ra bị Smart App Control chặn DLL (thử 25/11/2026), 4.8.2 chạy được.
 # av ghim 19.0.2: av 18 bị Smart App Control chặn DLL; av 19 cần vá faster-whisper (va_faster_whisper). Thử 25/11/2026.
-THU_VIEN = ['faster-whisper', 'ctranslate2==4.8.2', 'av==19.0.2', 'opencv-python', 'numpy', 'edge-tts', 'requests', 'google-auth', 'playwright', 'pillow']
+THU_VIEN = ['faster-whisper', 'ctranslate2==4.8.2', 'av==19.0.2', 'opencv-python', 'mediapipe', 'psutil', 'numpy', 'edge-tts', 'requests', 'google-auth', 'playwright', 'pillow']
 DAU, CUOI = '<!-- XUONG-VIDEO:BEGIN -->', '<!-- XUONG-VIDEO:END -->'
 canh_bao = []
 
@@ -144,7 +144,11 @@ def ffmpeg_node(may: Path):
     fdir = may / 'ffmpeg'
     tim = next(iter(fdir.rglob('ffmpeg.exe' if WIN else 'ffmpeg')), None) if fdir.exists() else None
     if not tim and shutil.which('ffmpeg') and shutil.which('ffprobe'):
-        tim = Path(shutil.which('ffmpeg'))
+        cand = Path(shutil.which('ffmpeg'))
+        rv = chay([cand, '-version'], capture_output=True, text=True)
+        mv = re.search(r'ffmpeg version (\d+)', rv.stdout or '') if rv.returncode == 0 else None
+        if mv is None or int(mv.group(1)) >= 7:
+            tim = cand
     if not tim:
         print('Tải FFmpeg (khoảng 100 MB)...', flush=True)
         if WIN:
@@ -189,7 +193,7 @@ def thu_vien(uv, gpu):
     vc_runtime(uv)
     # Kiểm thật: thư viện nạp được DLL không (thiếu Visual C++, bị Smart App Control chặn). Trước đây chỉ ⚠ ở bước Whisper
     # rồi hỏng lúc làm video đầu tiên.
-    r = chay([sys.executable, '-c', 'import ctranslate2, onnxruntime, cv2, av, faster_whisper'], capture_output=True, text=True)
+    r = chay([sys.executable, '-c', 'import ctranslate2, onnxruntime, cv2, av, faster_whisper, mediapipe, psutil'], capture_output=True, text=True)
     if r.returncode:
         loi = (r.stderr.strip().splitlines() or ['?'])[-1]
         dung(f'Thư viện của xưởng chưa chạy được trên máy này ({loi}). '
@@ -869,6 +873,7 @@ def main():
     xj = json.loads((xuong / 'xuong.json').read_text(encoding='utf-8'))
     dk = {k: v for k, v in xj.get('dieu_kien', {}).items()}
     dk['ram-16gb-nen-co'] = 'co' if ram >= 16 else 'khong'
+    dk['quay-man-hinh-windows'] = 'co' if WIN else 'khong'
     for k in ('khoa-google-vertex', 'tai-khoan-muse', 'claude-in-chrome'):
         dk.setdefault(k, 'kiem-khi-lam')
         if dk[k] == 'chua-kiem':
@@ -891,7 +896,7 @@ def main():
         print('✔ Trạm số 0: bảo toàn che_do="tram-so-0", giữ nguyên ZAIOS.md / AGENTS.md và home/skills/ gốc')
     elif la_tram_zaios(bo_nao):
         noi = '.claude/skills/, .agents/skills/ và home/skills/' if home_skills is not None else '.claude/skills/ và .agents/skills/'
-        print(f'✔ Trạm ZAIOS Khách: giữ nguyên ZAIOS.md / AGENTS.md gốc, đã cài đủ 13 skill vào {noi}')
+        print(f'✔ Trạm ZAIOS Khách: giữ nguyên ZAIOS.md / AGENTS.md gốc, đã cài đủ {len(da_chep)} skill vào {noi}')
     else:
         khoi = khoi_claude(xuong, cfg)
         thay_khoi(bo_nao / 'CLAUDE.md', khoi)

@@ -117,6 +117,9 @@ def kiem_du_loi(video, cum):
     """Nghe cả bài rồi so với lời đã duyệt. Whisper nghe sai lẻ tẻ thì đoạn mất ngắn, cắt mất câu thì đoạn mất dài."""
     can = chuan_hoa([x for c in cum for x in tu(c["text"])])
     am = doc_am_thanh(video)
+    het_loi = max((float(c.get("end", 0)) for c in cum), default=0.0)
+    if het_loi > 1.0:
+        am = am[:min(len(am), int((het_loi + 0.8) * 16000))]
 
     def mot_luot(vad, hai_nua=False):
         # hai_nua: nghe hai nửa gối nhau 1,5 giây. Video dài hơn 30 giây chút ít, Whisper hay kết khung 30 giây sớm rồi

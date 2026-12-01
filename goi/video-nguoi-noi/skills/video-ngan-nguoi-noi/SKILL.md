@@ -5,6 +5,8 @@ description: "Sản xuất trọn video ngắn dọc 9:16 dạng người thật
 
 # Sản xuất video ngắn người nói
 
+> **Tham chiếu phong cách & concept (`assets/mau/to-khung-mau.jpg` + `references/doi-chieu-VM0008.md`):** Mở tờ lưới ảnh mẫu đi kèm để học tinh thần bố cục, độ thoáng chữ, ánh sáng và nhịp dựng; **linh hoạt điều chỉnh theo nội dung và tư liệu thật của người dùng, không rập khuôn máy móc 100%**.
+
 Đầu vào: chủ đề hoặc video mẫu. Đầu ra: một thư mục gồm video đã nghiệm thu, ảnh bìa, content đăng, bảng nguồn.
 
 Có mẫu thì tự xem và tự dựng. Chỉ dừng ở các cửa duyệt ghi dưới đây, không hỏi câu thừa. Người dùng đã dặn tự làm trọn thì làm từ mẫu đến bàn giao, chỉ báo kết quả cuối và những chỗ cần họ nghe, xác nhận.

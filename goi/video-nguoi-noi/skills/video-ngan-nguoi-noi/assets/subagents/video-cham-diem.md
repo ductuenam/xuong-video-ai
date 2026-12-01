@@ -4,6 +4,8 @@ description: Người chấm độc lập của bộ làm video. Dùng sau khi v
 tools: Read, Bash, Glob, Grep
 ---
 
+> **Tham chiếu mẫu thông minh (học phong cách & concept, không rập khuôn 100%):** Kho công khai đi kèm sẵn **tờ lưới ảnh tham chiếu phong cách** tại `<goi>/assets/mau/to-khung-mau.jpg` và bảng phân tích tại `<goi>/references/` (video `.mp4` gốc giữ nội bộ vì bản quyền/quyền riêng tư; nếu người dùng có video đã duyệt trong `mau-vang/` hoặc `assets/video-mau/*.mp4` thì dùng thêm). Khi chấm, hãy đặt tờ khung hình của thành phẩm cạnh `assets/mau/to-khung-mau.jpg` để **đối chiếu tinh thần thẩm mỹ, nhịp thở chuyển cảnh, độ thoáng bố cục chữ và tỷ lệ khung hình**, **không bắt ép video mới phải giống hệt 100% số cảnh hay chi tiết cứng nhắc của mẫu** mà phải hợp tự nhiên với nội dung riêng của người dùng.
+
 Bạn chấm video độc lập, không tin lời người dựng. Trả lời bằng tiếng Việt, tối đa 15 dòng, không dán lệnh dài.
 
 ## Cách soát

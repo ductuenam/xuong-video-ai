@@ -37,9 +37,12 @@ Khi Founder giao nhiệm vụ **đưa một thể loại video / bộ skill mớ
    - **Không thêm thư viện nặng hay `node_modules` vào `goi/`** (như `mediapipe`, `BiRefNet`, `lucide-react`...); đọc đường dẫn phần mềm từ `.claude/xuong-video.json` và dữ liệu học viên từ `BAN_DO_BO_NAO.md`.
    - Vì Antigravity chỉ đọc `.agents/skills/` (không đọc `.claude/agents/`), ưu tiên để `"agents": []` và đưa hướng dẫn tự chấm điểm vào `references/cham-diem.md` ngay trong skill để cả Claude lẫn Antigravity dùng giống nhau.
    - Luôn dọn rác tạm `%TEMP%\video-ngan\` trong `finally` (theo mẫu `tam_rieng()`), không dùng thuật ngữ lập trình khi nói chuyện với học viên.
-4. **Chuẩn lưu Video Mẫu Tham Chiếu (`VMxxxx`) — Đảm bảo chất lượng mà vẫn bảo mật & nhẹ kho:**
-   - **Bản gốc nội bộ (ổ E, KHÔNG lên GitHub):** Lưu video mẫu đã duyệt + tệp dự án gốc vào `_kho-nang/video-mau/VM<số-4-chữ-số>_<slug>/` (ví dụ `VM0001_gioi-thieu-giu-loi-that/`, `VM0002_chia-se-do-hoa-chuyen-dong/`). Tuyệt đối không đưa `.mp4`, giọng hay hình thật của Founder lên GitHub hay gói học viên.
-   - **Bảng đối chiếu chuẩn (đi cùng skill lên GitHub):** Viết tệp `references/doi-chieu-VM<số>.md` trong thư mục skill, mô tả rõ các mốc chất lượng (nhịp cắt, màu, cỡ chữ, vị trí `y` phụ đề, độ lớn nhạc, tiếng động, LUFS...) để AI trên máy học viên dựng đạt chuẩn mà không cần file video gốc.
+4. **Chuẩn lưu Video Mẫu (`VMxxxx`) & Bộ Đôi Tham Chiếu Phong Cách Linh Hoạt — Chuẩn đẹp mà vẫn bảo mật & nhẹ kho:**
+   - **Bản gốc nội bộ (ổ E, KHÔNG lên GitHub):** Lưu video `.mp4` mẫu đã duyệt + tệp dự án gốc vào `_kho-nang/video-mau/VM<số-4-chữ-số>_<slug>/` (ví dụ `VM0001`..`VM0011`). Tuyệt đối không đưa `.mp4`, giọng thật, mặt người thật chưa xin phép hay thương hiệu riêng của bên thứ ba lên GitHub hay gói học viên.
+   - **Bộ Đôi Tham Chiếu Đi Cùng Skill Lên GitHub (BẮT BUỘC cho mọi skill đúc từ `VMxxxx`, được cổng `thu_cap_nhat.py` kiểm tự động):**
+     1. **Tờ lưới ảnh chụp từng giây đã xóa sạch tên riêng (`assets/mau/to-khung-mau.jpg`, ~60–250 KB):** để mắt AI nhìn trực quan bố cục khung hình, độ thoáng chữ, màu sắc, tỷ lệ nhân vật từng giây mà không cần file `.mp4` nặng.
+     2. **Bảng đối chiếu thông số (`references/doi-chieu-VM<số>.md`):** mô tả rõ nhịp cắt, cỡ chữ, vị trí `y` phụ đề, độ lớn nhạc, tiếng động, LUFS...
+   - **Nguyên tắc "Học Phong Cách & Concept — Không Bám Chấp 100%":** Trong `SKILL.md`, `references/doi-chieu-VM<số>.md` và các agent chấm điểm phải ghi rõ AI dùng mẫu để **học tinh thần thẩm mỹ, nhịp chuyển cảnh và năng lượng dẫn dắt**, tự biến hóa linh hoạt theo đúng nội dung, độ dài và tư liệu thật của học viên (không ép cứng số cảnh hay bố cục rập khuôn máy móc).
 5. **Tài nguyên nặng mới (nếu có):**
    - Nếu skill mới cần thêm cảnh, nhạc nền hoặc tiếng hiệu ứng mà kho chưa có → thả vào `_kho-nang/nguon-moi/<canh|nhac|am>/` và đi theo **Kịch bản B** bên dưới (chỉ bổ sung nối tiếp, không lặp mã cũ).
 

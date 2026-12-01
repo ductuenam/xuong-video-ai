@@ -1,53 +1,34 @@
 """Lập ke-hoach.json tự động từ clip nói: mỗi cảnh cắt 2–3 cú ở chỗ ngắt hơi, cú sau đẩy gần hơn (như mẫu).
 
-  lap_ke_hoach.py <thư mục video> [--nhan-o-anh "Bối cảnh minh họa"] [--nhac <mp3>] [--chi c1,c2,...]
+  lap_ke_hoach.py <thư mục video> [--nhan-o-anh "Ảnh thật tại khu"] [--nhac <mp3 có giấy phép>]
 Đọc video.json (thứ tự cảnh, clip, bối cảnh) và loi.json (lời, thẻ kết). Whisper nghe từng clip để lấy mốc chữ.
 Có thể ghi đè từng cảnh bằng "cat" trong video.json: [[tu, den, zoom], ...].
 Ra ke-hoach.json (sửa tay được) rồi chạy dung_video.py.
 """
-import argparse, csv, json, re
+import argparse, json, re
 from pathlib import Path
-from chung import CFG, doc_json, ghi_json, do_dai, XUONG
-
-
+import csv as _csv
 def _tim_nhac_mac_dinh():
-    """Lấy bài nhạc mặc định từ cấu hình riêng hoặc kho âm của <XUONG> (động, không viết cứng 08_XUONG_VIDEO)."""
-    if CFG.get("nhac_mac_dinh"):
-        return str(CFG["nhac_mac_dinh"])
-    goc_x = Path(XUONG["xuong"]) if XUONG.get("xuong") else None
-    if not goc_x:
-        for p in (Path.cwd().resolve(), *Path.cwd().resolve().parents):
-            if (p / "xuong.json").is_file() and (p / "tai-nguyen" / "nhac").is_dir():
-                goc_x = p
-                break
-            wz = p / "workspace" / "xuong-video"
-            if (wz / "xuong.json").is_file() and (wz / "tai-nguyen" / "nhac").is_dir():
-                goc_x = wz
-                break
-    if goc_x:
-        kho_nhac = goc_x / "tai-nguyen" / "nhac"
-        cm = kho_nhac / "chi-muc.csv"
-        if cm.is_file():
-            with open(cm, encoding="utf-8-sig") as f:
-                for r in csv.DictReader(f):
-                    if r.get("ma") == "NH0001" and r.get("tep"):
-                        return str(kho_nhac / r["tep"])
-        return str(kho_nhac / "nen-video-ngan" / "NH0001_hiphop-vlog-tre-trung.mp3")
-    return ""
-
-
+    from chung import CFG, XUONG
+    if CFG.get('nhac_mac_dinh'): return str(CFG['nhac_mac_dinh'])
+    gx = Path(XUONG['xuong']) if XUONG.get('xuong') else None
+    if gx and (gx / 'tai-nguyen' / 'nhac' / 'chi-muc.csv').is_file():
+        kn = gx / 'tai-nguyen' / 'nhac'
+        with open(kn / 'chi-muc.csv', encoding='utf-8-sig') as f:
+            for r in _csv.DictReader(f):
+                if r.get('ma') == 'NH0001' and r.get('tep') and (kn / r['tep']).is_file():
+                    return str(kn / r['tep'])
+    return ''
 NHAC_MAC_DINH = _tim_nhac_mac_dinh()
+from chung import doc_json, ghi_json, do_dai, mo_hinh_whisper
 
 ZOOM = [1.0, 1.12, 1.2]   # trong một khối cú sau luôn gần hơn (đẩy vào như mẫu), không bao giờ lùi ra
 
 def moc_chu(p):
-    from faster_whisper import WhisperModel
     global _m
     try: _m
     except NameError:
-        ten = XUONG.get("whisper_model")  # không đặt: có GPU CUDA thì large-v3, không thì small
-        try: _m = WhisperModel(ten or "large-v3", device="cuda", compute_type="float16")
-        except Exception: _m = WhisperModel(ten or "small", device="cpu", compute_type="int8")
+        _m = mo_hinh_whisper()
     seg, _ = _m.transcribe(str(p), language="vi", word_timestamps=True, beam_size=5)
     return [(w.word.strip(), w.start, w.end) for s in seg for w in s.words]
 
@@ -110,8 +91,8 @@ def bo_lang(cus, lang):
     return cus
 
 if __name__ == "__main__":
-    a = argparse.ArgumentParser(); a.add_argument("thu_muc"); a.add_argument("--nhan-o-anh", default="Ảnh chủ khu gửi")
-    a.add_argument("--nhac", default=NHAC_MAC_DINH); a.add_argument("--ra", default="thanh-pham.mp4")
+    a = argparse.ArgumentParser(); a.add_argument("thu_muc"); a.add_argument("--nhan-o-anh", default="Ảnh thật tại khu")
+    a.add_argument("--nhac", default="", help="bài nhạc có giấy phép (để trống = dựng không nhạc)"); a.add_argument("--ra", default="thanh-pham.mp4")
     x = a.parse_args(); d = Path(x.thu_muc); vj = doc_json(d / "video.json"); lj = doc_json(d / "loi.json")
     doan = []
     for c in vj["canh"]:
@@ -134,8 +115,9 @@ if __name__ == "__main__":
         if c.get("den_toi_da"): cus = [[t, min(dn, c["den_toi_da"]), *r] for t, dn, *r in cus if t < c["den_toi_da"]]
         print(c["id"], [(round(u[0], 2), round(u[1], 2)) for u in cus])
     kh = {"mo_dau": {"anh": vj["canh"][0]["boi_canh"], "nhan": x.nhan_o_anh, "dai": 0.9}, "doan": doan,
-          "nhan_o_anh": x.nhan_o_anh, "goc_o_anh": "trai", "nhan_ai": "Video do AI tạo ra", "nhan_kol": "Người mẫu ảo do AI tạo ra",
-          "the_ket": {**lj.get("the_ket", {}), "dai": 2.2}, "nhac": {"tep": x.nhac, "db": -10}, "ra": x.ra, "toc_do": 1.0}
+          "nhan_o_anh": x.nhan_o_anh, "goc_o_anh": "trai", "nhan_ai": "Video do AI tạo ra", "nhan_minh_hoa": "Cảnh minh họa AI", "nhan_kol": "Người mẫu ảo do AI tạo ra",
+          "the_ket": {**lj.get("the_ket", {}), "dai": 2.2}, "ra": x.ra, "toc_do": 1.0}
+    if x.nhac: kh["nhac"] = {"tep": str(Path(x.nhac).resolve()), "db": -10}
     ghi_json(d / "ke-hoach.json", kh)
     dai = 0.9 + sum(z["den"] - z["tu"] for z in doan)
     if dai > 54: kh["toc_do"] = round(min(1.09, dai / 54), 3)   # nhanh tối đa 8% cho vừa 53 giây

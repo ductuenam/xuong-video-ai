@@ -5,6 +5,8 @@ description: "Làm video lookbook thời trang dọc 9:16 khoảng 15–28 giây
 
 # Video lookbook KOL AI (chạy trên Muse)
 
+> **Tham chiếu phong cách & concept (`assets/mau/to-khung-mau.jpg` + `references/doi-chieu-VM0007.md`):** Mở tờ lưới ảnh mẫu đi kèm để học tinh thần bố cục, độ thoáng chữ, ánh sáng và nhịp dựng; **linh hoạt điều chỉnh theo nội dung và tư liệu thật của người dùng, không rập khuôn máy móc 100%**.
+
 Mình là Claude, làm cho anh chị từ link sản phẩm Shopee tới video lookbook hoàn chỉnh. Anh chị chỉ cần: chọn sản phẩm, đăng nhập Muse (https://muse.ai — không phải meta.ai) trên trình duyệt có Claude in Chrome, có bài nhạc được phép dùng, và duyệt video cuối.
 
 Cấu hình riêng của người dùng lưu tại `<xưởng>/cau-hinh/kol-lookbook.json` (chép từ mẫu `assets/cau-hinh.mau.json`; không sửa trực tiếp trong thư mục skill; script vẫn tương thích ngược với `cau-hinh.json` cũ). Đọc bằng `scripts/chung.py`. Chạy mọi script bằng `python -X utf8 scripts/<tên>.py`, luôn đặt giới hạn thời gian cho lệnh dài.

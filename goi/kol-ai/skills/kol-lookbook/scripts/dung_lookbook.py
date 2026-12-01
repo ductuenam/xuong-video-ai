@@ -57,8 +57,10 @@ def main():
     o = Image.new("RGBA", (1080, 1920), (0, 0, 0, 0))
     if kh.get("chu"):
         d = ImageDraw.Draw(o)
-        try: f = ImageFont.truetype("C:/Windows/Fonts/consola.ttf", 52)
-        except Exception: f = ImageFont.load_default()
+        f = None
+        for _fp in ("C:/Windows/Fonts/segoeui.ttf", "C:/Windows/Fonts/consola.ttf", "C:/Windows/Fonts/arial.ttf", "/System/Library/Fonts/Supplemental/Arial.ttf"):
+            if Path(_fp).exists(): f = ImageFont.truetype(_fp, 52); break
+        f = f or ImageFont.load_default()
         t = " ".join(kh["chu"].upper())
         w = d.textlength(t, font=f); d.text(((1080 - w) / 2, 70), t, font=f, fill=(255, 255, 255, 235))
     o.save(lop[0])
@@ -98,8 +100,9 @@ def main():
         vao += ["-loop", "1", "-i", str(pp)]
         loc += f";[{cu}][{n}:v]overlay=0:0:shortest=1:enable='gte(n,{fa})*lt(n,{fz})'[v{n}]"; cu = f"v{n}"; n += 1
     tam = goc / ("_phu-" + ra)
+    from chung import chon_ma_hoa
     chay(["ffmpeg", "-v", "error", "-y", *vao, "-filter_complex", loc, "-map", f"[{cu}]", "-map", "0:a",
-          "-c:v", "libx264", "-crf", "14", "-pix_fmt", "yuv420p", "-c:a", "copy", str(tam)])
+          *chon_ma_hoa(14, loc=True), "-pix_fmt", "yuv420p", "-c:a", "copy", str(tam)])
     # "hat" trong kế hoạch: độ hạt hậu kỳ (mặc định 3). video mẫu 2 dùng 5: hạt 3 thì agent chấm da cận "mịn kiểu lọc".
     print(chay([sys.executable, "-X", "utf8", str(TH / "quay_dien_thoai.py"), str(tam), str(goc / ra),
                 "--hat", str(kh.get("hat", 5))]))

@@ -8,4 +8,4 @@ os.makedirs(ra, exist_ok=True)
 for t in tep:
     d = open(t, 'rb').read(); n = struct.unpack('>I', d[:4])[0]; head = json.loads(d[4:4+n]); p = 4+n
     for ten, co in head:
-        open(os.path.join(ra, ten), 'wb').write(d[p:p+co]); p += co; print(t, '->', ten, co)
+        open(os.path.join(ra, os.path.basename(ten)), 'wb').write(d[p:p+co]); p += co; print(t, '->', ten, co)

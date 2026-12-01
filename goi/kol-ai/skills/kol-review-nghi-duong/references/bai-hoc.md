@@ -1,0 +1,37 @@
+# Bài học nghề — video KOL AI review điểm du lịch / địa danh / khu nghỉ
+
+Đọc ở Bước 0 mỗi video, cùng `references/so-loi.md`, rồi ghi vào `PHIEU.md` dòng `đã đọc bảng lỗi: references/so-loi.md, BAI-HOC.md lúc YYYY-MM-DD HH:MM` (`viet_lenh.py` chặn nếu thiếu hoặc sổ đã sửa sau giờ đó). Mỗi hàng là một lỗi đã thật sự xảy ra khi làm loại video này, lý do gốc và cách chặn đã thử đạt. Gặp lỗi mới thì thêm một hàng cuối bảng (agent `review-du-lich-giam-sat` tự thêm); lỗi gặp lần 2 nghĩa là cách chặn cũ chưa đủ, phải chặn chặt hơn (đưa vào máy kiểm nếu được).
+
+| Lỗi | Vì sao | Cách chặn |
+|---|---|---|
+| Lỗi đã ghi sổ vẫn lặp lại ở video sau (hơn nửa số lỗi một vòng chấm là lỗi cũ) | Bài học chỉ là chữ, người làm không đọc lại trước khi tạo | Bước 0 bắt buộc; `cong_phieu.py` (gọi trong `viet_lenh.py`) chặn khi PHIEU.md thiếu dòng "đã đọc bảng lỗi" hoặc sổ sửa sau giờ đọc |
+| Thành phẩm chỉ 39 giây, 6 cảnh, bị chặn ở bước chấm | Bỏ qua soát lời trước khi gửi Muse, gõ tay lệnh | Lệnh Muse CHỈ sinh bằng `viet_lenh.py` (tự chạy `soat_loi.py`: ≥ 7 cảnh, ước 45–55 giây) |
+| Lời nhạt, mở đầu bằng chào hỏi, người xem lướt ở giây 1 | Viết theo kiểu giới thiệu, không có cú móc, không chạm nỗi đau người xem | `cham_kich_ban.py` ≥ 8/10 (móc 3 giây, chạm, cụ thể, khẩu ngữ, kêu gọi); câu sáo và mở bằng "xin chào / hôm nay" là CHẶN |
+| Lời nghe như AI đọc, câu cụt kiểu "đẹp lắm", "mát rượi" | Viết kiểu thuyết minh, tính từ đứng trơ trọi | Câu đủ chủ ngữ, có "nó", "cái… này", lời gọi người xem; `cham_kich_ban.py` chặn câu cụt; đọc to từng câu |
+| KOL đứng đơ suốt cảnh | Lệnh clip không có động tác tay khớp câu | Mỗi cảnh `dong_tac` 1–2 động tác theo chữ (chỉ khi gọi tên, xòe tay mời khi kêu gọi); `viet_lenh.py` chặn cảnh để trống |
+| Mỗi khối cùng một cỡ trung cảnh, như "đứng trước phông" | Chỉ tạo clip trung cảnh nói | Mỗi khối mở bằng cú TOÀN THÂN (người cao 40–50% khung, không nói) rồi trung → cận; khai `toan_than`/`khong_toan_than` từng cảnh (`viet_lenh.py` chặn khi thiếu) |
+| Cú toàn thân ở chỗ khác cú trung → "nhảy địa điểm" | Cú toàn thân tạo từ ảnh/nền khác | Tạo bằng `viet_lenh.py tt` TỪ chính khung đầu clip nói (ghi `ke-hinh.json`); `dung_video.py` chặn cú `-tt-` lạ hoặc khung nguồn đã đổi; máy tự soi C4 so nền |
+| Địa danh thật (tháp, nhà thờ, cầu) mỗi cảnh một kiểu, sai sự thật | Muse tự vẽ công trình theo trí tưởng tượng | Một ẢNH MỐC thật cho mỗi địa danh (`anh_moc`), đính vào mọi lệnh có địa danh đó; `viet_lenh.py` + máy tự soi C1 chặn lời có công trình mà thiếu `moc`; `soi_clip_tai.py` so nền với ảnh mốc |
+| Mặt KOL bè dần, mắt nhỏ, mũi to qua các vòng sửa | Lấy khung cắt từ clip cũ làm tham chiếu mặt (bản sao của bản sao) | Tham chiếu mặt CHỈ là ảnh đã duyệt trong `kol/`; `viet_lenh.py` chặn mặt chuẩn nằm ngoài `kol/` |
+| Clip trôi mặt ở hơn nửa số cảnh | Khung đầu toàn thân, mặt nhỏ; lệnh cho máy đẩy vào mặt | Khung đầu TRUNG CẢNH, mặt ≥ 1/5 bề ngang; MÁY CỐ ĐỊNH trong clip, đẩy vào làm lúc dựng |
+| Mắt nhắm / nhíu mày / liếc ngang ngay ở 3 giây móc câu | Muse "bốc thăm" nét mặt; câu cấm trong lệnh không giữ được | `soi_clip_tai.py` (tự chạy trong `nhan_tai.py`) đo mắt, mày 3 giây đầu và LOẠI clip; tạo lại đúng clip đó |
+| Mũ đổi màu / biến mất giữa cú, túi đổi hình giữa các cảnh | Lệnh tả đồ chung chung, Muse vẽ lại đạo cụ | Lệnh ghi cố định từng món ("mũ cói nâu vành rộng", "túi TRÒN đeo chéo"); `soi_clip_tai.py` đo vùng mũ; túi người soi xem bằng mắt |
+| Son đổi sang cam đỏ, má đỏ ở vài clip | Ánh nắng chiều xiên + Muse tự trang điểm đậm | Lệnh "ánh sáng ban ngày dịu, son như ảnh tham chiếu"; `soi_clip_tai.py` LOẠI khi son lệch mặt chuẩn ΔE > 6 |
+| Cú mở đầu mắt trừng, nhìn chằm chằm, trông "hơi AI" — máy và người chấm đều bỏ sót | Cú toàn thân "đứng nhìn máy" làm mắt mở to bất thường, người đứng đơ | Cú mở đầu cho KOL chuyển động, mắt mềm, có chớp; máy tự soi B2b đo 2 giây đầu; người soi mặt xem khung 8 hình/giây 0–2 giây |
+| Cắt đúng lúc mắt nhắm / lim dim ngay sau cảnh chèn | Chọn điểm cắt theo tiếng, không nhìn mắt | Đặt `tu`/`den` tránh `doan_nham` trong `<clip>.soi.json`; máy tự soi B6/B6b chặn, gợi ý dời ±0,2 giây |
+| Phụ đề khác tiếng nói (đổi lời nhưng giữ clip cũ) | Sửa `loi.json` mà không tạo lại clip | Đổi lời = tạo lại clip; máy tự soi A2 so Whisper đoạn dùng với lời, khớp < 90% là CHẶN |
+| Mất chữ đầu câu ở chỗ nối | Chỉ dò đầu tiếng của clip mới, bỏ sót clip giữ lại | Mỗi lần dựng dò đầu/cuối tiếng MỌI clip; `tu` ≤ đầu tiếng − 0,05 giây; máy tự soi A4 chặn mép cắt vắt qua chữ |
+| Video tắt cụt ngay sau chữ cuối; thẻ kết chồng thẻ nhấn ý | Cảnh cuối cắt sát, thẻ cảnh cuối rơi vào giờ thẻ kết | Cảnh kết không đặt thẻ nhấn ý; chừa ≥ 0,3 giây sau chữ cuối; máy tự soi C10, C3 |
+| Ô ảnh góc hiện trễ giữa khối, đè lên cảnh khác | Đặt `o_anh` ở đoạn thứ hai của khối | `o_anh` chỉ ở đoạn ĐẦU khối; máy tự soi C8 chặn |
+| Đỉnh tiếng vượt −1 dBTP, nhạc lấn giọng | Giới hạn đỉnh đặt sát 0 dB; nhạc để mức cố định | `dung_video.py` giới hạn đỉnh −1,5 dB; nhạc thấp hơn giọng ≥ 10 dB; máy tự soi A10 |
+| Cú toàn thân quá ngắn (< 1,2 giây) sau khi tăng tốc, nhìn như giật | Tính độ dài theo clip gốc, quên `toc_do` | Cú toàn thân dài 1,2–1,6 giây SAU tốc độ; máy tự soi C6 |
+| Một nửa câu ra giọng miền khác ở mọi lần tạo lại | Cụm chữ cụ thể làm Muse đọc lệch vùng; giọng còn gắn theo đoạn chat Muse | Mọi clip nói làm trong MỘT đoạn chat đã ra đúng giọng; nửa câu hỏng ≥ 2 bản thì ĐỔI CÁCH NÓI câu đó; nghe tai bắt buộc (máy không đo vùng miền) |
+| Video nói con số, giá, giờ mở cửa không có nguồn (thông tin cũ, sai) | Viết theo trí nhớ hoặc trang không chính thức | Mỗi ý sự thật có dòng trong `nguon.md` (trang, ngày tra); máy tự soi A9 chặn ý thiếu nguồn; điểm công cộng không nói giá |
+| Mời "đặt phòng" ở khu dựng bằng bối cảnh minh họa | Quên rằng khu chưa có thật / chưa xác nhận | `nguon.md` ghi "bối cảnh minh họa"; `cham_kich_ban.py` chặn lời mời đặt chỗ; kết bằng lời hứa cảm giác |
+| Người chấm cho ~9 điểm mà khách vẫn thấy sạn | Chấm theo cảm giác, mỗi vòng tìm lỗi khác nhau | Chấm theo bảng cố định `references/bang-kiem.md` (mã mục + giây); chỗ khách đã chê phải kiểm lại TRƯỚC; phân vân thì chấm mức thấp |
+| Sửa một chỗ thành làm lại cả video, bản sau kém bản trước | Tạo lại hàng loạt là bốc thăm lại mọi cảnh | Sai đâu sửa đó: cắt/che → thay 1 clip → tạo lại 1 câu; giữ bản khách đã xem, xem liền bản cũ và mới |
+| Lệnh Muse đầu (tạo KOL, bối cảnh minh họa, ảnh mốc, bộ đồ) gõ tay, không qua cổng nào | Máy chỉ sinh lệnh ảnh/clip; 4 loại lệnh đầu phải tự viết | MỌI lệnh Muse sinh bằng `viet_lenh.py` (`kol`, `l1`, `l0`, `moc`, `anh`, `clip`, `tt`), mỗi lệnh có cổng riêng (bảng ở đầu `scripts/viet_lenh.py`) |
+| Ảnh giả / ảnh xám làm mặt chuẩn, mô tả mặt "CHỜ…" vẫn chép vào lệnh | Cổng mặt chỉ kiểm tệp nằm trong `kol/` | Cổng mặt chuẩn: máy DÒ MẶT (YuNet), `mo_ta_mat` không "CHỜ", phải có dòng `khách duyệt mặt:` và `khách duyệt bộ đồ:`; ảnh sửa sau giờ duyệt → chặn |
+| Muse không biết ảnh đính thứ mấy là ảnh mốc nào; clip vẽ lại công trình | Lệnh gọi ảnh mốc bằng tên tệp; lệnh clip không đính ảnh mốc | Lệnh gọi theo SỐ ("ảnh 4 là ẢNH MỐC …"), `lenh/*.dinh.txt` ghi thứ tự đính; L3, TT đính ảnh mốc; ≤ 4 ảnh một tin |
+| Lệnh nhắc "mũ", "cửa và ghế", "chỗ THẬT" khi dự án không có | Câu cứng trong mẫu lệnh | Lệnh sinh theo dữ liệu: chỉ nhắc phụ kiện có trong `bo_do`; bối cảnh minh họa ghi "minh họa" |
+| Sửa lời xong, từ khóa vàng cũ không còn trong lời → phụ đề không có từ khóa | Không máy nào so `tu_khoa` với lời | `soat_loi.py` chặn `tu_khoa` không có trong lời và `khi_noi` lệch lời |

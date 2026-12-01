@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="vi" translate="no"><head><meta charset="utf-8"><meta name="google" content="notranslate"><title>4 lỗi hay gặp</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
+<style>
+:root{--cam:#E8540F;--muc:#1C1714;--phu:#6B605A;--nen:#FBF8F5;--the:#FFFFFF;--vien:#EADFD6;--sai:#B4261A;--dung:#1E6B43}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:var(--nen);color:var(--muc);font-family:"Be Vietnam Pro",system-ui,sans-serif;overflow:hidden}
+::-webkit-scrollbar{display:none}
+.khung{padding:36px 60px;height:100%;display:flex;flex-direction:column;gap:12px}
+h1{font-family:Montserrat,sans-serif;font-weight:900;font-size:34px;margin-bottom:6px}
+h1 span{color:var(--cam)}
+.dong{display:grid;grid-template-columns:44px 1fr 1fr;gap:16px;align-items:center;background:var(--the);border:1px solid var(--vien);border-radius:14px;padding:14px 18px;font-size:18px;line-height:1.4}
+.so{width:36px;height:36px;border-radius:10px;background:var(--cam);color:#fff;font-family:Montserrat;font-weight:900;display:flex;align-items:center;justify-content:center}
+.sai{color:var(--sai)} .sai::before{content:"✗  ";font-weight:700}
+.dung{color:var(--dung);font-weight:500} .dung::before{content:"✓  ";font-weight:700}
+</style></head>
+<body><div class="khung">
+<h1>4 lỗi hay gặp khi <span>giao việc</span></h1>
+<div class="dong" id="l1"><div class="so">1</div><div class="sai">Nhồi nhiều việc vào một câu</div><div class="dung">Chia thành từng bước, xong bước này mới giao bước sau</div></div>
+<div class="dong" id="l2"><div class="so">2</div><div class="sai">Chỉ nói "đừng làm thế này"</div><div class="dung">Nói rõ muốn Claude làm thế nào</div></div>
+<div class="dong" id="l3"><div class="so">3</div><div class="sai">Nghĩ Claude đã biết bối cảnh</div><div class="dung">Mỗi cuộc trò chuyện mới, nhắc lại bối cảnh</div></div>
+<div class="dong" id="l4"><div class="so">4</div><div class="sai">Lấy luôn bản đầu tiên</div><div class="dung">Bắt Claude tự kiểm, rồi góp ý bằng con số cụ thể</div></div>
+</div></body></html>

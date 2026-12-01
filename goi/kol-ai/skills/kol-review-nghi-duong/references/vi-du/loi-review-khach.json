@@ -1,0 +1,128 @@
+{
+ "loai": "review-khach",
+ "nguoi_xem": "khách đang tìm chỗ nghỉ",
+ "nhan_ai_tren_hinh": true,
+ "ghi_chu": "Ví dụ loại B (review cho khách). Mọi chi tiết phải có trên ảnh khách gửi hoặc trong nguon.md. Đã qua soat_loi.py và cham_kich_ban.py ≥ 8.",
+ "the_ket": {
+  "dong1": "<TÊN KHU>",
+  "dong2": "Nhắn trang để hỏi phòng trống"
+ },
+ "canh": [
+  {
+   "id": "c1",
+   "phan": "móc câu",
+   "loi": "Đặt phòng qua ảnh mà đến nơi khác hẳn thì phí hai ngày nghỉ đấy. Cái nhà gỗ này thì khác, nó nằm ngay trên đồi thông luôn nhá.",
+   "tu_khoa": [
+    "phí",
+    "nhà",
+    "gỗ",
+    "đồi"
+   ],
+   "the": {
+    "chu": "Phí hai ngày nghỉ",
+    "mau": "do",
+    "khi_noi": "phí hai ngày"
+   }
+  },
+  {
+   "id": "c2",
+   "phan": "chứng minh",
+   "loi": "Đi lên mấy bậc gỗ này là thấy dây đèn vàng giăng khắp vườn. Tối đến ngồi đây nghe gió thổi qua rặng thông, mát lắm cả nhà ạ.",
+   "tu_khoa": [
+    "bậc",
+    "đèn",
+    "vườn",
+    "gió"
+   ],
+   "the": {
+    "chu": "Đèn vàng khắp vườn",
+    "mau": "vang",
+    "khi_noi": "dây đèn"
+   }
+  },
+  {
+   "id": "c3",
+   "phan": "chứng minh",
+   "loi": "Còn cái hiên này thì có ghế mây với bàn trà nhỏ. Sáng ra ngồi đây uống cà phê, nghe chim hót là đúng bài luôn đấy.",
+   "tu_khoa": [
+    "hiên",
+    "ghế",
+    "cà",
+    "phê"
+   ],
+   "the": {
+    "chu": "Cà phê ngoài hiên",
+    "mau": "xanh",
+    "khi_noi": "uống cà phê"
+   }
+  },
+  {
+   "id": "c4",
+   "phan": "nỗi đau",
+   "loi": "Đi chơi mà sợ nhất là gì? Là ảnh trên mạng thì xinh, đến nơi lại khác hẳn, đúng không nào?",
+   "tu_khoa": [
+    "sợ",
+    "khác"
+   ],
+   "the": {
+    "chu": "Ảnh một đằng, thật một nẻo?",
+    "mau": "do",
+    "khi_noi": "khác hẳn"
+   }
+  },
+  {
+   "id": "c5",
+   "phan": "nỗi đau",
+   "loi": "Rồi lại còn chỗ đông người, ồn ào cả đêm, nghỉ mà chẳng thấy nghỉ tí nào nữa cơ chứ.",
+   "tu_khoa": [
+    "đông",
+    "ồn"
+   ],
+   "the": {
+    "chu": "Đông và ồn",
+    "mau": "do",
+    "khi_noi": "đông người"
+   }
+  },
+  {
+   "id": "c6",
+   "phan": "giải pháp",
+   "loi": "Ở đây thì phòng y như ảnh chủ khu chụp luôn. Mà nó nằm tách hẳn ra khỏi đường lớn, nên buổi tối yên tĩnh lắm cả nhà ạ.",
+   "tu_khoa": [
+    "ảnh",
+    "yên",
+    "tĩnh"
+   ],
+   "the": {
+    "chu": "Phòng y như ảnh",
+    "mau": "vang",
+    "khi_noi": "y như ảnh"
+   }
+  },
+  {
+   "id": "c7",
+   "phan": "lợi ích",
+   "loi": "Chiều đứng ở cái ban công này nhìn ra đồi thông, gió lạnh thổi vào mặt. Em là người mẫu ảo mà còn muốn ở lại đây nữa đấy.",
+   "tu_khoa": [
+    "ban",
+    "công",
+    "thông",
+    "gió"
+   ],
+   "the": {
+    "chu": "Người mẫu ảo",
+    "mau": "xanh",
+    "khi_noi": "người mẫu ảo"
+   }
+  },
+  {
+   "id": "c8",
+   "phan": "kêu gọi",
+   "loi": "Cả nhà muốn có hai ngày nghỉ yên như thế này thì nhắn trang hỏi phòng trống nhé, để em gửi ảnh từng phòng cho mà xem.",
+   "tu_khoa": [
+    "nhắn",
+    "phòng"
+   ]
+  }
+ ]
+}

@@ -8,7 +8,7 @@ ke-hoach.json:
 {
   "nhac": "<thu_muc_nhac>/bai-co-quyen.mp3",
   "nhac_tu": 0.0,                 # bắt đầu nhạc từ giây này
-  "ra": "td01.mp4",
+  "ra": "video-thay-do.mp4",
   "doan": [                       # hình nối liền; "den" của mọi đoạn trừ đoạn cuối được dời tới phách gần nhất
     {"clip": "m1-mac.mp4", "tu": 0.0, "den": 9.6, "toc": 1.4},  # toc: tua nhanh (AI hay chậm hơn người thật)
     {"clip": "m2-lui.mp4", "tu": 0.0, "den": 4.0},
@@ -19,11 +19,11 @@ ke-hoach.json:
   "lech_toi_da": 0.25,            # chỉ dời điểm cắt tối đa chừng này giây
   "mo_dau": 0.0, "tat_dan": 0.8   # giây tắt dần nhạc ở cuối
 }
-Xuất 1080x1920, 24 khung/giây như clip Muse (xuất 30 thì cứ 5 khung lặp 1, hình khựng đều, người soát bắt lỗi ở TD01 v2), nhạc cân về -14 LUFS. In mốc từng điểm cắt và phách gần nhất.
+Xuất 1080x1920, 24 khung/giây như clip Muse (xuất 30 thì cứ 5 khung lặp 1, hình khựng đều, người soát bắt lỗi ở video thử 1 v2), nhạc cân về -14 LUFS. In mốc từng điểm cắt và phách gần nhất.
 """
 import json
 import subprocess
-from chung import cau_hinh_xuong
+from chung import cau_hinh_xuong, chon_ma_hoa
 
 cau_hinh_xuong()  # thêm ffmpeg/node của xưởng vào PATH
 import sys
@@ -47,7 +47,7 @@ def do_dai(f):
 def luoi_phach(nhac, tu, dai, tam):
     """Ước lượng lưới phách (giây, tính từ đầu video) bằng tự tương quan đường onset."""
     wav = Path(tam) / "_nhac.wav"
-    chay(["ffmpeg", "-v", "error", "-y", "-ss", str(tu), "-t", str(dai + 2), "-i", nhac, "-af", "lowpass=f=150", "-ac", "1", "-ar", "16000", str(wav)])  # phách lấy theo tiếng trống trầm; lấy cả dải thì dễ bắt nhầm phách lẻ (lệch nửa nhịp, video TD01)
+    chay(["ffmpeg", "-v", "error", "-y", "-ss", str(tu), "-t", str(dai + 2), "-i", nhac, "-af", "lowpass=f=150", "-ac", "1", "-ar", "16000", str(wav)])  # phách lấy theo tiếng trống trầm; lấy cả dải thì dễ bắt nhầm phách lẻ (lệch nửa nhịp, video video thử 1)
     w = wave.open(str(wav))
     x = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(float)
     w.close()
@@ -62,7 +62,7 @@ def luoi_phach(nhac, tu, dai, tam):
     pha = max(range(lag), key=lambda p: o[p::lag].sum())
     bpm = 6000 / lag
     # Phách = các cú trống trầm THẬT (đỉnh onset, cách nhau ít nhất 0,6 chu kỳ), không dùng lưới đều:
-    # nhạc thật trôi nhịp, lưới đều 143 nhịp/phút lệch tới nửa phách sau 6 giây (video TD01, 20/11/2026).
+    # nhạc thật trôi nhịp, lưới đều 143 nhịp/phút lệch tới nửa phách sau 6 giây (video video thử 1, 20/11/2026).
     nguong = o.mean() + 1.5 * o.std()
     r = max(1, int(lag * 0.3))
     phach = [i / 100 for i in range(len(o)) if o[i] > nguong and o[i] == o[max(0, i - r):i + r + 1].max()]
@@ -131,7 +131,7 @@ def main():
               "-i", str(goc / d["clip"]), "-an",
               "-vf", f"setpts=(PTS-STARTPTS)/{d.get('toc', 1.0)},scale=1080:1920:flags=lanczos,setsar=1,fps={fps},tpad=stop_mode=clone:stop=12",
               "-frames:v", str(d["_khung"]), "-r", str(fps),
-              "-c:v", "libx264", "-crf", "14", "-pix_fmt", "yuv420p", str(ra)])
+              *chon_ma_hoa(14, loc=True), "-pix_fmt", "yuv420p", str(ra)])
         ds.append(ra)
     ds_txt = tam / "ds.txt"
     ds_txt.write_text("".join(f"file '{p.resolve().as_posix()}'\n" for p in ds), encoding="utf-8")

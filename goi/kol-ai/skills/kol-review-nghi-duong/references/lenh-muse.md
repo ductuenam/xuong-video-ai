@@ -1,72 +1,111 @@
-# Lệnh Muse mẫu cho video KOL review nghỉ dưỡng
+# Lệnh Muse mẫu cho video KOL review du lịch
 
-Thao tác Muse (đính ảnh, gửi, tải về, lỗi thường gặp): `lam-tren-muse.md`. Mọi lệnh viết **một dòng** (Enter là gửi). Thay phần trong `<…>`.
+Thao tác Muse (đính ảnh, gửi, tải về, lỗi thường gặp): `lam-tren-muse.md`. Mọi lệnh viết **một dòng** (Enter là gửi). Thay phần trong `<…>`. Sau khi gửi, kiểm lệnh đã hiện trong đoạn chat.
 
 ## Mục lục
-- L0. Bối cảnh minh họa (chỉ video thử / khi chủ khu chưa gửi ảnh)
-- L1. Tờ KOL: trang điểm + bộ đồ (gửi người dùng duyệt)
+- K. Tạo KOL mặc định (khi khách chưa có KOL) + khóa mặt 3 góc
+- L0. Bối cảnh minh họa (CHỈ khi khách chỉ có tên địa điểm, không có ảnh)
+- L1. Bộ đồ du lịch cho KOL (khách duyệt)
 - L2. Đặt KOL vào bối cảnh (ảnh khung đầu từng cảnh)
-- L3. Clip nói (3–4 clip mỗi tin)
+- L3. Clip nói (2 clip mỗi tin)
 - L4. Tạo lại một ảnh / một clip
+- M. Ảnh mốc địa danh thật (mỗi địa danh MỘT ảnh, dùng cho mọi cảnh có địa danh đó)
+- TT. Cú toàn thân mở khối (KOL không nói, tạo TỪ khung đầu clip nói)
 
-## L0. Bối cảnh minh họa
+MỌI lệnh K, L0, L1, M, L2, L3, TT KHÔNG gõ tay: sinh bằng `python -X utf8 "<goi>/scripts/viet_lenh.py" <lệnh> review-du-lich/<ten-video>` (chạy từ thư mục làm việc; `<goi>` = `~/.claude/skills/kol-review-nghi-duong`). Mỗi lệnh qua cổng của nó trước, mỗi tệp lệnh có `lenh/<tên>.dinh.txt` = danh sách ảnh đính theo ĐÚNG số thứ tự (Muse không thấy tên tệp, chỉ thấy "ảnh 1, ảnh 2…"). Các khung dưới đây để hiểu lệnh và để sửa tay câu nhỏ khi tạo lại (L4).
 
-Không đính ảnh. Muse trả ảnh 9:16 khoảng 1152×2048. Mỗi tin 3–4 ảnh; xin thêm bằng tin tiếp theo trong cùng đoạn chat ("tiếp ảnh 5 đến 7, cùng khu nghỉ đó").
+| Thứ tự | Lệnh con | Ra | Cổng chạy trước |
+|---|---|---|---|
+| 1 | `kol` | `lenh/K1.txt`; khi PHIEU.md có `khách chọn phương án: kol/pa-N.png` → `lenh/K2.txt` | đọc sổ; chưa có KOL đã duyệt; `video.json` → `kol_moi` |
+| 2 | `l1 --kieu <kiểu>` | `lenh/L1.txt` | đọc sổ + mặt chuẩn (dò được mặt, `mo_ta_mat` thật, dòng `khách duyệt mặt:`) |
+| 3 | `l0` (chỉ khi không có ảnh thật) | `lenh/L0-N.txt` | đọc sổ + lời (soát, chấm ≥ 8, `nguon.md`) + hình (mốc, động tác, toàn thân) |
+| 4 | `moc` | `lenh/M-<khóa>.txt` | như `l0` |
+| 5 | `anh` | `lenh/L2-N.txt` | đọc sổ + lời + mặt chuẩn + bộ đồ (dòng `khách duyệt bộ đồ:`) + hình + đủ tệp bối cảnh/mốc |
+| 6 | `clip` | `lenh/L3-N.txt` | như `anh` + đủ khung đầu `anh-kol/kN.png` |
+| 7 | `tt` | `lenh/TT-N.txt` + `ke-hinh.json` | như `clip` |
 
-```
-Tạo 4 ảnh riêng, mỗi ảnh khung dọc 9:16, là ảnh chụp bằng điện thoại của CÙNG MỘT khu nghỉ dưỡng trên đồi thông nhìn ra biển ở Việt Nam: các căn nhà gỗ hình chữ A mái tôn đen, mặt tiền gỗ nâu đỏ, cửa kính khung đen, có số phòng 07 nhỏ trên cửa, đèn mây đan hình chuông treo trước cửa, sàn hiên gỗ, lan can sắt đen. Ảnh không có người, không chữ, không logo. Ánh sáng tự nhiên, màu thật, như chủ khu tự chụp gửi. ẢNH 1: đứng trên hiên nhìn thẳng vào mặt tiền nhà chữ A số 07, cửa kính mở hé, đèn mây sáng, trời nắng trong. ẢNH 2: cầu thang sắt bậc gỗ đi lên giữa vườn cây, dây đèn bóng tròn vàng giăng trên tán cây, phía sau là dãy nhà chữ A trên cột, chiều muộn. ẢNH 3: hiên gỗ trước nhà chữ A, hai cánh cửa kính mở, một ghế mây và bàn trà nhỏ, đèn mây treo trên đầu, nắng chiều vàng. ẢNH 4: phòng ngủ bên trong nhà chữ A, trần gỗ dốc hai bên, giường trắng gọn, gương tròn viền mây, vài tranh nhỏ treo tường, cửa kính tam giác nhìn ra cây xanh, ánh sáng ban ngày. Bốn ảnh phải cùng một khu, cùng màu gỗ, cùng kiểu đèn.
-```
-Tin tiếp theo (cùng đoạn chat):
-```
-Tạo tiếp 3 ảnh riêng, khung dọc 9:16, cùng khu nghỉ ở các ảnh trên, không người, không chữ. ẢNH 5: ban công gỗ lan can trắng có một chiếc võng, dây đèn bóng tròn, nhìn ra đồi thông và mái nhà chữ A, trời trong. ẢNH 6: điểm ngắm cảnh trên đỉnh đồi, nhìn xuống vịnh biển xanh ngọc có đảo nhỏ và vài thuyền, cây thông và hoa dại phía trước, nắng đẹp. ẢNH 7: sàn gỗ ngắm hoàng hôn trên biển, trời hồng cam, mặt biển lấp lánh, lan can gỗ, ghế lười. Màu gỗ và kiểu lan can khớp với các ảnh trước.
-```
-Đặt tên `boi-canh/bc1…bc7.png`. Chủ khu gửi ảnh thật thì bỏ L0, đổi ảnh khách thành `boi-canh/bcN.png` (cắt về 9:16 bằng `cat_916.py`).
+Muse nhận tối đa 4 ảnh mỗi tin: máy tự chia tin cho đủ ảnh mốc (một tin có thể ít cảnh hơn).
 
-## L1. Tờ KOL (trang điểm + bộ đồ)
+## K. Tạo KOL mặc định
 
-Đính **ảnh 1 = ảnh chuẩn KOL** (`assets/anh-goc-kol.png`). Học phong cách mẫu: tông kem – trắng – be, đồ linen, satin, đi biển nhẹ nhàng.
+**K1 – 3 phương án mặt** (không đính ảnh; `viet_lenh.py kol`, cần `video.json` → `"kol_moi": {"tuoi": "23–27", "toc": "<kiểu tóc, màu tóc>"}`). Khách chọn 1.
+```
+Tạo 3 ảnh riêng, khung dọc 9:16, mỗi ảnh là MỘT người khác nhau: <nữ/nam> người Việt khoảng <22–28> tuổi, gương mặt xinh, sáng, thân thiện, khuôn mặt đầy đặn cân đối (không gầy hóp, không cằm nhọn), da mịn đều màu nhưng vẫn là da người thật không bóng nhựa, trang điểm nhẹ tự nhiên, tóc <mô tả>. Chân dung nửa người, nhìn thẳng máy, cười mỉm, mặc áo sơ mi linen trắng, nền hiên gỗ có cây xanh, ánh sáng ban ngày mềm. Mỗi ảnh một người, lấp đầy khung, không ghép ô, không chữ, không logo, không giống người nổi tiếng nào.
+```
+Lưu `kol/pa-1.png`, `kol/pa-2.png`, `kol/pa-3.png` (tải theo `lam-tren-muse.md` bước 4) và gửi khách xem cả 3 ảnh (mở cỡ thật, không gửi ảnh thu nhỏ). **Chưa có câu khách chọn thì không đi tiếp.** Khách chọn → ghi PHIEU.md `khách chọn phương án: kol/pa-N.png` rồi chạy lại `viet_lenh.py kol` → ra K2.
 
+**K2 – khóa mặt 3 góc** (đính ảnh 1 = phương án khách chọn):
 ```
-Sửa ảnh 1. Giữ CHÍNH XÁC gương mặt của cô gái trong ảnh 1: khuôn mặt trái xoan thon, mắt to hai mí, sống mũi, đôi môi, mái thưa mỏng, tóc nâu đen dài uốn sóng lớn, nụ cười, tuổi và vóc dáng; không được thành người khác. Trang điểm lại cho xinh hơn một chút kiểu Hàn đi biển: nền căng bóng nhẹ, má hồng đào, môi hồng cam có độ bóng, kẻ mắt mảnh, mi cong, lông mày tự nhiên; da mặt trắng sáng, mịn màng, đều màu, xinh, KHÔNG nốt ruồi, không chấm nâu, không tàn nhang, không mụn, nhưng vẫn là da người thật không bóng nhựa. Đổi bối cảnh thành hiên gỗ khu nghỉ có cây xanh, ánh sáng ban ngày mềm. Tạo 3 ảnh riêng, khung dọc 9:16, toàn thân từ đỉnh đầu tới bàn chân, đứng thoải mái nhìn thẳng máy cười tươi, mỗi ảnh một bộ đồ: ẢNH 1: áo hai dây linen màu kem cổ chữ V kín đáo, sơ mi linen trắng rộng khoác ngoài mở cúc (khoác ngay ngắn trên hai vai), chân váy linen màu be dài quá gối xẻ tà nhẹ bên hông, kính râm gọng nâu cài trên đầu, dép sandal quai mảnh màu be. ẢNH 2: đầm maxi linen trắng hai dây dáng suông, mũ cói rộng vành cầm tay, dép sandal màu be. ẢNH 3: áo croptop dệt kim màu kem tay ngắn, quần ống rộng linen màu be cạp cao, sơ mi linen trắng khoác ngoài, kính râm cài đầu, dép sandal. Không hình xăm, không vòng cổ to, không chữ, không logo.
+Giữ CHÍNH XÁC gương mặt, kiểu tóc, màu tóc, màu da, trang điểm và tuổi của người trong ảnh 1, không được thành người khác. Tạo 3 ảnh riêng, khung dọc 9:16, cùng áo, cùng nền hiên gỗ, ánh sáng ban ngày mềm đều trên mặt: ẢNH 1: chính diện cận mặt từ vai trở lên, nhìn thẳng máy, cười mỉm. ẢNH 2: xoay mặt ba phần tư sang trái, mắt nhìn máy. ẢNH 3: nửa người từ hông trở lên, đứng thoải mái nhìn thẳng máy. Mỗi ảnh một cảnh lấp đầy khung, không ghép ô, không chữ, không logo.
 ```
-Lưu `kol/1-bo1.png`, `kol/2-bo2.png`, `kol/3-bo3.png`. Chạy `khoa_mat.py kol`, giao `nd-soi-mat-kol` chấm, rồi gửi **người dùng duyệt** (mặt + trang điểm + chọn bộ đồ) qua điều phối. Chưa duyệt chưa sang L2.
+Lưu `kol/goc-1-chinh-dien.png`, `kol/goc-2-ba-phan-tu.png`, `kol/goc-3-nua-nguoi.png`. Chép `goc-1` thành `kol/mat-chuan.png`. Chạy `khoa_mat.py kol` để ra tờ so, soi theo `bang-kiem.md` mục A (3 góc phải là MỘT người). Khách duyệt tờ → ghi `kol/KOL.md` (mô tả mặt bằng lời) và dòng duyệt (máy đọc dòng này, ở PHIEU.md hoặc kol/KOL.md):
+```
+khách duyệt mặt: "<nguyên văn lời khách>" — <tên khách> lúc YYYY-MM-DD HH:MM
+```
+
+**Khách đã có KOL:** chép ảnh khách gửi vào `kol/`, ảnh chính diện rõ nhất thành `kol/mat-chuan.png`. Ảnh dưới 600 px hoặc nghiêng nhiều → xin ảnh khác, hoặc chạy K2 với ảnh đó để có đủ 3 góc.
+
+## L0. Bối cảnh minh họa (chỉ khi KHÔNG có ảnh thật)
+
+Sinh bằng `viet_lenh.py l0` (cần `video.json` → `"l0": {"noi": "<địa điểm, tỉnh>", "dac_diem": "<đặc điểm thật có trong nguon.md>", "cho": {"boi-canh/bcN.png": "<chỗ, giờ trong ngày>"}}`). Không đính ảnh. Muse trả ảnh 9:16 khoảng 1152×2048. Mỗi tin ≤ 4 ảnh. Chỉ tả những gì CÓ THẬT ở địa điểm (ghi nguồn vào `nguon.md`), không thêm tiện ích.
+- **Cảnh đứng trước công trình có tên (chùa, phủ, tháp, cầu…) KHÔNG làm L0**: dùng CHÍNH ảnh mốc M làm bối cảnh (`"boi_canh": "moc/<khóa>.png"` trong cảnh đó) — một ảnh vừa đúng công trình vừa làm nền, không bị vẽ hai kiểu khác nhau. `viet_lenh.py moc` tự thêm câu bố cục chừa chỗ người đứng cho ảnh mốc dùng làm bối cảnh.
+- L0 chỉ cho cảnh KHÔNG có công trình có tên (đường ven hồ, quán, lối đi, góc ngắm hoàng hôn); lệnh dặn không vẽ công trình có tên, không biển hiệu.
+```
+Tạo 4 ảnh riêng, mỗi ảnh khung dọc 9:16, là ảnh chụp bằng điện thoại ở <địa điểm>, Việt Nam: <đặc điểm thật, kiểm được: kiến trúc, cảnh quan, màu sắc>. Ảnh không có người, không chữ, không logo, không biển hiệu. Ánh sáng tự nhiên, màu thật. ẢNH 1: <chỗ 1, giờ trong ngày>. ẢNH 2: <chỗ 2>. ẢNH 3: <chỗ 3>. ẢNH 4: <chỗ 4>. Mỗi ảnh một cảnh lấp đầy khung, không ghép ô. Bốn ảnh phải cùng một nơi, cùng màu sắc, cùng kiểu kiến trúc.
+```
+Video dùng L0 phải ghi rõ cho khách: "bối cảnh minh họa, không phải ảnh thật của khu". Ô ảnh góc ghi "Bối cảnh minh họa".
+
+## L1. Bộ đồ du lịch cho KOL
+
+Sinh bằng `viet_lenh.py l1 --kieu <kiểu>` (cổng mặt chuẩn trước). Đính **ảnh 1 = `kol/goc-3-nua-nguoi.png`** (không có thì `mat-chuan.png`). Máy có sẵn 5 bộ mẫu (mỗi bộ 3 phương án, có bản nữ và nam, xem `L1_NU`/`L1_NAM` trong `scripts/viet_lenh.py`):
+
+| `--kieu` | Hợp với | Tông | Bối cảnh ảnh thử đồ |
+|---|---|---|---|
+| `bien` | biển, đảo, resort | kem – trắng – be, linen, mũ cói | hiên gỗ khu nghỉ có cây xanh |
+| `nui` | núi mát/lạnh, đồi thông | áo khoác mỏng ngay từ đầu, len mỏng, giày đi bộ | hiên nhà gỗ trên đồi thông |
+| `pho` | đi phố, phố cổ, quán cà phê | sơ mi, đầm midi, giày lười/búp bê, gọn gàng | vỉa hè phố có hàng cây |
+| `dong` | miền Bắc mùa đông (tháng 11–2) | áo len + áo khoác dạ/phao, khăn quàng, bốt | đường ven hồ mùa đông |
+| `he` | nắng nóng, mùa hè | cotton/linen sáng màu, cộc tay mà kín đáo | lối đi có bóng cây |
+
+Khung lệnh (máy điền bộ đồ theo kiểu; dưới đây là kiểu `bien`):
+```
+Sửa ảnh 1. Giữ CHÍNH XÁC gương mặt, kiểu tóc, màu tóc, màu da, trang điểm, tuổi và vóc dáng của người trong ảnh 1; không được thành người khác. Đổi bối cảnh thành hiên gỗ khu nghỉ có cây xanh, ánh sáng ban ngày mềm. Tạo 3 ảnh riêng, khung dọc 9:16, từ đầu gối trở lên, đứng thoải mái nhìn thẳng máy cười mỉm, mỗi ảnh một bộ đồ: ẢNH 1: áo hai dây linen màu kem cổ chữ V kín đáo, sơ mi linen trắng rộng khoác ngoài mở cúc (khoác ngay ngắn trên hai vai), chân váy linen màu be dài quá gối, kính râm gọng nâu cài trên đầu. ẢNH 2: đầm maxi linen trắng dáng suông có tay, mũ cói rộng vành cầm tay. ẢNH 3: áo dệt kim màu kem tay ngắn, quần ống rộng linen màu be cạp cao, sơ mi linen trắng khoác ngoài. Không hình xăm, không vòng cổ to, không chữ, không logo. Mỗi ảnh lấp đầy khung, không ghép ô.
+```
+(Muse từ chối đồ hở vai, satin trễ vai: dùng đồ kín đáo, khoác ngay ngắn. Bộ không có mũ thì lệnh sau KHÔNG nhắc mũ — máy chỉ nhắc phụ kiện có trong `bo_do`.) Lưu `kol/bo-1.png`… Khách chọn 1 bộ → chép thành `kol/bo-do-duyet.png`, chép NGUYÊN VĂN mô tả bộ đó vào `video.json` → `bo_do`, ghi dòng:
+```
+khách duyệt bộ đồ: "<nguyên văn lời khách>" — <tên khách> lúc YYYY-MM-DD HH:MM
+```
 
 ## L2. Đặt KOL vào bối cảnh
 
-Mỗi tin tối đa 4 ảnh đính: **ảnh 1 = ảnh KOL bộ đồ đã duyệt**, ảnh 2–4 = bối cảnh. Mỗi tin ra 3 ảnh khung đầu.
+Sinh tự động: `viet_lenh.py anh` → `lenh/L2-*.txt` + `lenh/L2-*.dinh.txt`. Mỗi tin đính **ảnh 1 = `kol/bo-do-duyet.png`**, rồi bối cảnh từng cảnh, rồi ảnh mốc (nếu ảnh mốc không phải chính bối cảnh) — ĐÚNG thứ tự trong `.dinh.txt`, bản JPG. Lệnh gọi ảnh theo SỐ ("ảnh 3 là bối cảnh của ẢNH B", "ảnh 4 là ẢNH MỐC chùa …"), không theo tên tệp. Lời lệnh tự đổi theo dự án: ảnh thật → "ảnh chụp THẬT"; L0 → "bối cảnh minh họa"; chỉ nhắc phụ kiện có trong bộ đồ. Mỗi tin ra tối đa 3 ảnh khung đầu.
 
-```
-Ảnh 1 là cô gái người mẫu (giữ CHÍNH XÁC gương mặt, trang điểm, kiểu tóc, màu da, vóc dáng và TOÀN BỘ trang phục như ảnh 1: <mô tả bộ đồ>). Ảnh 2, 3, 4 là ba chỗ trong khu nghỉ. Tạo 3 ảnh riêng, khung dọc 9:16, đặt cô ấy vào đúng từng chỗ, giữ nguyên bối cảnh như ảnh gốc (đồ vật, màu gỗ, ánh sáng), như ảnh bạn đi cùng chụp bằng điện thoại cầm tay ngang ngực. Ánh sáng trên người khớp ánh sáng của chỗ đó, có bóng đổ thật, người đúng tỉ lệ với cửa và ghế. ẢNH A (bối cảnh ảnh 2): <cỡ cảnh, tư thế, tay, đạo cụ>. ẢNH B (ảnh 3): <…>. ẢNH C (ảnh 4): <…>. Mặt nhìn thẳng máy, mắt mở to, cười mỉm vừa phải; da mặt trắng sáng, mịn màng, đều màu, xinh, KHÔNG nốt ruồi, không chấm nâu, không tàn nhang, không mụn, nhưng vẫn là da người thật không bóng nhựa; tay đủ năm ngón. Không hình xăm, không thêm phụ kiện, không chữ.
-```
-Tư thế mẫu (học từ video mẫu):
-- c1 cửa nhà chữ A: trung cảnh từ gối lên, đứng trên hiên trước cửa, tay phải giơ vẫy chào, tay trái cầm mũ cói.
-- c2 cầu thang đèn dây: toàn thân đứng trên bậc thứ ba, tay trái vịn lan can, tay phải giơ ngang vai.
-- c3 hiên: ngồi trên ghế mây bắt chéo chân, người hơi nghiêng về máy, tay phải chỉ lên đèn mây.
-- c4 phòng ngủ: ngồi mép giường, trung cảnh từ đùi lên, hai tay đặt trên gối, mũ cói đặt trên giường.
-- c5 ban công: trung cảnh, tựa nhẹ lan can trắng, quay người về máy.
-- c6 đỉnh đồi: trung cảnh từ hông lên, vịnh biển phía sau, gió nhẹ làm tóc bay.
-- c7 hoàng hôn: trung cảnh, hai tay ôm trái dừa xanh có ống hút trước bụng, trời hồng cam phía sau.
-- c8 cửa nhà chữ A (kết): toàn thân đứng giữa khung trước cửa mở, hai tay buông.
-Lưu `anh-kol/k1…k8.png`, chạy `khoa_mat.py kol` lại, soi mặt từng ảnh trước khi tạo clip.
+Tư thế mẫu (học từ video mẫu; đổi theo chỗ thật của khu):
+- c1 cửa/mặt tiền: trung cảnh từ hông lên, tay phải giơ vẫy chào.
+- c2 lối đi/cầu thang: trung cảnh, tay vịn lan can, tay kia giơ ngang vai.
+- c3 hiên/sân: ngồi ghế, người hơi nghiêng về máy, tay chỉ vào vật đặc trưng.
+- c4 phòng ngủ: ngồi mép giường, trung cảnh từ đùi lên, hai tay đặt trên gối.
+- c5 ban công/góc nghỉ: tựa nhẹ lan can, quay người về máy.
+- c6 view đẹp nhất: trung cảnh từ hông lên, cảnh phía sau, gió nhẹ làm tóc bay.
+- c7 chỗ đặc trưng (hoàng hôn, hồ bơi, quán… chỉ khi CÓ THẬT): trung cảnh, cầm đạo cụ hợp chỗ.
+- c8 quay lại cửa (kết): trung cảnh, hai tay xòe mời.
 
-## Bài học video thử 23/11 (đọc trước L2, L3)
-
-- Khung đầu **trung cảnh gần từ hông trở lên, mặt ≥ 1/5 bề ngang khung**. Toàn thân → Muse trôi mặt (5/8 clip vòng 1).
-- Mỗi tin clip đính **ảnh bộ đồ đã duyệt ở cuối** làm "ảnh tham chiếu gương mặt, không dùng làm khung".
-- **MÁY CỐ ĐỊNH**; câu "trôi lại gần" làm Muse đẩy sát mặt rồi vẽ lại mặt và cả nền.
-- Câu than → Muse diễn mặt ấm ức: viết câu than thành câu hỏi vui ngắn, dặn cười dịu suốt clip.
-- Thêm: tròng mắt nâu đen không lens; son hồng cam không đỏ; kính tròng nâu không tráng gương.
-- Một tin 2 clip ổn hơn 3; Muse có lúc chỉ trả 1/2 → nhắn "còn thiếu VIDEO 2".
-- Có thể gộp "tạo ảnh khung đầu rồi dùng ảnh đó tạo video" trong một tin (Muse làm được, tiết kiệm một lượt).
+**Khung đầu phải là TRUNG CẢNH GẦN từ hông trở lên, mặt rộng ≥ 1/5 bề ngang khung** (khung toàn thân mặt nhỏ → Muse trôi mặt khi làm clip). Muse hay trả ảnh rộng hơn lệnh: nhắn lại "máy đứng GẦN hơn, cắt từ thắt lưng". Muse hay đổi thứ tự ảnh: xem tờ ghép rồi mới đặt tên `anh-kol/k1…k8.png`.
 
 ## L3. Clip nói
 
-Mỗi tin đính 3–4 ảnh khung đầu (`k1…`), ra 3–4 clip 10 giây 720×1280 có giọng. Lời lấy nguyên văn `loi.json`.
+Sinh tự động: `viet_lenh.py clip` (đủ cổng như `anh`). Mỗi tin đính khung đầu (`kN`) + **ảnh mốc của cảnh có mốc** + **`kol/mat-chuan.png` đính CUỐI** làm ảnh tham chiếu mặt — đúng thứ tự trong `lenh/L3-N.dinh.txt`; lệnh nói rõ ảnh số mấy là gì. Ra tối đa 2 clip 10 giây 720×1280 có giọng. Lời lấy nguyên văn `loi.json`.
 
-```
-Tạo <n> video riêng bằng Muse Video, mỗi video 10 giây, một cảnh liền, giữ nguyên tỉ lệ dọc 9:16, giữ CHÍNH XÁC khuôn mặt, trang điểm, tóc, trang phục và bối cảnh như ảnh. Đặt tên tệp: video 1 → c1-noi.mp4, video 2 → c2-noi.mp4, video 3 → c3-noi.mp4. Video k dùng ảnh k làm khung hình đầu tiên. MÁY CỐ ĐỊNH như đặt trên chân máy ngang ngực, không đẩy vào mặt, không xoay, không cắt cảnh, bối cảnh giữ nguyên. Ảnh cuối CHỈ là ảnh tham chiếu gương mặt chuẩn. Cách nói: như cô gái trẻ đang đi chơi khu nghỉ quay vlog kể chuyện với người quen, giọng nữ miền Bắc trẻ, tươi, thân thiện, tự nhiên, có lên xuống giọng, nhấn nhẹ chữ quan trọng, chữ đệm cuối câu như nhá, đấy, thôi nói nhẹ và ngắn; ngắt hơi ngắn ở dấu phẩy và dấu chấm; tốc độ vừa khoảng 4,8 chữ mỗi giây, câu kể chậm hơn câu liệt kê; KHÔNG giọng đọc quảng cáo, không giọng livestream bán hàng, không điệu, không kéo dài cuối câu; nói ngay từ khung đầu, đọc đúng từng chữ như lời, không thêm không bớt, không lặp chữ. QUAN TRỌNG: nói hết lời trước giây 8,5, chữ cuối rõ trọn, sau đó im lặng, chỉ cười nhẹ nhìn máy đến hết video. Da mặt: da mặt trắng sáng, mịn màng, đều màu, xinh, KHÔNG nốt ruồi, không chấm nâu, không tàn nhang, không mụn, nhưng vẫn là da người thật không bóng nhựa. Nét mặt: luôn tươi, cười khi nói, lông mày thả lỏng, không nhíu mày, không nheo mắt. Mắt: mở tự nhiên nhìn thẳng máy, chớp hai mắt cùng lúc, chớp thưa. Tay có động tác theo lời, đổi khoảng mỗi 1,5–2 giây, tay đủ năm ngón. Không nhạc nền, không chữ, không phụ đề. VIDEO 1: <động tác theo giây>. Lời VIDEO 1: "<lời c1>" VIDEO 2: … Gửi đủ <n> video, xong chỉ báo kích thước và thời lượng.
-```
-Động tác khớp chữ (theo mẫu): vẫy khi chào; chỉ tay khi nói tới vật; đặt tay lên ngực "nó tự viết"; hai tay ngửa ở câu hỏi "lấy đâu ra"; hai tay làm khung ảnh ở chữ "chụp"; chỉ ra biển "chỗ nào đẹp"; xòe tay mời ở câu kết.
+Luật lệnh clip (đã có sẵn trong `viet_lenh.py`, đừng xóa):
+- MÁY CỐ ĐỊNH như trên chân máy, không đẩy vào mặt (đẩy vào → Muse vẽ lại mặt và cả nền).
+- Cùng một giọng vùng miền cho mọi clip (Bắc hoặc Nam theo khách chọn).
+- Nói hết lời trước giây 9; sau chữ cuối KHÔNG cười, môi khép, mặt bình thường.
+- Câu than (nỗi đau) viết thành câu hỏi vui ngắn, dặn "kể cả câu than thở vẫn dịu, không mếu".
+- KHÔNG ghi hướng dẫn phát âm trong lệnh (Muse đọc luôn).
+- Không bảo KOL cầm/nhấc vật mà ảnh khung đầu không có (Muse sẽ tự vẽ vật sai).
+- Động tác khớp chữ: vẫy khi chào; chỉ tay khi nói tới vật; hai tay ngửa ở câu hỏi; hai tay làm khung ảnh ở chữ "chụp"; chỉ ra cảnh "chỗ nào đẹp"; xòe tay mời ở câu kết.
+
+Muse có lúc chỉ trả 1/2 video → nhắn "còn thiếu VIDEO 2, tạo đúng như trên".
 
 ## L4. Tạo lại
 
@@ -74,4 +113,21 @@ Ngay trong đoạn chat đó, đính lại đúng ảnh khung đầu:
 ```
 Tạo lại VIDEO <n> đúng y như lệnh trên, cùng ảnh, cùng lời. Lần trước <lỗi cụ thể, giây nào: mặt khác ảnh, đọc sai chữ…>. Lần này <cách tránh>. Chỉ tạo 1 video này, đặt tên c<n>-noi-b.mp4.
 ```
-Đổi tên tệp mỗi lần (`-b`, `-c`) vì Muse hay hiện lại bản cũ. Tối đa 3 lần một cảnh rồi dừng, báo.
+Đổi tên tệp mỗi lần (`-b`, `-c`) vì Muse hay hiện lại bản cũ. Tối đa 3 lần một cảnh rồi dừng: dùng đoạn đạt + phủ ảnh bối cảnh (không có người) cho phần hỏng, hoặc báo khách.
+
+## M. Ảnh mốc địa danh thật
+Khi lời nhắc tên một công trình/địa danh thật (tháp, cầu, chùa, phủ, đền, miếu, nhà thờ, nhà hát, bảo tàng, cổng, tượng…; tên hồ/sông/núi máy KHÔNG bắt vì là chủ đề cả bài — muốn đúng cảnh thì tự khai mốc), Muse tự vẽ mỗi cảnh một kiểu → sai sự thật. Làm MỘT ảnh mốc cho mỗi địa danh (`viet_lenh.py moc` sinh `lenh/M-<khóa>.txt` cho mỗi mốc khai trong `anh_moc` mà chưa có tệp), rồi máy tự đính nó vào mọi lệnh L2, L3, TT có địa danh đó. Cảnh chỉ NHẮC TÊN (vd kêu gọi "góc nào của Hồ Tây") mà không đứng trước công trình: khai `"khong_moc": "<lý do>"` thay cho `moc`.
+1. Có ảnh thật được phép dùng (ảnh chủ khu, ảnh khách chụp) → dùng làm ảnh mốc, cắt bỏ người.
+2. Không có → tạo một ảnh KHÔNG người trên Muse, đối chiếu với ảnh báo chí / trang chính thức (chỉ để so, không dùng ảnh người khác làm bối cảnh):
+```
+Tạo 1 ảnh dọc 9:16, không có người: <tên địa danh> đúng như thật — <hình dáng, số tầng, màu, vật liệu, thứ xung quanh>. Ánh sáng ban ngày tự nhiên, như ảnh chụp điện thoại, không chữ, không logo.
+```
+Lưu `moc/<khóa>.png`, khai trong `video.json`: `"anh_moc": {"<khóa>": {"ten": "<tên>", "anh": "moc/<khóa>.png", "mo_ta": "<hình dáng, số tầng, màu>"}}`, cảnh có địa danh đặt `"moc": "<khóa>"`. `viet_lenh.py` tự đính ảnh mốc và thêm câu "phải GIỐNG Y ảnh <số>" vào lệnh L2, L3, TT; `soi_clip_tai.py` so nền khung đầu clip với ảnh mốc. Không có ảnh thật của khách: ảnh mốc dùng LUÔN làm bối cảnh của cảnh đứng trước công trình đó (xem L0).
+
+## TT. Cú toàn thân mở khối
+Mỗi khối đi toàn thân → trung → cận (như người đi cùng lùi ra chụp rồi bước lại gần). Cú toàn thân 5 giây, KOL KHÔNG nói, dùng làm `video_phu` 1,2–1,6 giây đầu khối trên tiếng của clip nói. Bắt buộc tạo TỪ chính khung đầu clip nói cùng cảnh (cùng nền, chỗ đứng, đồ) — không thì người xem thấy "nhảy địa điểm".
+- `video.json` mỗi cảnh: `"toan_than": "<động tác, vd đi bộ vào cảnh về phía máy, nhìn quanh rồi nhìn máy>"` hoặc `"khong_toan_than": "<lý do: chỗ hẹp, cảnh kết…>"`.
+- `viet_lenh.py tt review-du-lich/<ten-video> --tien-to kol` → `lenh/TT-N.txt` (+ `.dinh.txt`) + `ke-hinh.json`. Đính: khung đầu theo thứ tự lệnh + ảnh mốc (cảnh có mốc) + `kol/mat-chuan.png` CUỐI (mỗi tin ≤ 4 ảnh, máy tự chia). Tải về đúng tên `kol-tt-cN.mp4`.
+- Cú mở đầu video: KOL phải chuyển động (đi, quay người, vuốt tóc), mắt mềm có chớp — đứng yên nhìn thẳng máy thì mắt dễ "trừng", trông giả (máy tự soi B2b).
+- Tài khoản/đoạn chat khác dùng được cho cú toàn thân (không cần giọng); clip NÓI thì làm hết trong MỘT đoạn chat đã ra đúng giọng.
+

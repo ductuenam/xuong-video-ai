@@ -1,3 +1,4 @@
+import subprocess
 """Đọc cấu hình riêng (<xưởng>/cau-hinh/kol-lookbook.json, tương thích ngược cau-hinh.json). Mọi đường dẫn trong gói lấy từ đây, không ghi cứng.
 
 Cấu hình (tạo từ assets/cau-hinh.mau.json):
@@ -51,3 +52,32 @@ def cau_hinh():
         ch[k] = str(Path(ch.get(k) or (goc / ten)).expanduser())
     ch["thu_muc_tai_ve"] = str(Path(ch.get("thu_muc_tai_ve") or (Path.home() / "Downloads")).expanduser())
     return ch
+
+
+_CO_NVENC = None
+
+
+def co_nvenc() -> bool:
+    global _CO_NVENC
+    if _CO_NVENC is None:
+        if os.environ.get("MA_HOA_CPU") == "1":
+            _CO_NVENC = False
+        else:
+            try:
+                r = subprocess.run(
+                    ["ffmpeg", "-hide_banner", "-v", "error", "-f", "lavfi", "-i", "color=c=black:s=256x256:d=0.2",
+                     "-c:v", "h264_nvenc", "-f", "null", "-"],
+                    capture_output=True, timeout=20
+                )
+                _CO_NVENC = (r.returncode == 0)
+            except Exception:
+                _CO_NVENC = False
+    return _CO_NVENC
+
+
+def chon_ma_hoa(crf=18, loc=False, nhanh=False, yeu=False) -> list[str]:
+    crf_i = int(float(crf))
+    them = ["-filter_threads", "4"] if loc else []
+    if co_nvenc():
+        return ["-c:v", "h264_nvenc", "-preset", "p4" if nhanh else "p5", "-rc", "vbr", "-cq", str(crf_i + 1), "-b:v", "0"] + them
+    return ["-c:v", "libx264", "-preset", "veryfast", "-crf", str(crf_i), "-threads", "2" if yeu else "4"] + them

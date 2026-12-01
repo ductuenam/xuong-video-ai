@@ -1,12 +1,14 @@
 {
   "ma": "kol-ai",
-  "ten": "KOL AI và bán hàng",
-  "mo_ta": "Video KOL AI bán quần áo, lookbook, mặc thử, review nghỉ dưỡng, cây cảnh",
+  "ten": "KOL AI, thời trang, du lịch và ngành hàng",
+  "mo_ta": "Video KOL AI nói đa ngành, phối đồ theo phách nhạc, bán quần áo, lookbook, mặc thử, review khu nghỉ dưỡng & địa danh du lịch, video cây cảnh",
   "_ghi_chu": "Mọi gói đều cài ngay một lần. dieu_kien_theo_skill: thứ người dùng tự chuẩn bị, Claude kiểm lúc làm video (xem xuong-mau/08_XUONG_VIDEO/CHUAN_BI_THEM.md). \"*\" = mọi skill của gói. Rỗng = không cần gì thêm.",
   "skills": [
     "kol-ban-quan-ao",
     "kol-lookbook",
     "kol-mac-thu-mot-khung",
+    "kol-phoi-do",
+    "kol-noi",
     "kol-review-nghi-duong",
     "video-cay-canh"
   ],
@@ -14,10 +16,19 @@
     "cham-so-mau-kol",
     "giam-sat-kol-mot-khung",
     "kol-livestream-soat",
+    "kol-noi-cham-so-mau",
+    "kol-noi-giam-sat",
+    "kol-noi-soi-loi",
+    "kol-noi-soi-mat",
     "nd-cham-so-mau",
     "nd-giam-sat-cuoi",
     "nd-soi-loi-giong",
     "nd-soi-mat-kol",
+    "phoi-do-cham-dung",
+    "phoi-do-giam-sat",
+    "phoi-do-soi-mat",
+    "phoi-do-soi-trang-phuc",
+    "phoi-do-thiet-ke",
     "sku-cc-cham-so-mau",
     "sku-cc-dang-bai",
     "sku-cc-kiem-dung",
@@ -53,7 +64,10 @@
     ]
   },
   "cau_lenh_mau": [
+    "Làm video phối đồ cho shop, chủ đề đi làm mùa đông",
+    "Làm video KOL AI nói chia sẻ chủ đề <ý tưởng> cho kênh của tôi",
     "Làm video KOL bán mẫu áo này cho tôi <link Shopee>",
+    "Làm video KOL review khu nghỉ dưỡng / địa điểm du lịch <tên nơi>",
     "Làm lô 10 video cây cảnh"
   ]
 }

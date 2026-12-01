@@ -1,5 +1,7 @@
 # Đối chiếu với video mẫu VM0002
 
+> **Nguyên tắc tham chiếu phong cách & concept (kèm tờ lưới ảnh `assets/assets/mau/to-khung-mau.jpg`):** AI mở tờ lưới ảnh `assets/assets/mau/to-khung-mau.jpg` cùng bảng phân tích này để **học tinh thần thẩm mỹ, nhịp chuyển cảnh, độ thoáng của chữ, tỷ lệ khung hình và cách dẫn dắt cảm xúc** — **tuyệt đối không rập khuôn máy móc 100%** (không ép cứng số cảnh, độ dài từng câu hay bố cục y hệt mẫu khi chủ đề, ngành nghề hoặc tư liệu thật của người dùng khác mẫu).
+
 **VM0002:** video chia sẻ bằng đồ họa chuyển động, giọng thật, khoảng 131 giây, 21 cảnh, 1080×1920, 30 khung/giây. Đã được duyệt.
 
 Video mẫu **chỉ để đội phát triển xem nội bộ**. Video nằm ở máy đội phát triển, trong `_kho-nang/video-mau/VM0002_chia-se-do-hoa-chuyen-dong/`. Không đưa lên GitHub, không đóng vào gói tài nguyên, không gửi cho học viên. Ai không có video mẫu thì dùng bảng dưới làm danh sách kiểm; **không cần xin hay tải video**.

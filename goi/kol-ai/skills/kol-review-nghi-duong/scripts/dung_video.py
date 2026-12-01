@@ -1,27 +1,35 @@
 """Dựng video review nghỉ dưỡng từ clip Muse theo ke-hoach.json.
 
-  dung_video.py <thư mục video> [--ke-hoach ke-hoach.json] [--chi-nen] [--chi-chu] [--nhap]
+  dung_video.py <thư mục video> [--ke-hoach ke-hoach.json] [--chi-nen] [--chi-chu] [--nhap] [--may-yeu]
+
+Dựng xong LUÔN gọi tu_soat_review.py (máy tự soi C10 A10 B6 B6b C8 C6 C1 A2 A4 C3 A9 C4 B2b B2/B3/B5); còn lỗi chặn → mã thoát 1,
+CHƯA được gọi người chấm. Không có cờ bỏ qua máy tự soi (kể cả bản --nhap).
+Cú toàn thân KOL (video_phu tên có "-tt-") phải có trong ke-hinh.json do `viet_lenh.py tt` ghi, khung nguồn chưa đổi — không thì CHẶN.
 
 Bước 1 (nền): cắt từng đoạn clip (kèm tiếng của chính đoạn đó), phóng/đẩy khung, nối; thêm 0,9 giây mở đầu
-"Ảnh chủ khu gửi" → nen.mp4. Whisper nghe nen.mp4, khớp với loi.json → phu-de.json (sửa tay được).
+"Ảnh thật tại khu" → nen.mp4. Whisper nghe nen.mp4, khớp với loi.json → phu-de.json (sửa tay được).
 Bước 2 (chữ): phụ đề 2–4 chữ có từ khóa vàng, thẻ nhấn ý, ô ảnh góc, nhãn AI, nhãn KOL, thẻ kết,
 nhạc nền dưới giọng, chuẩn −14 LUFS → thành phẩm (1080×1920, 24 hình/giây).
 --nhap: bản nháp nhanh (crf cao) để soi.
 
 ke-hoach.json (xem references/ke-hoach-mau.json):
-{"mo_dau": {"anh": "boi-canh/bc1.png", "nhan": "Ảnh chủ khu gửi", "dai": 0.9},
+{"mo_dau": {"anh": "boi-canh/bc1.png", "nhan": "Ảnh thật tại khu", "dai": 0.9},
  "doan": [{"tep": "c1.mp4", "tu": 0.2, "den": 1.6, "zoom": 1.0, "tam": [0.5, 0.42], "o_anh": "boi-canh/bc1.png"}, ...],
  "the": [{"chu": "CHƯA TỪNG ĐẾN ĐÂY!", "mau": "do", "khi_noi": "chưa đến bao giờ", "dai": 1.4}],
- "nhan_o_anh": "Ảnh chủ khu gửi", "goc_o_anh": "trai",
- "nhan_ai": "Video do AI tạo ra", "nhan_kol": "Người mẫu ảo do AI tạo ra",
+ "nhan_o_anh": "Ảnh thật tại khu", "goc_o_anh": "trai",
+ "nhan_ai": "Video do AI tạo ra", "nhan_minh_hoa": "Cảnh minh họa AI", "nhan_kol": "Người mẫu ảo do AI tạo ra",
  "the_ket": {"dong1": "...", "dong2": "...", "dai": 2.2},
- "nhac": {"tep": "...", "db": -21}, "ra": "thanh-pham.mp4"}
+ "nhac": {"tep": "nhac/<bài có giấy phép>.mp3", "db": -10}  (bỏ "nhac" = dựng không nhạc), "ra": "thanh-pham.mp4"}
 """
-import argparse, difflib, json, re, subprocess, sys, tempfile
+import argparse, difflib, json, math, re, subprocess, sys, tempfile
 from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
-from chung import doc_json, ghi_json, chay, do_dai, font, TAM, XUONG
+import os, shutil
+from chung import doc_json, ghi_json, chay, do_dai, font, TAM, mo_hinh_whisper, chon_ma_hoa
+
+# Máy yếu (8 GB, không card rời): --may-yeu → mã hóa nhanh, 2 luồng, máy không bị đơ.
+PRESET = "fast"; LUONG = []
 
 W, H, FPS = 1080, 1920, 24
 VANG, DO, XANH = (255, 225, 74), (224, 33, 63), (22, 150, 127)
@@ -49,14 +57,30 @@ def khung_mo_dau(d, md, tam):
     nen.paste(nho, (0, (H - nho.height) // 2))
     p = tam / "mo-dau.png"; nen.save(p); return p
 
+def cong_toan_than(d, kh):
+    """Cú toàn thân KOL (video_phu tên "-tt-") phải có trong ke-hinh.json do viet_lenh.py tt ghi, và khung nguồn của nó
+    chưa đổi (md5 trùng anh_kol hiện tại) → cùng chỗ với cú trung, không "nhảy địa điểm"."""
+    import hashlib
+    tt = [dn["video_phu"] for dn in kh["doan"] if "-tt-" in str(dn.get("video_phu", ""))]
+    if not tt: return
+    p = d / "ke-hinh.json"
+    if not p.exists(): sys.exit("CHẶN: có cú toàn thân " + ", ".join(sorted(set(tt))) + " nhưng thiếu ke-hinh.json — tạo bằng viet_lenh.py tt.")
+    kh_h = doc_json(p); theo_ten = {v["toan"]: v for v in kh_h.values()}
+    for t in sorted(set(tt)):
+        v = theo_ten.get(t)
+        if not v: sys.exit(f"CHẶN: {t} không có trong ke-hinh.json (không tạo từ khung đầu clip nói bằng viet_lenh.py tt).")
+        if hashlib.md5((d / v["tu_khung"]).read_bytes()).hexdigest() != v["md5_khung"]:
+            sys.exit(f"CHẶN: khung nguồn của {t} ({v['tu_khung']}) đã đổi sau khi tạo cú toàn thân → tạo lại cú toàn thân.")
+
 def lam_nen(d, kh, tam, nhap):
+    cong_toan_than(d, kh)
     doan_tep = []
     crf = "20" if nhap else "12"
     if kh.get("mo_dau"):
         md = kh["mo_dau"]; p = khung_mo_dau(d, md, tam); o = tam / "d00.mp4"
         chay(["ffmpeg", "-y", "-v", "error", "-loop", "1", "-t", str(md.get("dai", 0.9)), "-i", str(p),
               "-f", "lavfi", "-t", str(md.get("dai", 0.9)), "-i", "anullsrc=r=48000:cl=stereo",
-              "-vf", f"fps={FPS},format=yuv420p", "-c:v", "libx264", "-crf", crf, "-preset", "fast",
+              "-vf", f"fps={FPS},format=yuv420p", *chon_ma_hoa(crf, yeu=bool(LUONG)),
               "-c:a", "pcm_s16le", "-shortest", str(o.with_suffix(".mov"))])
         doan_tep.append(o.with_suffix(".mov"))
     # cân độ to: mỗi clip nguồn đưa về cùng mức −16 LUFS trước khi cắt (Muse mỗi clip to nhỏ khác nhau tới 6 dB)
@@ -80,21 +104,27 @@ def lam_nen(d, kh, tam, nhap):
             vf += f"scale={W}:{H}:flags=lanczos,"
         vf += f"unsharp=5:5:0.6,fps={FPS},format=yuv420p"
         giu = float(dn.get("giu", 0))   # giữ khung cuối của CHÍNH cú này (cùng độ phóng) — không dùng ảnh khác, tránh nhảy hình
-        if giu > 0:
+        if giu > 0:   # sửa lỗi cũ (fa dùng trước khi gán) — tiếng đệm lặng phần giữ khung
             vf += f",tpad=stop_mode=clone:stop_duration={giu:.3f}"
-            fa = fa.replace(f"apad=whole_dur={dai:.3f},atrim=0:{dai:.3f}", f"apad=whole_dur={dai + giu:.3f},atrim=0:{dai + giu:.3f}")
             dai = round((dai + giu) * FPS) / FPS
-        fa = f"volume={loi_to[dn['tep']]:.2f}dB,aresample=48000,afade=t=in:d=0.02,afade=t=out:st={max(0, dai - 0.03):.3f}:d=0.03,apad=whole_dur={dai:.3f},atrim=0:{dai:.3f}"
+        fa = f"volume={loi_to[dn['tep']]:.2f}dB,aresample=48000,afade=t=in:d=0.02,afade=t=out:st={max(0, dai - giu - 0.03):.3f}:d=0.03,apad=whole_dur={dai:.3f},atrim=0:{dai:.3f}"
         o = tam / f"d{i:02d}.mp4"
         if dn.get("anh_phu"):   # phủ hình bằng ảnh (ảnh chủ khu gửi / bối cảnh), tiếng vẫn của clip: đẩy chậm kiểu Ken Burns
             nfr = round(dai * FPS)
             chay(["ffmpeg", "-y", "-v", "error", "-loop", "1", "-i", str(d / dn["anh_phu"]), "-ss", f"{dn['tu']:.3f}", "-t", f"{dai:.3f}", "-i", str(src),
                   "-filter_complex", f"[0:v]scale={W*2}:{H*2},zoompan=z='1.02+0.09*on/{nfr}':x='iw/2-(iw/zoom/2)+12*sin(on/9)':y='ih/2-(ih/zoom/2)':d={nfr}:s={W}x{H}:fps={FPS},format=yuv420p[v];[1:a]{fa}[a]",
-                  "-map", "[v]", "-map", "[a]", "-ac", "2", "-c:v", "libx264", "-crf", crf, "-preset", "fast",
+                  "-map", "[v]", "-map", "[a]", "-ac", "2", *chon_ma_hoa(crf, yeu=bool(LUONG)),
+                  "-c:a", "pcm_s16le", "-frames:v", str(nfr), "-t", f"{dai:.4f}", str(o.with_suffix(".mov"))])
+            doan_tep.append(o.with_suffix(".mov")); continue
+        if dn.get("video_phu"):   # phủ hình bằng CLIP cảnh rộng không người (B-roll), tiếng vẫn của clip nói
+            nfr = round(dai * FPS); vp = d / dn["video_phu"]; bd = float(dn.get("video_phu_tu", 0))
+            chay(["ffmpeg", "-y", "-v", "error", "-ss", f"{bd:.3f}", "-i", str(vp), "-ss", f"{dn['tu']:.3f}", "-t", f"{dai:.3f}", "-i", str(src),
+                  "-filter_complex", f"[0:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS},setsar=1,tpad=stop_mode=clone:stop_duration={dai:.3f},format=yuv420p[v];[1:a]{fa}[a]",   # không lặp clip phụ (lặp = nhảy hình); thiếu thì giữ khung cuối — tốt nhất video_phu_tu + độ dài đoạn ≤ độ dài clip
+                  "-map", "[v]", "-map", "[a]", "-ac", "2", *chon_ma_hoa(crf, yeu=bool(LUONG)),
                   "-c:a", "pcm_s16le", "-frames:v", str(nfr), "-t", f"{dai:.4f}", str(o.with_suffix(".mov"))])
             doan_tep.append(o.with_suffix(".mov")); continue
         chay(["ffmpeg", "-y", "-v", "error", "-ss", f"{dn['tu']:.3f}", "-t", f"{dai - giu:.3f}", "-i", str(src),
-              "-vf", vf, "-af", fa, "-ac", "2", "-c:v", "libx264", "-crf", crf, "-preset", "fast",
+              "-vf", vf, "-af", fa, "-ac", "2", *chon_ma_hoa(crf, yeu=bool(LUONG)),
               "-c:a", "pcm_s16le", "-frames:v", str(round(dai * FPS)), "-t", f"{dai:.4f}", str(o.with_suffix(".mov"))])
         o = o.with_suffix(".mov")   # tiếng PCM: không lệch khung đệm AAC khi nối nhiều đoạn
         doan_tep.append(o)
@@ -103,8 +133,8 @@ def lam_nen(d, kh, tam, nhap):
     nen = d / "nen.mp4"
     td = float(kh.get("toc_do", 1.0))   # >1 nói nhanh hơn (giữ cao độ). Mẫu 4,6 chữ/giây; Muse thường 3,6–4,1
     loc = ["-vf", f"setpts=PTS/{td}", "-af", f"atempo={td}"] if abs(td - 1) > 1e-3 else []
-    chay(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(ds), *loc, "-c:v", "libx264", "-crf", crf,
-          "-preset", "fast", "-r", str(FPS), "-c:a", "aac", "-b:a", "192k", str(nen)])
+    chay(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(ds), *loc, *chon_ma_hoa(crf, yeu=bool(LUONG)),
+          "-r", str(FPS), "-c:a", "aac", "-b:a", "192k", str(nen)])
     print("→ nen.mp4", f"{do_dai(nen):.2f} giây")
     return nen
 
@@ -112,17 +142,61 @@ def lam_nen(d, kh, tam, nhap):
 def chuan(t):
     return re.sub(r"[^\wÀ-ỹ]", "", t.lower())
 
-def lam_phu_de(d, nen):
-    from faster_whisper import WhisperModel
+def _tieng_dB(p, H=320):
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(p), "-vn", "-ac", "1", "-ar", "16000", "-f", "s16le", "-"],
+                         capture_output=True, check=True).stdout
+    x = np.frombuffer(raw, np.int16).astype(np.float32)
+    n = max(1, len(x) // H); x = x[: n * H].reshape(n, H)
+    return 20 * np.log10(np.sqrt((x ** 2).mean(axis=1)) + 1)   # mỗi ô 20 ms
+
+def moc_tu_clip(d, kh, m):
+    """(Sửa GỐC phụ đề hiện sớm 0,2–0,7 s): nghe TỪNG CLIP GỐC (chưa tăng tốc, chưa nhạc),
+    chỉnh đầu chữ theo độ to của clip, rồi quy đổi sang giờ thành phẩm qua điểm cắt và toc_do.
+    Trả [(chữ, đầu, cuối)] theo giờ thành phẩm."""
+    td = float(kh.get("toc_do", 1.0))
+    N = round(float(kh["mo_dau"].get("dai", 0.9)) * FPS) if kh.get("mo_dau") else 0
+    nghe = {}
+    ra = []
+    for dn in kh["doan"]:
+        t = dn["tep"]
+        if t not in nghe:
+            seg, _ = m.transcribe(str(d / t), language="vi", word_timestamps=True, beam_size=5)
+            ws = [[chuan(x.word), x.start, x.end] for s in seg for x in s.words if chuan(x.word)]
+            for i in range(1, len(ws)): ws[i][1] = max(ws[i][1], ws[i - 1][2])
+            nghe[t] = (ws, _tieng_dB(d / t))
+        S = N / FPS; tu, den = dn["tu"], dn["den"]
+        ws, db = nghe[t]
+        for w, a, b in ws:
+            a, b = max(a, tu), min(b, den)   # kẹp vào ĐÚNG đoạn dùng rồi mới dò (chữ sát chỗ cắt)
+            if b - a < 0.06: continue   # chữ nằm ngoài đoạn (hoặc chỉ dính mép) — Whisper hay kéo chữ đầu từ 0,00 s nên KHÔNG xét điểm giữa chữ
+            # đầu chữ thật (đo trên clip thật): Whisper hay đặt chữ TRƯỚC tiếng (kết thúc chữ = lúc tiếng lên) hoặc dính đuôi chữ trước.
+            # → dò trong [a, b + 0,3]: lấy đỉnh, tìm quãng lặng cuối cùng (< đỉnh − 22 dB) trước đỉnh, đầu chữ = ô đầu tiên ≥ đỉnh − 10 dB sau quãng đó.
+            i0, i1 = int(a / 0.02), min(len(db), max(int(a / 0.02) + 2, int(min(b + 0.3, den) / 0.02)))
+            o = db[i0:i1]
+            if len(o):
+                j = int(np.argmax(o)); pk = o[j]
+                if pk < np.percentile(db, 60) - 3: continue   # phần dính trong đoạn chỉ là lặng/đuôi chữ
+                lang = np.where(o[:j] < pk - 22)[0]
+                bd = int(lang[-1]) + 1 if len(lang) else 0
+                k = bd + int(np.argmax(o[bd:j + 1] >= pk - 10))
+                a = min(b - 0.04, i0 * 0.02 + k * 0.02) if i0 * 0.02 + k * 0.02 < b else i0 * 0.02 + k * 0.02
+            ra.append((w, (S + a - tu) / td, (S + b - tu) / td))
+        N += so_khung_doan(dn)
+    return ra
+
+def lam_phu_de(d, nen, kh=None):
     lj = doc_json(d / "loi.json")
     tu_khoa = {chuan(k) for c in lj["canh"] for k in c.get("tu_khoa", [])}
     hien = [t for c in lj["canh"] for t in c["loi"].split()]
     goc = [chuan(t) for t in hien]
-    ten = XUONG.get("whisper_model")  # không đặt: có GPU CUDA thì large-v3, không thì small
-    try: m = WhisperModel(ten or "large-v3", device="cuda", compute_type="float16")
-    except Exception: m = WhisperModel(ten or "small", device="cpu", compute_type="int8")
-    seg, _ = m.transcribe(str(nen), language="vi", word_timestamps=True, beam_size=5)
-    w = [(chuan(x.word), x.start, x.end) for s in seg for x in s.words if chuan(x.word)]
+    m = mo_hinh_whisper()
+    w = None
+    if kh is not None:   # mốc chữ lấy từ từng clip gốc (phụ đề không hiện sớm)
+        try: w = moc_tu_clip(d, kh, m)
+        except Exception as e: print("  (không lấy được mốc từ clip gốc, dùng cách cũ:", e, ")"); w = None
+    if w is None:
+        seg, _ = m.transcribe(str(nen), language="vi", word_timestamps=True, beam_size=5)
+        w = [(chuan(x.word), x.start, x.end) for s in seg for x in s.words if chuan(x.word)]
     sm = difflib.SequenceMatcher(a=goc, b=[t for t, _, _ in w], autojunk=False)
     moc = [None] * len(goc)
     for op, i1, i2, j1, j2 in sm.get_opcodes():
@@ -224,8 +298,8 @@ def anh_o_goc(p, nhan):
     b = b.filter(ImageFilter.GaussianBlur(5)); b.alpha_composite(im, (8, 8)); return b
 
 def the_ket(dong1, dong2):
-    f1, f2 = f("BeVietnamPro-Black.ttf", 40), f("BeVietnamPro-Bold.ttf", 32)
-    w = max(f1.getbbox(dong1)[2], f2.getbbox(dong2)[2]) + 70; h = 150
+    f1, f2 = f("BeVietnamPro-Black.ttf", 40), f("BeVietnamPro-Bold.ttf", 40)
+    w = max(f1.getbbox(dong1)[2], f2.getbbox(dong2)[2]) + 70; h = 160
     im = Image.new("RGBA", (w + 20, h + 50), (0, 0, 0, 0)); dr = ImageDraw.Draw(im)
     dr.rounded_rectangle([10, 14, w + 10, h + 14], radius=26, fill=(0, 0, 0, 90))
     dr.rounded_rectangle([10, 10, w + 10, h + 10], radius=26, fill=XANH + (255,))
@@ -241,52 +315,116 @@ def tim_giay(pd, cum_chu):
         if [x for x, _ in phang[i:i + len(muc)]] == muc: return phang[i][1]
     return None
 
+def so_khung_doan(dn):
+    """Số khung của một đoạn trong nen.mp4 TRƯỚC khi đổi tốc độ (đúng như lam_nen cắt: -frames:v)."""
+    dai = round((dn["den"] - dn["tu"]) * FPS) / FPS
+    giu = float(dn.get("giu", 0))
+    if giu > 0: dai = round((dai + giu) * FPS) / FPS
+    return round(dai * FPS)
+
+def moc_cat(kh, nen=None):
+    """mọi điểm cắt THẤY ĐƯỢC trên hình, làm tròn theo khung của bản ra.
+    Điểm cắt = hết mở đầu, đổi khối (đổi tệp clip), đổi cỡ phóng trong cùng khối, bật/tắt/đổi ảnh hay clip phủ.
+    Trả [(giây_cắt, giây_khung_đầu, loại)] — cả hai = giờ khung ĐẦU TIÊN của cú mới ở bản ra (tròn khung).
+    Tính từ số khung từng đoạn (tốc độ td), rồi nếu có nen.mp4 thì khớp với cắt THẬT dò trên hình."""
+    td = float(kh.get("toc_do", 1.0)); N = 0; ds = []; truoc = None
+    md = kh.get("mo_dau")
+    if md:
+        N = round(float(md.get("dai", 0.9)) * FPS); ds.append((N, "mở đầu"))
+    for dn in kh["doan"]:
+        z0 = float(dn.get("zoom", 1.0)); z1 = float(dn.get("zoom_cuoi", z0))
+        phu = (dn.get("anh_phu"), dn.get("video_phu"))
+        if truoc is not None:
+            tep0, z_het, phu0 = truoc
+            if dn["tep"] != tep0: ds.append((N, "khối"))
+            elif phu != phu0 or any(phu): ds.append((N, "phủ"))
+            elif abs(z0 - z_het) > 1e-3: ds.append((N, "đổi cỡ"))
+        truoc = (dn["tep"], z1, phu)
+        N += so_khung_doan(dn)
+    ks = [(math.ceil((n - 0.5) / td - 1e-9), loai) for n, loai in ds]   # khung đầu cú mới theo tính toán
+    if nen is not None and Path(nen).exists():
+        # Đo thực tế: cắt thật trên nen.mp4 trễ hơn tính toán 2–3 khung (concat + đổi tốc độ + -r làm dôi khung)
+        # → dò cắt thật bằng độ đổi hình giữa 2 khung liền, khớp mỗi mốc với khung đổi mạnh nhất trong [k−3, k+8].
+        r = subprocess.run(["ffmpeg", "-v", "error", "-i", str(nen), "-vf", "scale=90:160,format=gray", "-f", "rawvideo", "-"],
+                           capture_output=True)
+        f = np.frombuffer(r.stdout, np.uint8)
+        if f.size >= 2 * 90 * 160:
+            f = f[: f.size // (90 * 160) * 90 * 160].reshape(-1, 160, 90).astype(np.float32)
+            dif = np.abs(np.diff(f, axis=0)).mean(axis=(1, 2))   # dif[i]: khung i+1 so khung i
+            nguong = max(6.0, 4 * float(np.median(dif)))
+            khop = []
+            for k, loai in ks:
+                a, b = max(1, k - 3), min(len(dif), k + 8)
+                if b > a:
+                    j = a + int(np.argmax(dif[a - 1:b - 1]))
+                    if dif[j - 1] > nguong: k = j
+                khop.append((k, loai))
+            ks = khop
+    return [(k / FPS, k / FPS, loai) for k, loai in ks]
+
+def doi_sau_cat(tu, moc, truoc=0.45, ten=""):
+    """Chữ (phụ đề/thẻ) bắt đầu trong 0,2 s TRƯỚC điểm cắt (tới khung đầu cú mới) → dời ra khung thứ 2 của cú mới,
+    để không lóe 1–5 khung ở cú cũ rồi nhảy sang cú mới."""
+    for that, k0, _ in moc:
+        an_toan = k0 + 1 / FPS   # khung thứ 2 của cú mới (chừa 1 khung sai số làm tròn)
+        if that - truoc < tu < an_toan - 1e-6:
+            return round(an_toan - 0.0005, 4), True
+    return tu, False
+
 def lop_chu(d, kh, nen):
     pd = doc_json(d / "phu-de.json"); dai = do_dai(nen); lop = []   # (tu, den, anh RGBA, x, y)
     md = kh.get("mo_dau", {}); t0 = md.get("dai", 0) if md else 0
     if md:
-        im = o_bo(md.get("nhan", "Ảnh chủ khu gửi"), VANG, (20, 20, 20), 40, hoa=False)
+        im = o_bo(md.get("nhan", "Ảnh thật tại khu"), VANG, (20, 20, 20), 40, hoa=False)
         lop.append((0, t0, im, (W - im.width) // 2, 150))
-    moc_k0, tt, truoc = [], t0, None
-    for dn in kh["doan"]:
-        if dn["tep"] != truoc or dn.get("anh_phu"): moc_k0.append(tt)
-        truoc = dn["tep"] if not dn.get("anh_phu") else None
-        tt += round((dn["den"] - dn["tu"]) * FPS) / FPS / float(kh.get("toc_do", 1.0))
-    for c in pd:   # phụ đề không tràn sang cảnh/ảnh sau
-        c = dict(c); c["den"] = min([c["den"]] + [m for m in moc_k0 if c["tu"] + 0.2 < m])
+    moc = moc_cat(kh, nen)   # mốc cắt tròn khung, khớp cắt thật trên nen.mp4 (khối, đổi cỡ, phủ) — thay sua-pd.py riêng
+    moc_k0 = [k0 for _, k0, loai in moc if loai in ("khối", "phủ", "mở đầu")]
+    so_doi = 0
+    for c in pd:   # phụ đề không lóe trước điểm cắt, không tràn sang cảnh/ảnh sau
+        c = dict(c); c["tu"], doi = doi_sau_cat(c["tu"], moc); so_doi += doi
+        c["den"] = min([c["den"]] + [m for m in moc_k0 if c["tu"] + 0.2 < m])
         im = anh_phu_de(c["chu"], c["vang"]); im.info['khong_mo'] = True; lop.append((c["tu"], c["den"], im, (W - im.width) // 2, int(H * 0.775) - im.height // 2))
     y_the = int(H * 0.705) - 60
     if kh.get("nhan_kol"):
         im = o_bo(kh["nhan_kol"], XANH, (255, 255, 255), 36, hoa=False)
         lop.append((t0, t0 + 1.7, im, (W - im.width) // 2, y_the))
-    moc_khoi, tt, truoc = [], t0, None   # mốc bắt đầu từng khối cảnh (theo tốc độ)
-    for dn in kh["doan"]:
-        if dn["tep"] != truoc: moc_khoi.append(tt)
-        truoc = dn["tep"]; tt += round((dn["den"] - dn["tu"]) * FPS) / FPS / float(kh.get("toc_do", 1.0))
+    moc_khoi = [t0] + [k0 for _, k0, loai in moc if loai == "khối"]   # mốc bắt đầu từng khối cảnh (tròn khung, theo tốc độ)
     ds_the = kh.get("the")
     if ds_the is None and (d / "loi.json").exists():   # mặc định lấy thẻ từ loi.json
         ds_the = [c[k] for c in doc_json(d / "loi.json")["canh"] for k in ("the", "the2") if c.get(k)]
     for th in ds_the or []:
         g = th.get("tu") if "tu" in th else tim_giay(pd, th["khi_noi"])
         if g is None: print("  ! không tìm thấy chỗ nói:", th.get("khi_noi")); continue
+        g, doi = doi_sau_cat(g, moc); so_doi += doi   # thẻ cũng không lóe trước điểm cắt
         nen_m, chu_m = MAU[th.get("mau", "vang")]
         im = o_bo(th["chu"], nen_m, chu_m, 54, nghieng=th.get("nghieng", 3), dem=(30, 16))
         het = min([g + th.get("dai", 1.5)] + [m - 0.04 for m in moc_khoi if m > g + 0.3])
         lop.append((g, het, im, (W - im.width) // 2, y_the - 10))
+    print(f"  mốc cắt (tròn khung): {len(moc)} — dời {so_doi} phụ đề/thẻ ra sau điểm cắt")
     # ô ảnh góc ở đầu mỗi khối có "o_anh"
+    def sat_cat(x):   # mốc đầu/cuối đoạn → đúng khung cắt thật gần nhất (≤ 0,2 s), nhãn hiện/tắt CÙNG cú hình
+        gan = min((k0 for _, k0, _ in moc), key=lambda k: abs(k - x), default=None)
+        return gan if gan is not None and abs(gan - x) <= 0.2 else x
     t = t0
     for dn in kh["doan"]:
+        dd = (dn["den"] - dn["tu"]) / float(kh.get("toc_do", 1.0)); a_, b_ = sat_cat(t), sat_cat(t + dd)
+        if dn.get("video_phu") and dn.get("nhan_phu", True):   # clip cảnh rộng AI → nhãn nhỏ "Cảnh minh họa AI"
+            im = o_bo(kh.get("nhan_video_phu", "Cảnh minh họa AI"), (0, 0, 0), (255, 255, 255), 30, hoa=False)
+            lop.append((a_, b_, im, W - im.width - 30, 150))
         if dn.get("anh_phu") and dn.get("nhan_phu", "boi-canh" in dn["anh_phu"]):   # phủ ảnh bối cảnh: nhãn vàng như mở đầu
-            im = o_bo(kh.get("nhan_o_anh", "Ảnh chủ khu gửi"), VANG, (20, 20, 20), 40, hoa=False)
-            lop.append((t, t + (dn["den"] - dn["tu"]) / float(kh.get("toc_do", 1.0)), im, (W - im.width) // 2, 150))
+            im = o_bo(kh.get("nhan_o_anh", "Ảnh thật tại khu"), VANG, (20, 20, 20), 40, hoa=False)
+            lop.append((a_, b_, im, (W - im.width) // 2, 150))
         if dn.get("o_anh"):
-            im = anh_o_goc(d / dn["o_anh"], kh.get("nhan_o_anh", "Ảnh chủ khu gửi"))
+            im = anh_o_goc(d / dn["o_anh"], kh.get("nhan_o_anh", "Ảnh thật tại khu"))
             x = 22 if dn.get("goc", kh.get("goc_o_anh", "trai")) == "trai" else W - im.width - 22
-            lop.append((t, t + dn.get("dai_o_anh", 1.9), im, x, 112))
+            lop.append((a_, a_ + dn.get("dai_o_anh", 1.9), im, x, 112))
         t += round((dn["den"] - dn["tu"]) * FPS) / FPS / float(kh.get("toc_do", 1.0))
     if kh.get("nhan_ai"):
         im = o_bo(kh["nhan_ai"], (12, 12, 12), (255, 255, 255), 26, hoa=False, dem=(16, 9))
         lop.append((0, dai + 1, im, 18, 26))
+    if kh.get("nhan_minh_hoa"):   # bắt buộc: "Cảnh minh họa AI" suốt video, góc trên phải
+        im = o_bo(kh["nhan_minh_hoa"], (12, 12, 12), (255, 255, 255), 26, hoa=False, dem=(16, 9))
+        lop.append((0, dai + 1, im, W - im.width - 18, 26))
     if kh.get("the_ket"):
         tk = kh["the_ket"]; im = the_ket(tk["dong1"], tk["dong2"])
         lop.append((dai - tk.get("dai", 2.2), dai + 1, im, (W - im.width) // 2, int(H * 0.735) - im.height))
@@ -304,7 +442,7 @@ def tron_tieng(d, kh, nen, tam):
         chay(["ffmpeg", "-y", "-v", "error", "-i", str(nen), "-vn", "-ar", "48000", str(tho)])
     r = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(tho), "-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True, encoding="utf-8", errors="replace")
     m = re.findall(r"I:\s+(-?[\d.]+) LUFS", r.stderr); bu = (-14.0 - float(m[-1])) if m else 0.0
-    chay(["ffmpeg", "-y", "-v", "error", "-i", str(tho), "-af", f"volume={bu:.2f}dB,alimiter=limit=0.89:level=false", "-ar", "48000", str(ra)])
+    chay(["ffmpeg", "-y", "-v", "error", "-i", str(tho), "-af", f"volume={bu:.2f}dB,alimiter=limit=0.84:level=false", "-ar", "48000", str(ra)])
     return ra
 
 def ghep(d, kh, nen, tam, nhap):
@@ -314,8 +452,8 @@ def ghep(d, kh, nen, tam, nhap):
     if nhap: ra = ra.with_name(ra.stem + "-nhap.mp4")
     vao = subprocess.Popen(["ffmpeg", "-v", "error", "-i", str(nen), "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
     ra_p = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
-                             "-i", str(tieng), "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-crf", "24" if nhap else "17",
-                             "-preset", "veryfast" if nhap else "medium", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k",
+                             "-i", str(tieng), "-map", "0:v", "-map", "1:a", *chon_ma_hoa("24" if nhap else "17", nhanh=nhap, yeu=bool(LUONG)),
+                             "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k",
                              "-movflags", "+faststart", "-shortest", str(ra)], stdin=subprocess.PIPE)
     n, kich = 0, W * H * 3
     while True:
@@ -336,10 +474,23 @@ def ghep(d, kh, nen, tam, nhap):
 if __name__ == "__main__":
     a = argparse.ArgumentParser(); a.add_argument("thu_muc"); a.add_argument("--ke-hoach", default="ke-hoach.json")
     a.add_argument("--chi-nen", action="store_true"); a.add_argument("--chi-chu", action="store_true"); a.add_argument("--nhap", action="store_true")
+    a.add_argument("--may-yeu", action="store_true", help="máy 8 GB / không card rời: 2 luồng, mã hóa nhanh")
     x = a.parse_args(); d = Path(x.thu_muc).resolve(); kh = doc_json(d / x.ke_hoach)
-    TAM.mkdir(parents=True, exist_ok=True); tam = Path(tempfile.mkdtemp(prefix="dung-", dir=TAM))
+    if x.may_yeu: PRESET = "veryfast"; LUONG = ["-threads", "2"]
+    goc_tam = TAM or (d / "_tam"); goc_tam.mkdir(parents=True, exist_ok=True); tam = Path(tempfile.mkdtemp(prefix="dung-", dir=goc_tam))
     if not x.chi_chu:
-        nen = lam_nen(d, kh, tam, x.nhap); lam_phu_de(d, nen)
+        nen = lam_nen(d, kh, tam, x.nhap); lam_phu_de(d, nen, kh)
     nen = d / "nen.mp4"
     if not x.chi_nen:
         ghep(d, kh, nen, tam, x.nhap)
+    shutil.rmtree(tam, ignore_errors=True)   # chỉ xóa thư mục tạm của chính lần dựng này
+    if not x.chi_nen:
+        # MÁY TỰ SOI sau dựng — chặn lỗi lặp TRƯỚC khi gọi người chấm. Bắt buộc, không có cờ bỏ qua.
+        ra = d / kh.get("ra", "thanh-pham.mp4")
+        if x.nhap: ra = ra.with_name(ra.stem + "-nhap.mp4")
+        r = subprocess.run([sys.executable, "-X", "utf8", str(Path(__file__).resolve().parent / "tu_soat_review.py"), str(d),
+                            "--ke-hoach", x.ke_hoach, "--video", ra.name])
+        if r.returncode != 0:
+            print("\n⛔ MÁY TỰ SOI CÒN LỖI CHẶN → CHƯA ĐƯỢC GỌI NGƯỜI CHẤM. Sửa ke-hoach rồi dựng lại (--chi-chu nếu chỉ sửa chữ/tiếng).")
+            sys.exit(1)
+        print("✔ Máy tự soi qua — được gọi người chấm (agent nd-soi-mat-kol, -soi-loi, -cham-so-mau).")

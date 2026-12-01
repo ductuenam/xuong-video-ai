@@ -5,6 +5,8 @@ description: "Làm video dọc 9:16 khoảng 28 giây, một KOL AI riêng của
 
 # KOL AI bán quần áo giọng livestream (chạy trên Muse)
 
+> **Tham chiếu phong cách & concept (`assets/mau/to-khung-mau.jpg` + `references/doi-chieu-VM0005.md`):** Mở tờ lưới ảnh mẫu đi kèm để học tinh thần bố cục, độ thoáng chữ, ánh sáng và nhịp dựng; **linh hoạt điều chỉnh theo nội dung và tư liệu thật của người dùng, không rập khuôn máy móc 100%**.
+
 Cách làm này đã cho ra 5 video mẫu được chủ kênh duyệt ngày 20/11/2026 (đầm nhung, váy len, áo dạ, set cardigan, áo phao). Mỗi video khoảng 28 giây; 5 video từ chọn hàng tới lưu kho khoảng 75 phút khi chạy 2 video song song.
 
 **Bốn điều cốt lõi, đừng đổi khi chưa thử:**

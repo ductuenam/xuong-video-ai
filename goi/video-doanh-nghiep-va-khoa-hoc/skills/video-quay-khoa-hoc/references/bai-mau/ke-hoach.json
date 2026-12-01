@@ -1,0 +1,17 @@
+{
+ "muc_tieu": "Sau bài, người học tự viết được yêu cầu đủ 5 phần (vai trò, bối cảnh, việc cần làm, định dạng, ví dụ) và bắt Claude tự kiểm trước khi chốt.",
+ "y": [
+  {"loai": "vi-sao", "noi_dung": "Cùng một việc, giao một câu ngắn thì Claude trả lời chung chung, phải hỏi lại", "buoc": ["b1", "b2", "b3"]},
+  {"loai": "nguon", "noi_dung": "Hướng dẫn chính thức của Anthropic: coi Claude như nhân viên mới, cần bối cảnh", "buoc": ["b4"]},
+  {"loai": "kien-thuc", "noi_dung": "Công thức 5 phần, mỗi phần một ví dụ cụ thể", "buoc": ["c0", "c1", "c2", "c3", "c4", "c5"]},
+  {"loai": "lam-that", "noi_dung": "Dán yêu cầu đủ 5 phần vào chat mới và gửi", "buoc": ["d1", "d2", "b8"]},
+  {"loai": "ket-qua", "noi_dung": "Bài viết đúng sản phẩm, đúng khách, đúng định dạng (đọc được trên màn)", "buoc": ["b9"]},
+  {"loai": "truoc-sau", "noi_dung": "So câu trả lời khi giao một câu ngắn với khi giao đủ 5 phần", "buoc": ["b3", "b9"]},
+  {"loai": "lam-that", "noi_dung": "Bắt Claude tự kiểm theo từng yêu cầu rồi tự sửa", "buoc": ["b10", "b11"]},
+  {"loai": "vi-du-khac", "noi_dung": "Áp dụng cho việc văn phòng: thư xin lỗi giao hàng trễ", "buoc": ["e1", "e2", "e3"]},
+  {"loai": "lam-that", "noi_dung": "Góp ý cụ thể để Claude sửa", "buoc": ["f1", "f2"]},
+  {"loai": "loi-hay-gap", "noi_dung": "4 lỗi hay gặp khi giao việc", "buoc": ["g0", "g1", "g2", "g3", "g4"]},
+  {"loai": "luu-y", "noi_dung": "Khung 5 phần và câu tự kiểm để chép về dùng", "buoc": ["h1", "h2", "b12"]}
+ ],
+ "che": []
+}

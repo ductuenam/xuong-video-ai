@@ -19,7 +19,7 @@ thoi gian tung doan hinh tren thanh pham de soat.
 import argparse
 import json
 import subprocess
-from chung import cau_hinh_xuong
+from chung import cau_hinh_xuong, chon_ma_hoa
 
 cau_hinh_xuong()  # thêm ffmpeg/node của xưởng vào PATH
 import sys
@@ -60,10 +60,11 @@ def main():
     print("Mốc hình trên thành phẩm:")
     for k, d in enumerate(hinh):
         f, a, b = d[:3]
-        z = float(d[3]) if len(d) > 3 else 1.0
+        z = float(d[3]) if len(d) > 3 and d[3] else 1.0
+        loc_rieng = (f"{d[4]}," if len(d) > 4 and d[4] else "")
         phong = (f"crop=iw/{z}:ih/{z}:(iw-iw/{z})/2:(ih-ih/{z})*0.29," if z > 1 else "")
         loc.append(
-            f"[{idx[f]}:v]trim={a}:{b},setpts=PTS-STARTPTS,{phong}"
+            f"[{idx[f]}:v]trim={a}:{b},setpts=PTS-STARTPTS,{phong}{loc_rieng}"
             "scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920,setsar=1,"
             f"fps={args.fps}[v{k}]"
         )
@@ -89,7 +90,7 @@ def main():
         loc.append("[an]anull[a]")
     lenh += [
         "-filter_complex", ";".join(loc), "-map", "[v]", "-map", "[a]",
-        "-c:v", "libx264", "-crf", "18", "-preset", "medium", "-pix_fmt", "yuv420p",
+        *chon_ma_hoa(18, loc=True), "-pix_fmt", "yuv420p",
         "-c:a", "aac", "-b:a", "192k", "-ar", "44100", "-shortest", "-movflags", "+faststart", args.ra,
     ]
     subprocess.run(lenh, check=True)

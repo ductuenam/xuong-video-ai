@@ -1,0 +1,30 @@
+{
+ "nhanDien": "<(tùy chọn) thư mục thương hiệu: intro.mp4, outro.mp4, thanh-ten.mov, dau-ban-quyen.png; không có thì để trống>",
+ "taiNguyen": "<(tùy chọn) thư mục có nhac/<tên>.mp3 (nhạc có giấy phép bạn tự tải) và am-ui/bam.mp3>",
+ "thuongHieu": "<tên thương hiệu / học viện của bạn, in ở màn tên bài; để trống nếu không>",
+ "dauChu": "<chữ dấu bản quyền chạy quanh khung, vd TEN-KENH - 09xx.xxx.xxx; để trống nếu không>",
+ "engineNodeModules": "<~/.video-khoa-hoc/engine/node_modules (kiem_may.py --cai-remotion tự cài)>",
+ "giong": {
+  "nguon": "tu-dong",
+  "edgeGiong": "vi-VN-HoaiMyNeural",
+  "toc": "+9%"
+ },
+ "manQuay": {
+  "x": 0,
+  "y": 0,
+  "w": 1920,
+  "h": 1080,
+  "ddagrab": 0
+ },
+ "hoSoTrinhDuyet": "<~/.video-khoa-hoc/ho-so-quay>",
+ "thuMucKhoaHoc": "<thư mục chứa các khóa học của bạn>",
+ "dau": {
+  "rong": 380,
+  "mo": 0.4,
+  "cheo": 90
+ },
+ "nhacMacDinh": "",
+ "ngonNgu": "en-US",
+ "tiLe": 1.5,
+ "nguonSkill": ""
+}

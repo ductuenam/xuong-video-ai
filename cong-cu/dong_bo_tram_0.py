@@ -135,6 +135,7 @@ def tap_tep_nguon_skill(src_skill: Path, ten_skill: str, bk: dict) -> dict[str, 
 
 def dong_bo(tram_0: Path, ghi: bool = False) -> int:
     bk = doc_ban_ke()
+    tong_so_skill = sum(len(v) for v in bk["goi"].values())
     home_skills = tram_0 / "home" / "skills"
     thieu = []
     for ma_goi, ds_skill in bk["goi"].items():
@@ -142,7 +143,7 @@ def dong_bo(tram_0: Path, ghi: bool = False) -> int:
             if not (home_skills / s / "SKILL.md").is_file():
                 thieu.append(f"{ma_goi}/{s} (thiếu {home_skills / s / 'SKILL.md'})")
     if thieu:
-        print("DỪNG: Chưa đủ 13 skill trong home/skills/ của Trạm số 0:")
+        print(f"DỪNG: Chưa đủ {tong_so_skill} skill trong home/skills/ của Trạm số 0:")
         for t in thieu:
             print(f"  - {t}")
         return 1
@@ -206,7 +207,7 @@ def dong_bo(tram_0: Path, ghi: bool = False) -> int:
                     if f_cu.name not in subagents_goi:
                         f_cu.unlink()
 
-    print(f"Tổng hợp 13 skill: +{tong_moi} mới, ~{tong_sua} đổi, -{tong_xoa} xóa, ={tong_giu} giữ nguyên.")
+    print(f"Tổng hợp {tong_so_skill} skill: +{tong_moi} mới, ~{tong_sua} đổi, -{tong_xoa} xóa, ={tong_giu} giữ nguyên.")
     if ghi:
         return kiem_ro_ri(REPO)
     return 0
@@ -217,6 +218,7 @@ def _mau_kiem_ro_ri():
     p_dtn = r"(?i)[a-z]:[\\/]+" + "duc" + "tuenam"
     p_gd = r"(?i)[a-z]:[\\/]+" + "my" + r"\s+" + "drive"
     p_zv = "ZAIOS" + "_VAULT"
+    p_ab = r"(?i)\ban[\s_-]*" + "bình\\s+ai\\b|" + "anthony" + "8689"
     p_r2_gan = "R2_SECRET" + r"_ACCESS_KEY\s*[:=]\s*['\"]?[A-Za-z0-9_/+=]{12,}"
     p_r2_ten = "R2_SECRET" + "_ACCESS_KEY"
     p_akia = "AK" + r"IA[0-9A-Z]{16}"
@@ -228,6 +230,7 @@ def _mau_kiem_ro_ri():
         ("duong-dan-ca-nhan-tram-0", re.compile(p_dtn), set()),
         ("duong-dan-google-drive-ca-nhan", re.compile(p_gd), set()),
         ("bien-ket-noi-bo-zaios-vault", re.compile(p_zv), set()),
+        ("thuong-hieu-cong-tac-vien-ngoai", re.compile(p_ab), set()),
         ("gan-khoa-bi-mat-r2", re.compile(p_r2_gan), set()),
         ("nhac-ten-khoa-r2-ngoai-cong-cu", re.compile(p_r2_ten), {"cong-cu/tai_len_r2.py"}),
         ("khoa-aws-akia", re.compile(p_akia), set()),

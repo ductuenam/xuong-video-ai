@@ -114,15 +114,20 @@ def dong_goi(v):
 sua_pb(phien_ban_tai_nguyen='v0', phien_ban='0.9.0', goi_nganh={}, co_gi_moi={'0.9.1': 'Dòng thử có gì mới của bản 0.9.1.'})
 dong_goi('v1')
 
-# ================= T0 Chuẩn hóa cấu trúc 13 skill (SOP-03) & Cổng Zero-Leakage
+# ================= T0 Chuẩn hóa cấu trúc skill (SOP-03) & Cổng Zero-Leakage
 CHO_PHEP_SKILL = {'SKILL.md', 'scripts', 'references', 'assets'}
+bk_dong_bo = json.loads((KHO / 'cong-cu' / 'ban_ke_dong_bo.json').read_text(encoding='utf-8'))
+SO_SKILL_CHUAN = sum(len(v) for v in bk_dong_bo['goi'].values())
 ds_skill_kho = sorted((KHO / 'goi').glob('*/skills/*'))
-kiem(len(ds_skill_kho) == 13 and all({p.name for p in sk.iterdir()} <= CHO_PHEP_SKILL for sk in ds_skill_kho),
-     'T0 SOP-03: đủ 13 skill trong goi/*/skills/*/ chỉ chứa {SKILL.md, scripts, references, assets}')
+kiem(len(ds_skill_kho) == SO_SKILL_CHUAN and all({p.name for p in sk.iterdir()} <= CHO_PHEP_SKILL for sk in ds_skill_kho),
+     f'T0 SOP-03: đủ {SO_SKILL_CHUAN} skill trong goi/*/skills/*/ chỉ chứa {{SKILL.md, scripts, references, assets}}')
 r_rori = subprocess.run([sys.executable, '-X', 'utf8', str(KHO / 'cong-cu' / 'dong_bo_tram_0.py'), '--kiem-ro-ri'],
                         capture_output=True, text=True, encoding='utf-8')
 kiem(r_rori.returncode == 0 and 'KIỂM RÒ RỈ XANH' in r_rori.stdout,
      'T0 Zero-Leakage: dong_bo_tram_0.py --kiem-ro-ri đạt XANH')
+ds_skill_co_vm = [sk for sk in ds_skill_kho if (sk / 'references').is_dir() and list((sk / 'references').glob('doi-chieu-VM*.md'))]
+kiem(len(ds_skill_co_vm) >= 11 and all((sk / 'assets' / 'mau' / 'to-khung-mau.jpg').is_file() for sk in ds_skill_co_vm),
+     f'T0 Tờ lưới ảnh tham chiếu: đủ {len(ds_skill_co_vm)}/{len(ds_skill_co_vm)} skill có doi-chieu-VM*.md đều kèm assets/mau/to-khung-mau.jpg')
 
 # ---- nạp bộ cài, thay các bước nặng bằng bản giả
 sys.path.insert(0, str(R / 'cai'))
@@ -345,7 +350,7 @@ fm_home = (Z / 'home' / 'skills' / 'video-ngan-nguoi-noi' / 'SKILL.md').read_tex
 kiem(da_home_z == ten_13_skill
      and 'scope: "station-global"' in fm_home
      and (Z / 'home' / 'skills' / 'video-ngan-nguoi-noi' / 'assets' / 'engine' / 'package.json').is_file(),
-     'T14 ZAIOS Khách: chép đủ 13 skill vào home/skills/ (có metadata station-global + bảo toàn assets/)')
+     f'T14 ZAIOS Khách: chép đủ {SO_SKILL_CHUAN} skill vào home/skills/ (có metadata station-global + bảo toàn assets/)')
 
 # ================= T15 Gói mở rộng theo ngành (xem + tải theo yêu cầu + ghi nhớ goi_da_tai)
 if 'anh' in chon:
@@ -400,7 +405,7 @@ kiem(r_db.returncode == 0
      and dau_tram_0 in sk_xuat
      and 'scope: "station-global"' not in sk_xuat
      and not list((R / 'goi').rglob('skill-noi-bo-rieng')),
-     'T16 Xuất 1 chiều dong_bo_tram_0.py: xuất đúng 13 skill từ home/skills/, lọc sạch metadata nội bộ và chặn skill ngoài bản kê')
+     f'T16 Xuất 1 chiều dong_bo_tram_0.py: xuất đúng {SO_SKILL_CHUAN} skill từ home/skills/, lọc sạch metadata nội bộ và chặn skill ngoài bản kê')
 
 print('\nKẾT QUẢ:', 'ĐẠT HẾT' if ok else 'CÓ MỤC HỎNG')
 sys.exit(0 if ok else 1)

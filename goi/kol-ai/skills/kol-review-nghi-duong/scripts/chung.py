@@ -1,13 +1,17 @@
-"""Hàm dùng chung cho skill kol-review-nghi-duong."""
-import hashlib, json, os, subprocess, sys
+# -*- coding: utf-8 -*-
+"""Hàm dùng chung cho skill kol-review-nghi-duong (khu nghỉ dưỡng, resort, homestay & điểm du lịch, địa danh)."""
+import hashlib
+import json
+import os
+import site
+import subprocess
+import sys
 from pathlib import Path
 
-GOC = Path(__file__).resolve().parent.parent          # thư mục skill
+GOC = Path(__file__).resolve().parent.parent
 
 
 def cau_hinh_xuong():
-    """Đọc cấu hình xưởng: ưu tiên XUONG_VIDEO_JSON -> .claude/xuong-video.json -> .agents/xuong-video.json.
-    Thêm thư mục ffmpeg, node của xưởng vào đầu PATH của tiến trình này."""
     ung_vien = []
     if os.environ.get("XUONG_VIDEO_JSON"):
         ung_vien.append(Path(os.environ["XUONG_VIDEO_JSON"]))
@@ -25,11 +29,30 @@ def cau_hinh_xuong():
     return {}
 
 
+def _nap_dll_cuda():
+    if not hasattr(os, "add_dll_directory"):
+        return
+    try:
+        goc = site.getsitepackages() + [site.getusersitepackages()]
+    except Exception:
+        goc = []
+    for sp in goc:
+        for sub in ("cublas", "cudnn"):
+            d = Path(sp) / "nvidia" / sub / "bin"
+            if d.is_dir():
+                try:
+                    os.add_dll_directory(str(d))
+                except Exception:
+                    pass
+                if str(d) not in os.environ.get("PATH", ""):
+                    os.environ["PATH"] = str(d) + os.pathsep + os.environ.get("PATH", "")
+
+
 XUONG = cau_hinh_xuong()
+_nap_dll_cuda()
 
 
 def doc_cau_hinh():
-    """Đọc cấu hình riêng: KOL_NGHI_DUONG_CAU_HINH -> <XUONG>/cau-hinh/kol-review-nghi-duong.json -> GOC/cau-hinh.json -> GOC/assets/cau-hinh.mau.json."""
     mau_p = GOC / "assets" / "cau-hinh.mau.json"
     mau = json.loads(mau_p.read_text(encoding="utf-8")) if mau_p.is_file() else {}
     ung = [os.environ.get("KOL_NGHI_DUONG_CAU_HINH")]
@@ -43,27 +66,68 @@ def doc_cau_hinh():
 
 
 CFG = doc_cau_hinh()
-MO_HINH_MAT = GOC / "scripts" / "mo-hinh" / "face_detection_yunet_2023mar.onnx"
-TAM = Path(os.environ.get("ND_TAM") or CFG.get("thu_muc_tam") or "_tam-video/kol-nghi-duong")
+MO_HINH_MAT = GOC / "assets" / "models" / "face_detection_yunet_2023mar.onnx"
+MO_HINH_LM = GOC / "assets" / "models" / "face_landmarker.task"
+TAM = Path(os.environ["RV_TAM"]) if os.environ.get("RV_TAM") else (Path(os.environ["ND_TAM"]) if os.environ.get("ND_TAM") else None)
+WHISPER = os.environ.get("RV_WHISPER", "")
+
+
+def thu_muc_tam(d, ten):
+    p = (TAM / ten) if TAM else (Path(d) / "_tam" / ten)
+    p.mkdir(parents=True, exist_ok=True)
+    return p
+
+
+def duong_mat_chuan(d):
+    d = Path(d)
+    vj = doc_json(d / "video.json") if (d / "video.json").exists() else {}
+    if vj.get("kol_chuan"):
+        p = Path(vj["kol_chuan"])
+        return p if p.is_absolute() else d / p
+    ung = [d / "kol" / "mat-chuan.png", d.parent / "kol" / "mat-chuan.png"]
+    if XUONG.get("xuong"):
+        ung.append(Path(XUONG["xuong"]) / "cau-hinh" / "kol-review-nghi-duong" / "mat-chuan.png")
+    return next((q for q in ung if q.exists()), None)
+
+
+def mo_hinh_whisper():
+    from faster_whisper import WhisperModel
+    wm_xuong = XUONG.get("whisper_model") or ""
+    ten_uu = WHISPER or wm_xuong
+    if WHISPER:
+        try:
+            return WhisperModel(WHISPER, device="cuda", compute_type="float16")
+        except Exception:
+            return WhisperModel(WHISPER, device="cpu", compute_type="int8", cpu_threads=4)
+    try:
+        return WhisperModel(ten_uu or "large-v3", device="cuda", compute_type="float16")
+    except Exception:
+        cpu_m = "small" if (not ten_uu or ten_uu == "large-v3") else ten_uu
+        return WhisperModel(cpu_m, device="cpu", compute_type="int8", cpu_threads=4)
+
 
 def font(ten="BeVietnamPro-ExtraBold.ttf"):
-    """Tìm phông Be Vietnam Pro (cài cho người dùng) hoặc trong assets/fonts."""
-    cho = [GOC / "assets" / "fonts" / ten,
-           Path(os.environ.get("LOCALAPPDATA", "")) / "Microsoft/Windows/Fonts" / ten,
-           Path("C:/Windows/Fonts") / ten]
+    cho = [
+        GOC / "assets" / "fonts" / ten,
+        Path(os.environ.get("LOCALAPPDATA", "")) / "Microsoft/Windows/Fonts" / ten,
+        Path("C:/Windows/Fonts") / ten,
+    ]
     for p in cho:
         if p.exists():
             return str(p)
-    for p in [Path("C:/Windows/Fonts/arialbd.ttf")]:
+    for p in [Path("C:/Windows/Fonts/arialbd.ttf"), Path("/System/Library/Fonts/Supplemental/Arial Bold.ttf")]:
         if p.exists():
             return str(p)
-    sys.exit(f"Không thấy phông {ten}. Chép tệp phông vào {GOC/'assets'/'fonts'}")
+    sys.exit(f"Không thấy phông {ten}. Kiểm lại {GOC/'assets'/'fonts'}")
+
 
 def doc_json(p):
     return json.loads(Path(p).read_text(encoding="utf-8"))
 
+
 def ghi_json(p, d):
     Path(p).write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
+
 
 def md5(p):
     h = hashlib.md5()
@@ -72,19 +136,52 @@ def md5(p):
             h.update(k)
     return h.hexdigest()
 
+_CO_NVENC = None
+
+
+def co_nvenc() -> bool:
+    global _CO_NVENC
+    if _CO_NVENC is None:
+        if os.environ.get("MA_HOA_CPU") == "1":
+            _CO_NVENC = False
+        else:
+            try:
+                r = subprocess.run(
+                    ["ffmpeg", "-hide_banner", "-v", "error", "-f", "lavfi", "-i", "color=c=black:s=256x256:d=0.2",
+                     "-c:v", "h264_nvenc", "-f", "null", "-"],
+                    capture_output=True, timeout=20
+                )
+                _CO_NVENC = (r.returncode == 0)
+            except Exception:
+                _CO_NVENC = False
+    return _CO_NVENC
+
+
+def chon_ma_hoa(crf=18, loc=False, nhanh=False, yeu=False) -> list[str]:
+    crf_i = int(float(crf))
+    them = ["-filter_threads", "4"] if loc else []
+    if co_nvenc():
+        return ["-c:v", "h264_nvenc", "-preset", "p4" if nhanh else "p5", "-rc", "vbr", "-cq", str(crf_i + 1), "-b:v", "0"] + them
+    return ["-c:v", "libx264", "-preset", "veryfast", "-crf", str(crf_i), "-threads", "2" if yeu else "4"] + them
+
+
 def chay(lenh, **kw):
+    lenh = list(map(str, lenh))
+    if lenh and lenh[0] == "ffmpeg" and "-filter_threads" not in lenh:
+        lenh = ["ffmpeg", "-filter_threads", "4", "-filter_complex_threads", "4"] + lenh[1:]
     r = subprocess.run(lenh, capture_output=True, text=True, encoding="utf-8", errors="replace", **kw)
     if r.returncode != 0:
         sys.stderr.write(r.stderr[-3000:])
         raise SystemExit(f"Lệnh lỗi: {' '.join(map(str, lenh))[:300]}")
     return r
 
+
 def do_dai(p):
     r = chay(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(p)])
     return float(r.stdout.strip())
 
+
 def khung_tai(p, giay, rong=None):
-    """Lấy 1 khung ảnh (numpy BGR) ở giây `giay`."""
     import cv2, numpy as np
     vf = ["-vf", f"scale={rong}:-2"] if rong else []
     r = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{giay:.3f}", "-i", str(p), "-frames:v", "1",
@@ -93,26 +190,28 @@ def khung_tai(p, giay, rong=None):
         return None
     return cv2.imdecode(np.frombuffer(r.stdout, np.uint8), cv2.IMREAD_COLOR)
 
+
 _det = None
+
+
 def tim_mat(img):
-    """Trả (x,y,w,h) mặt lớn nhất hoặc None (YuNet)."""
     global _det
-    import cv2
+    import cv2, numpy as np
     h, w = img.shape[:2]
     if _det is None:
-        _det = cv2.FaceDetectorYN.create(str(MO_HINH_MAT), "", (w, h), 0.6)
+        _det = cv2.FaceDetectorYN.create("onnx", np.fromfile(str(MO_HINH_MAT), np.uint8), np.array([], np.uint8), (w, h), 0.6)
     _det.setInputSize((w, h))
     _, faces = _det.detect(img)
     if faces is None or len(faces) == 0:
         return None
-    f = max(faces, key=lambda f: float(f[14]))   # điểm tin cậy cao nhất (to nhất hay bắt nhầm cột gỗ)
+    f = max(faces, key=lambda f: float(f[14]))
     if float(f[14]) < 0.8:
         return None
     return tuple(int(v) for v in f[:4])
 
+
 def cat_mat(img, co=240, le=0.45):
-    """Cắt vuông quanh mặt (thêm lề cho tóc, cằm), đưa về co×co. None nếu không thấy mặt."""
-    import cv2
+    import cv2, numpy as np
     m = tim_mat(img)
     if m is None:
         return None
@@ -126,19 +225,19 @@ def cat_mat(img, co=240, le=0.45):
         return None
     s = co / max(o.shape[:2])
     o = cv2.resize(o, (int(o.shape[1] * s), int(o.shape[0] * s)), interpolation=cv2.INTER_AREA)
-    import numpy as np
     nen = np.full((co, co, 3), 30, np.uint8)
     nen[:o.shape[0], :o.shape[1]] = o
     return nen
 
+
 def doc_anh_cv(p):
-    """cv2.imread không đọc được đường dẫn có dấu tiếng Việt trên Windows → đọc qua numpy (cả webp)."""
     import cv2, numpy as np
     a = cv2.imdecode(np.fromfile(str(p), np.uint8), cv2.IMREAD_COLOR)
     if a is None:
         from PIL import Image
         a = cv2.cvtColor(np.array(Image.open(p).convert("RGB")), cv2.COLOR_RGB2BGR)
     return a
+
 
 def ghi_anh_cv(p, img, chat=90):
     import cv2

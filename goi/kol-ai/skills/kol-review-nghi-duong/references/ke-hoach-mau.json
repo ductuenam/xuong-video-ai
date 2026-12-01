@@ -1,7 +1,7 @@
 {
  "mo_dau": {
   "anh": "boi-canh/bc1.png",
-  "nhan": "Bối cảnh minh họa",
+  "nhan": "Ảnh thật tại khu",
   "dai": 0.9
  },
  "doan": [
@@ -217,19 +217,20 @@
    "giu": 0.9
   }
  ],
- "nhan_o_anh": "Bối cảnh minh họa",
+ "nhan_o_anh": "Ảnh thật tại khu",
  "goc_o_anh": "trai",
  "nhan_ai": "Video do AI tạo ra",
  "nhan_kol": "Người mẫu ảo do AI tạo ra",
  "the_ket": {
-  "dong1": "LÀM VIDEO KHU NGHỈ BẰNG AI AGENT",
-  "dong2": "Bình luận \"NGHỈ DƯỠNG\" để nhận cách làm",
+  "dong1": "ĐẶT PHÒNG CUỐI TUẦN NÀY",
+  "dong2": "Nhắn trang để hỏi phòng trống",
   "dai": 2.2
  },
  "nhac": {
-  "tep": "<XUONG>/tai-nguyen/nhac/nen-video-ngan/NH0001_hiphop-vlog-tre-trung.mp3",
+  "tep": "nhac/<bài nhạc có giấy phép>.mp3",
   "db": -10
  },
- "ra": "thanh-pham-v9.mp4",
- "toc_do": 1.059
+ "ra": "thanh-pham-v1.mp4",
+ "toc_do": 1.059,
+ "nhan_minh_hoa": "Cảnh minh họa AI"
 }

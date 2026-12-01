@@ -45,14 +45,16 @@ a = ap.parse_args()
 da = Path(a.du_an).resolve()
 cfg = tim_ho_so(da).get("giongAI")
 # Học viên mới (24/11/2026): chưa có giongAI hoặc file khóa Vibi không có thật thì dùng giọng miễn phí, không dừng.
-if not cfg or (cfg.get("provider") != "edge" and not Path(str(cfg.get("khoa", ""))).is_file()):
+import os as _os
+_env_k = _os.environ.get("VIBI_API_KEY", "").strip()
+if not cfg or (cfg.get("provider") != "edge" and not _env_k and not Path(str(cfg.get("khoa", ""))).is_file()):
     print("• Chưa có giọng nhân bản (giongAI thiếu hoặc không thấy file khóa): dùng giọng AI miễn phí vi-VN-HoaiMyNeural."
           " Muốn giọng nam đặt giongAI {\"provider\": \"edge\", \"voice_id\": \"vi-VN-NamMinhNeural\"}.")
     cfg = {"provider": "edge", "voice_id": "vi-VN-HoaiMyNeural", "toc": 1.0}
 # provider "edge": giọng AI miễn phí của Microsoft (vi-VN-HoaiMyNeural nữ, vi-VN-NamMinhNeural nam), không cần khóa.
 # Dùng cho học viên chưa có giọng nhân bản (24/11/2026). Vẫn qua cổng luật đã chốt và ghi .da-gui.txt như giọng trả phí.
 MIEN_PHI = cfg.get("provider") == "edge"
-dau = {} if MIEN_PHI else {"xi-api-key": Path(cfg["khoa"]).read_text(encoding="utf-8").strip()}
+dau = {} if MIEN_PHI else {"xi-api-key": (_env_k or Path(cfg["khoa"]).read_text(encoding="utf-8").strip())}
 
 
 def tai(url, ra):
@@ -72,7 +74,7 @@ def tao_du_phong(chu, ra, ly_do):
     dp = cfg.get("duPhong")
     if not dp:
         sys.exit(f"✘ Vibi lỗi ({ly_do}) và hồ sơ chưa có giongAI.duPhong. Đặt lệnh canh 15 phút rồi thử lại.")
-    k = Path(dp["khoa"]).read_text(encoding="utf-8-sig").strip()
+    k = _os.environ.get("AI33_API_KEY", "").strip() or Path(dp["khoa"]).read_text(encoding="utf-8-sig").strip()
     goc = dp.get("api", "https://api.ai33.pro")
     print(f"⚠ Vibi lỗi ({ly_do}), chuyển sang dự phòng {goc} giọng {dp['voice_id']}")
     r = requests.post(f"{goc}/v3/text-to-speech", headers={"xi-api-key": k}, timeout=120,

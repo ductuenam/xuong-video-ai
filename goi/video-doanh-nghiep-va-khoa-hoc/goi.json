@@ -1,0 +1,45 @@
+{
+  "ma": "video-doanh-nghiep-va-khoa-hoc",
+  "ten": "Video giới thiệu doanh nghiệp và bài khóa học quay màn hình",
+  "mo_ta": "Phim ngang 16:9 giới thiệu trường học, doanh nghiệp, phòng khám (2–4 phút, tư liệu thật làm khung + cảnh AI lấp giữa) và bài giảng khóa học tự quay màn hình trình duyệt (3–10 phút)",
+  "_ghi_chu": "Gói chuyên trách video dài khung ngang 16:9 cho doanh nghiệp, trường học và học viện đào tạo. Dùng chung Python, FFmpeg, Whisper và bộ dựng Remotion của xưởng (không cài lặp engine thứ hai). Quy trình đúc kết từ video mẫu VM0004 và VM0010 (chỉ lưu nội bộ Trạm số 0).",
+  "skills": [
+    "video-gioi-thieu-doanh-nghiep",
+    "video-quay-khoa-hoc"
+  ],
+  "agents": [
+    "gioi-thieu-doanh-nghiep-cham-diem",
+    "gioi-thieu-doanh-nghiep-giam-sat",
+    "gioi-thieu-doanh-nghiep-soi-canh-ai",
+    "quay-khoa-hoc-cham-bai",
+    "quay-khoa-hoc-soat-che"
+  ],
+  "can_goi": [
+    "video-nguoi-noi"
+  ],
+  "can_tai_nguyen": [
+    "canh",
+    "nhac",
+    "am"
+  ],
+  "can_phan_mem": [
+    "python",
+    "ffmpeg",
+    "node",
+    "whisper",
+    "edge-tts"
+  ],
+  "dieu_kien_theo_skill": {
+    "video-gioi-thieu-doanh-nghiep": [
+      "tai-khoan-muse",
+      "claude-in-chrome"
+    ],
+    "video-quay-khoa-hoc": [
+      "quay-man-hinh-windows"
+    ]
+  },
+  "cau_lenh_mau": [
+    "Làm video giới thiệu doanh nghiệp / trường học của tôi từ tư liệu thật này",
+    "Quay video bài học khóa học hướng dẫn thao tác về <chủ đề>"
+  ]
+}
