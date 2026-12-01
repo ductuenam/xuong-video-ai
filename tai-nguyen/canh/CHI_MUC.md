@@ -2,11 +2,11 @@
 
 > AI đọc tệp này để chọn cảnh, không mở lần lượt video. Muốn nhìn thì mở `xem-truoc/<mã>.jpg`.
 
-Tổng: 326. Cột "Gói": ★ = có trong gói cốt lõi/nhẹ; tên ngành = gói mở rộng theo ngành. Tên tệp = `<mã>_<mô-tả-ngắn>`; AI tìm theo mã và mô tả trong bảng này, không đoán theo tên tệp.
+Tổng: 325. Cột "Gói": ★ = có trong gói cốt lõi/nhẹ; tên ngành = gói mở rộng theo ngành. Tên tệp = `<mã>_<mô-tả-ngắn>`; AI tìm theo mã và mô tả trong bảng này, không đoán theo tên tệp.
 
 | Nhóm | Ý nghĩa | Số |
 |---|---|---|
-| `nganh-nghe` | Ngành nghề | 112 |
+| `nganh-nghe` | Ngành nghề | 111 |
 | `man-hinh-ao` | Màn hình ảo, HUD | 30 |
 | `du-lieu` | Dữ liệu, biểu đồ | 26 |
 | `thiet-bi` | Thiết bị, điện thoại, laptop | 23 |
@@ -104,7 +104,6 @@ Cột: **Gói** (`★` = gói cốt lõi/nhẹ; tên ngành = gói mở rộng t
 | CA0280 | lam-dep | 1 khách nữ Việt lớn tuổi mặc áo choàng spa kem kín đáo, đang ngồi trên 1 ghế mây đọc 1 cuốn sách trơn không chữ, 1 tách trà đặt trên 1 bàn gỗ nhỏ cạnh ghế. Góc chờ spa ngày mưa, 1 ghế mây, 1 bàn gỗ nhỏ, 1 chậu cây lớn, c | spa-lam-dep, nganh-nghe, yen-tinh, cho-thu-gian-trong | cham | tren;duoi | khong |
 | CA0281 | lam-dep | 2 người Việt nam: 1 nam kỹ thuật viên spa trung niên mặc áo trắng trơn, 1 khách nam trung niên mặc áo choàng spa kem, kỹ thuật viên chỉ tay vào 1 tờ giấy trơn không chữ trên quầy tư vấn. Quầy tư vấn spa, quầy gỗ, 1 chậu  | spa-lam-dep, nganh-nghe, chuyen-nghiep, tu-van-tan-tinh | cham | tren;duoi | khong |
 | CA0282 | lam-dep | 2 người: 2 tay của 1 nữ kỹ thuật viên spa Việt trẻ đặt 1 viên đá nóng trơn lên 1 khăn trắng gấp trên lưng áo choàng spa kem của 1 khách nữ, chỉ thấy tay và vai có áo choàng, không thấy lưng trần. Bàn trị liệu spa, khăn t | spa-lam-dep, nganh-nghe, am, thu-gian-sau | cham | tren;duoi | khong |
-| CA0283 | lam-dep | 2 người: 2 tay của 1 nữ kỹ thuật viên spa Việt trung niên rót 1 dòng tinh dầu từ 1 chai thủy tinh trơn không nhãn vào 1 chén sứ trắng, tay kia của 1 khách nữ đặt trên bàn. Bàn gỗ spa buổi tối, 1 chén sứ, 1 chai tinh dầu, | spa-lam-dep, nganh-nghe, am-ap, thom-diu-buoi-toi | cham | tren;duoi | khong |
 | CA0284 | lam-dep | 2 người: 2 tay của 1 nữ kỹ thuật viên spa Việt trẻ massage 1 bàn tay của 1 khách nữ trung niên mặc áo choàng spa kem, chỉ thấy 2 bàn tay và cổ tay áo choàng. Bàn spa sáng sớm, 1 khăn trắng, 1 chai dầu trơn, 1 chậu cây nh | spa-lam-dep, nganh-nghe, nhe-nhang, cham-soc-ti-mi | cham | tren;duoi | khong |
 | CA0285 | lam-dep | 2 người: 2 tay của 1 nữ kỹ thuật viên spa Việt trẻ dùng 1 cọ đắp mặt nạ đất sét xanh lên má của 1 khách nữ trẻ mặc áo choàng spa trắng, chỉ thấy tay, cọ và nửa mặt khách. Giường spa trưa, khăn trắng, 1 chén mặt nạ đất sé | spa-lam-dep, nganh-nghe, mat, sach, cham-soc-da | cham | tren;duoi | khong |
 | CA0286 | lam-dep | 2 người: 2 tay của 1 nữ nhân viên spa Việt trung niên gấp 1 khăn trắng, 1 tay của 1 khách nữ trẻ đặt trên bàn cạnh 1 tách trà. Bàn gỗ spa ngày mưa, 3 khăn trắng xếp chồng, 1 tách trà, cửa kính nhìn ra sân ướt mưa, 1 chậu | spa-lam-dep, nganh-nghe, ngan-nap, yen-tinh-ngay-mua | cham | tren;duoi | khong |

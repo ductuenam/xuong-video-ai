@@ -120,18 +120,18 @@
       "ten": "Bán lẻ, thời trang & bán online",
       "phien_ban": "v3",
       "url": "https://taivido.zenotera.com/xuong-video/v3/nganh-ban-le-v3.zip",
-      "sha256": "bd00bf9fa44a56a3cbac8f2e97fd647eddc293a4663d30c36780d7e866951cf5",
+      "sha256": "5fa63dc8717e1c4f8b76c197bd837ed5821d7b884e734313413c73ac2989da15",
       "mb": 25,
-      "so_anh": 90,
+      "so_anh": 87,
       "so_canh": 3
     },
     "bat-dong-san": {
       "ten": "Bất động sản, xây dựng & nội thất",
       "phien_ban": "v3",
       "url": "https://taivido.zenotera.com/xuong-video/v3/nganh-bat-dong-san-v3.zip",
-      "sha256": "c8f9be160f3f0882cf0edeaeefd6cf8fe7dd275bab1487d841368ce90b2b8783",
+      "sha256": "0d8b6294f3162c619b6f2ebe7e2aadc00c070a735c7fd39717278f8bc7dffbce",
       "mb": 12,
-      "so_anh": 39,
+      "so_anh": 38,
       "so_canh": 1
     },
     "cong-nghe-ai": {
@@ -147,28 +147,28 @@
       "ten": "Đào tạo, giáo dục & coach",
       "phien_ban": "v3",
       "url": "https://taivido.zenotera.com/xuong-video/v3/nganh-dao-tao-v3.zip",
-      "sha256": "5214fcd79d2b435c82743d224d86ced20264d91b4cb02a7c6af6a6cf31f7cd60",
-      "mb": 9,
-      "so_anh": 37,
+      "sha256": "8d1c31ee5284669e305a02eb69752c6e72f7df600d075aa215eceab3c0fc03d3",
+      "mb": 8,
+      "so_anh": 36,
       "so_canh": 1
     },
     "khach-san": {
       "ten": "Khách sạn, du lịch & sự kiện",
       "phien_ban": "v3",
       "url": "https://taivido.zenotera.com/xuong-video/v3/nganh-khach-san-v3.zip",
-      "sha256": "c0aee94830bae2969380230c26df1d7b9d5ecddd78a9fd26f1817d7e797d8b87",
-      "mb": 19,
-      "so_anh": 65,
+      "sha256": "124ea2531806c765868282dbbcf52f8583050b5e99628a6ef33fb8b27e907f0b",
+      "mb": 18,
+      "so_anh": 63,
       "so_canh": 2
     },
     "lam-dep": {
       "ten": "Làm đẹp, mỹ phẩm & spa",
       "phien_ban": "v3",
       "url": "https://taivido.zenotera.com/xuong-video/v3/nganh-lam-dep-v3.zip",
-      "sha256": "780d75b5776e0b7cbdf20c60e09cb00699793c4f81fd7e6d1722fa1184f5d608",
-      "mb": 30,
-      "so_anh": 34,
-      "so_canh": 24
+      "sha256": "f1ef284f4bcb1d80bf78209df12861d0c38b9fea6d16ffdc89010363de159ece",
+      "mb": 29,
+      "so_anh": 33,
+      "so_canh": 23
     },
     "nong-nghiep": {
       "ten": "Nông nghiệp, chăn nuôi & thú cưng",

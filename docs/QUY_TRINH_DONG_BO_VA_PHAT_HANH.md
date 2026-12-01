@@ -59,15 +59,16 @@ Khi Founder giao nhiệm vụ **đưa một thể loại video / bộ skill mớ
    - Thêm mục tương ứng vào `co_gi_moi` bằng tiếng Việt ngắn gọn, dễ hiểu cho học viên.
 5. Chạy **Cổng Kiểm Bắt Buộc (Mục 2)** → Báo Founder duyệt → Commit & Push lên GitHub `main`.
 
-### Kịch bản B — Thêm Tài nguyên nặng (Cảnh, Nhạc nền, Tiếng hiệu ứng) *(Đẩy R2 + Đẩy GitHub)*
+### Kịch bản B — Thêm Tài nguyên nặng (Cảnh, Ảnh, Nhạc nền, Tiếng hiệu ứng) *(Đẩy R2 + Đẩy GitHub)*
 1. Chạy `python -I -X utf8 cong-cu/kiem_kho.py` — phải ra `KHO SẠCH`.
-2. Thực hiện đủ bước 1→4 trong `docs/BAN_DO_KHO.md` mục 5:
-   - Nhận tệp vào `_kho-nang/nguon-moi/<canh|nhac|am>/` → Nén (`nen_canh.py`) hoặc Đo âm (`do_am.py`) → Gắn nhãn & soát chéo → Nhập kho (`nhap_kho.py --loai <loai> --nhan <nhan.csv> --ghi`).
-3. Đóng gói phiên bản tài nguyên mới `v<N+1>`:
+2. **Bắt buộc kiểm định chất lượng bằng mắt theo `docs/QUY_TAC_KIEM_DINH_TAI_NGUYEN.md`** (đủ 8 tiêu chuẩn cứng: giải phẫu cơ thể người, vật lý đạo cụ, không chữ rác/logo, bố cục 9:16, chính sách nền tảng, tính chân thực Việt Nam, ổn định khung hình video; **nghi ngờ = loại ngay**, ghi vào `danh_sach_anh_video_loai.md`).
+3. Thực hiện nén/đo âm, gắn nhãn và nhập kho chuẩn (`WebP q=90` 1080×1920 cho ảnh; `MP4 720×1280 24fps` tắt tiếng cho video).
+4. Đóng gói phiên bản tài nguyên mới `v<N+1>`:
    ```powershell
    python -I -X utf8 cong-cu/dong_goi.py --phien-ban v<N+1> --ghi-phien-ban
+   python -I -X utf8 cong-cu/bao_cao_kho.py
    ```
-   Lệnh tự tạo 3 gói đủ + gói bổ sung `bo-sung-v<N>-v<N+1>.zip` và cập nhật `sha256`, `mb` vào `PHIEN_BAN.json`.
+   Lệnh tự tạo các gói cốt lõi, các gói mở rộng theo ngành (`nganh-<ma>-v<N+1>.zip`), gói bổ sung `bo-sung-v<N>-v<N+1>.zip`, cập nhật `PHIEN_BAN.json` và sinh lại **Bảng Quản Trị Tổng Hệ Thống (`docs/BANG_QUAN_TRI_KHO.md`)**.
 4. Tăng `phien_ban` và thêm dòng `co_gi_moi` trong `PHIEN_BAN.json`.
 5. Chạy `python -I -X utf8 cong-cu/kiem_kho.py --sau` → phải ra `KHO SẠCH`.
 6. **Xin Founder duyệt tải lên Cloudflare R2** (khóa nằm trong két KeePassXC, chạy qua ZAIOS — **không** dùng cờ `-I`):
