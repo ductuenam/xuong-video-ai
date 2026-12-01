@@ -691,6 +691,7 @@ def khoi_claude(xuong: Path, cfg: dict):
 - Chạy script của skill xưởng bằng Python riêng của xưởng: `"{py}"` (ví dụ `"{py}" -X utf8 .claude/skills/video-ngan-nguoi-noi/scripts/bni.py ...`). FFmpeg và Node của xưởng ghi trong `.claude/xuong-video.json` và `.agents/xuong-video.json` mục `bin`.
 - Mỗi video một thư mục `{xuong.name}/du-an/<ngày>_<tên>/`; thành phẩm chép ra `{xuong.name}/thanh-pham/`. Cấu hình riêng lưu ở `{xuong.name}/cau-hinh/`.
 - Thứ có chữ `cua-toi` hoặc dòng `chu=hoc-vien` là của người dùng: không xóa, không ghi đè. Muốn đổi cách làm thì ghi vào `{xuong.name}/mau-cua-toi/`, không sửa skill gốc.
+- Tự động gợi ý gói tài nguyên ngành (học viên không cần nhớ lệnh): mặc định máy có sẵn Kho Chung; khi làm video mà nghề/chủ đề của người dùng khớp 1 trong 15 ngành trong `{xuong.name}/xuong.json › goi_nganh_co_san` nhưng chưa có trong `goi_da_tai`, hãy chủ động gợi ý ngắn 1 câu hỏi người dùng có muốn tải thêm gói ảnh & video ngành đó (~vài chục MB) về dùng luôn hay dựng ngay bằng kho chung.
 - Đồng bộ / cập nhật xưởng & gói ngành: khi người dùng nhắn "đồng bộ tài nguyên video", "đồng bộ video", "cập nhật xưởng", "/cap-nhat-xuong", "xem kho ngành" hoặc "tải gói ngành <tên>" → chạy ngay skill `cap-nhat-xuong` (tự xem trước bản mới và các gói ngành từ GitHub/R2, hỏi OK rồi cập nhật, giữ nguyên dữ liệu học viên; lệnh cài dự phòng nằm ở cuối `{xuong.name}/CHI_MUC_XUONG.md`)."""
 
 
@@ -872,7 +873,13 @@ def main():
         dk.setdefault(k, 'kiem-khi-lam')
         if dk[k] == 'chua-kiem':
             dk[k] = 'kiem-khi-lam'
+    goi_nganh_co_san = {
+        ma_ng: {'ten': g_ng.get('ten', ma_ng), 'so_anh': g_ng.get('so_anh', 0),
+                'so_canh': g_ng.get('so_canh', 0), 'mb': g_ng.get('mb', 0)}
+        for ma_ng, g_ng in sorted((pb.get('goi_nganh') or {}).items())
+    }
     xj.update({'phien_ban': pb['phien_ban'], 'phien_ban_tai_nguyen': ptn, 'goi_da_tai': da_tai,
+               'goi_nganh_co_san': goi_nganh_co_san,
                'thu_muc_xuong': xuong.name, 'may_video': str(may),
                'may': {'he_dieu_hanh': platform.system(), 'ram_gb': ram, 'goi_tai_nguyen': goi_canh, 'gpu_nvidia': gpu},
                'whisper': wm, 'goi_da_cai': goi_da, 'dieu_kien_theo_skill': dk_skill, 'dieu_kien': dk,
@@ -911,6 +918,7 @@ def main():
             print(f'  - {d}')
     rc = bao_ban_cu(vet, don, xuong, nguon)
     print('\nĐÓNG HẲN Claude / Antigravity rồi mở lại đúng thư mục bộ não để nhận đủ skill và agent mới.')
+    print('Kho chung (ảnh + video đời sống + nhạc + tiếng) đã sẵn sàng. Khi cần làm video cho ngành riêng (Spa, BĐS, Ăn uống, Bán lẻ, Cây cảnh...), AI sẽ tự gợi ý tải thêm gói ngành phù hợp (hoặc nhắn "Xem kho ngành").')
     print('Thử ngay: "Dựng video giới thiệu bản thân cho tôi theo cấu trúc BNI".')
     return 2 if not ok else rc
 

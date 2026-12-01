@@ -1,6 +1,6 @@
 ---
 status: current
-version: 0.3.0
+version: 0.3.1
 updated: 2026-12-01
 owner: Founder Đức Tuệ Nam
 ---
@@ -8,7 +8,7 @@ owner: Founder Đức Tuệ Nam
 # BẢNG QUẢN TRỊ TỔNG HỆ THỐNG — XƯỞNG VIDEO AI
 
 > Sinh tự động bởi `python -I -X utf8 cong-cu/bao_cao_kho.py` ngày **2026-12-01**.  
-> **Phiên bản mã:** `0.3.0` · **Phiên bản tài nguyên:** `v3` · **Chạy song song:** Claude + Antigravity · **Tương thích:** Bộ Não Đơn Giản + Trạm ZAIOS.
+> **Phiên bản mã:** `0.3.1` · **Phiên bản tài nguyên:** `v3` · **Chạy song song:** Claude + Antigravity · **Tương thích:** Bộ Não Đơn Giản + Trạm ZAIOS.
 
 ---
 

@@ -1,6 +1,6 @@
 {
   "ten": "xuong-video-ai",
-  "phien_ban": "0.3.0",
+  "phien_ban": "0.3.1",
   "co_gi_moi": {
     "_ghi_chu": "Mỗi bản mới thêm một dòng, tiếng Việt dễ hiểu cho học viên; bộ cài in các dòng mới hơn bản học viên đang có.",
     "0.2.3": "Video giới thiệu bản thân BNI bản mới: lời viết riêng cho từng người, làm được bài 30 hoặc 60 giây, dùng ảnh riêng từng bài, tự thu giọng mình được.",
@@ -45,6 +45,9 @@
       "Kho tài nguyên v3 siêu gọn & đa ngành: thêm 245 ảnh minh họa dọc 9:16 sắc nét và video đời sống vào gói cốt lõi (học viên cũ tải thêm chỉ ~47 MB; học viên mới nhẹ hơn gần nửa nhờ tách 115 cảnh AI phụ sang gói mở rộng).",
       "Thêm 15 gói tài nguyên mở rộng theo ngành (nâng tổng toàn kho lên 838 ảnh minh họa dọc và 325 video đa ngành: cây cảnh, làm đẹp/spa, vận tải, bán lẻ, ăn uống, BĐS, tài chính, đào tạo, sức khỏe, y tế, khách sạn, sản xuất, nông nghiệp, văn phòng — mỗi gói chỉ 2–44 MB, riêng gói Công nghệ & AI 485 MB).",
       "Tự động đồng bộ thông minh: nhắn \"xem kho ngành\" hoặc \"tải gói ngành <tên>\" để thêm đúng ngành mình cần; từ sau nhắn \"đồng bộ tài nguyên video\" máy tự cập nhật đúng các gói đã tải (trên Trạm ZAIOS tự bảo toàn skill khi cập nhật hệ thống)."
+    ],
+    "0.3.1": [
+      "AI tự động gợi ý gói tài nguyên đúng ngành (không cần nhớ câu lệnh): mặc định tải sẵn kho chung gọn nhẹ; khi anh/chị làm video thuộc 1 trong 15 ngành có sẵn mà máy chưa tải, AI tự hỏi có muốn tải thêm bộ ảnh & video riêng của ngành đó về dùng ngay không."
     ]
   },
   "phien_ban_tai_nguyen": "v3",

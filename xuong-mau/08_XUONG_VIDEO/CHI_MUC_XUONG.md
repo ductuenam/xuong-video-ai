@@ -25,7 +25,13 @@
 **Trước khi làm:** việc nào có ghi "Cần chuẩn bị thêm" thì kiểm lại thật theo `CHUAN_BI_THEM.md`. Đủ thì làm luôn. Thiếu thì báo người dùng thiếu gì, cách chuẩn bị, và đề xuất cách làm được ngay.
 
 ## 2. Lấy lời và dữ liệu ở đâu
-Đọc `BAN_DO_BO_NAO.md`: hỗ trợ cả **Bộ Não Đơn Giản** (ngăn `01_`–`06_`) lẫn **Trạm ZAIOS** (kết hợp 2 lớp **Bộ Não Founder + Bộ Não Thương Hiệu**, chỉ tra qua chỉ mục để tiết kiệm token). Khi cần ảnh/video minh họa, luôn ưu tiên **ảnh thật trong Bộ Não → kho ảnh minh họa dọc (`tai-nguyen/anh/CHI_MUC.md`, mặc định 245 ảnh cốt lõi, có thể tải thêm tới 838 ảnh qua 15 gói ngành) & hoạt cảnh (`tai-nguyen/canh/CHI_MUC.md`) của Xưởng → AI vẽ ảnh minh họa khái niệm (nếu công cụ hỗ trợ) → chữ nhấn & sơ đồ**. Không bịa; thiếu thì hỏi.
+Đọc `BAN_DO_BO_NAO.md`: hỗ trợ cả **Bộ Não Đơn Giản** (ngăn `01_`–`06_`) lẫn **Trạm ZAIOS** (kết hợp 2 lớp **Bộ Não Founder + Bộ Não Thương Hiệu**, chỉ tra qua chỉ mục để tiết kiệm token). Khi cần ảnh/video minh họa, luôn ưu tiên **ảnh thật trong Bộ Não → kho ảnh minh họa dọc (`tai-nguyen/anh/CHI_MUC.md`) & hoạt cảnh (`tai-nguyen/canh/CHI_MUC.md`) của Xưởng → AI vẽ ảnh minh họa khái niệm (nếu công cụ hỗ trợ) → chữ nhấn & sơ đồ**. Không bịa; thiếu thì hỏi.
+
+> **Quy tắc AI tự động gợi ý gói tài nguyên theo ngành (người dùng không cần nhớ lệnh):**
+> Mặc định máy cài sẵn **Kho Chung** (245 ảnh + 113 video đời sống dùng được cho hầu hết mọi nghề). Khi người dùng nhờ làm video mà ngành nghề/chủ đề của họ khớp với 1 trong 15 gói ngành trong `xuong.json › goi_nganh_co_san` (`an-uong`, `ban-le`, `bat-dong-san`, `cay-canh`, `cong-nghe-ai`, `dao-tao`, `khach-san`, `lam-dep`, `nong-nghiep`, `san-xuat`, `suc-khoe`, `tai-chinh`, `van-phong`, `van-tai`, `y-te`) nhưng **chưa có trong `xuong.json › goi_da_tai`**, AI chủ động gợi ý ngắn gọn 1 câu:
+> *"Xưởng có sẵn gói ảnh & video riêng cho ngành `<Tên ngành>` (khoảng `<MB>` MB) rất hợp với video này mà máy anh/chị chưa tải — anh/chị muốn tải thêm về dùng luôn (chỉ mất ít giây) hay làm ngay bằng kho chung đang có?"*
+> - Người dùng chọn **Tải luôn / OK** → gọi ngay luồng `XUONG_THEM_NGANH=<ma>` trong skill `cap-nhat-xuong`, tải xong dùng tiếp ngay trong cuộc trò chuyện mà không cần mở lại ứng dụng.
+> - Người dùng chọn **Làm ngay** → dựng luôn bằng kho chung, không hỏi lặp lại gây phiền.
 
 ## 3. Tài nguyên (L2: mở `CHI_MUC.md` của đúng loại, không mở lần lượt tệp)
 | Loại | Chỉ mục | Ghi chú |

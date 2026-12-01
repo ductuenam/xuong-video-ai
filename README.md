@@ -1,6 +1,6 @@
 # Xưởng Video AI
 
-Kho chuẩn của bộ làm video cài vào **Bộ Não AI** hoặc **Trạm ZAIOS** bằng **một câu lệnh**. Trạng thái: mã **0.3.0** (chuẩn hóa 4 gói / 13 skill theo cấu trúc `assets/`, thêm kho ảnh minh họa dọc đa ngành + 15 gói mở rộng theo ngành, bảo toàn skill trên Trạm ZAIOS khi cập nhật hệ thống, hỗ trợ song song Claude + Antigravity); tài nguyên **v3** (838 ảnh minh họa dọc, 325 video cảnh, 31 nhạc nền, 47 tiếng hiệu ứng — chia thành Kho Chung Cốt Lõi + 15 Gói Ngành) trên Cloudflare R2.
+Kho chuẩn của bộ làm video cài vào **Bộ Não AI** hoặc **Trạm ZAIOS** bằng **một câu lệnh**. Trạng thái: mã **0.3.1** (AI tự động gợi ý gói tài nguyên đúng ngành không cần nhớ câu lệnh; chuẩn hóa 4 gói / 13 skill theo cấu trúc `assets/`, thêm kho ảnh minh họa dọc đa ngành + 15 gói mở rộng theo ngành, bảo toàn skill trên Trạm ZAIOS khi cập nhật hệ thống, hỗ trợ song song Claude + Antigravity); tài nguyên **v3** (838 ảnh minh họa dọc, 325 video cảnh, 31 nhạc nền, 47 tiếng hiệu ứng — chia thành Kho Chung Cốt Lõi + 15 Gói Ngành) trên Cloudflare R2.
 
 ## Cài & Đồng bộ (học viên — hỗ trợ cả Claude và Antigravity)
 
