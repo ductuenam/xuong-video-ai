@@ -361,7 +361,7 @@ def tim_xuong(bo_nao: Path):
     """Ngăn xưởng: dùng lại ngăn đã cài; Trạm ZAIOS đặt ở workspace/xuong-video; Bộ Não Đơn Giản đặt ở 08_XUONG_VIDEO."""
     if (d := xuong_da_cai(bo_nao)):
         return d
-    if la_tram_zaios(bo_nao) and (bo_nao / 'workspace').is_dir():
+    if la_tram_zaios(bo_nao):
         return bo_nao / 'workspace' / 'xuong-video'
     so = {int(m.group(1)) for d in bo_nao.iterdir() if d.is_dir() and (m := re.match(r'^(\d{2})_', d.name))}
     n = 8
@@ -501,6 +501,8 @@ def tai_nguyen(nguon: Path, may: Path, xuong: Path, goi_canh: str, sl=None, them
     if bo_qua_r2:
         da_tai = dict(da.get('goi_da_tai') or {})
         da_tai['cot-loi'] = ptn
+        for ma_ng, g_ng in (pb.get('goi_nganh') or {}).items():
+            da_tai[f'nganh/{ma_ng}'] = g_ng.get('phien_ban', ptn)
         print(f'✔ Trạm số 0: giữ nguyên kho tài nguyên/junction tại chỗ ({ptn}), không tải zip từ R2')
     else:
         kieu, ds, mb_tai = ke_hoach_tai(pb, da, goi_canh)
@@ -689,7 +691,7 @@ def khoi_claude(xuong: Path, cfg: dict):
 - Chạy script của skill xưởng bằng Python riêng của xưởng: `"{py}"` (ví dụ `"{py}" -X utf8 .claude/skills/video-ngan-nguoi-noi/scripts/bni.py ...`). FFmpeg và Node của xưởng ghi trong `.claude/xuong-video.json` và `.agents/xuong-video.json` mục `bin`.
 - Mỗi video một thư mục `{xuong.name}/du-an/<ngày>_<tên>/`; thành phẩm chép ra `{xuong.name}/thanh-pham/`. Cấu hình riêng lưu ở `{xuong.name}/cau-hinh/`.
 - Thứ có chữ `cua-toi` hoặc dòng `chu=hoc-vien` là của người dùng: không xóa, không ghi đè. Muốn đổi cách làm thì ghi vào `{xuong.name}/mau-cua-toi/`, không sửa skill gốc.
-- Đồng bộ / cập nhật xưởng: khi người dùng nhắn "đồng bộ tài nguyên video", "đồng bộ video", "cập nhật xưởng", "cập nhật Xưởng Video AI" hoặc "/cap-nhat-xuong" → chạy ngay skill `cap-nhat-xuong` (tự xem trước bản mới từ GitHub/R2, hỏi OK rồi cập nhật, giữ nguyên dữ liệu học viên; lệnh cài dự phòng nằm ở cuối `{xuong.name}/CHI_MUC_XUONG.md`)."""
+- Đồng bộ / cập nhật xưởng & gói ngành: khi người dùng nhắn "đồng bộ tài nguyên video", "đồng bộ video", "cập nhật xưởng", "/cap-nhat-xuong", "xem kho ngành" hoặc "tải gói ngành <tên>" → chạy ngay skill `cap-nhat-xuong` (tự xem trước bản mới và các gói ngành từ GitHub/R2, hỏi OK rồi cập nhật, giữ nguyên dữ liệu học viên; lệnh cài dự phòng nằm ở cuối `{xuong.name}/CHI_MUC_XUONG.md`)."""
 
 
 def dung_thu(xuong: Path, may: Path):
@@ -765,7 +767,7 @@ def main():
     moi_nhat = (not os.environ.get('XUONG_CAI_LAI') and not ng_can_truoc and con_nguyen and ban_cu == pb['phien_ban']
                 and cu.get('phien_ban_tai_nguyen') == pb['phien_ban_tai_nguyen'])
     if xem:
-        return xem_truoc(pb, cu, ban_cu, moi_nhat, bo_nao, x0, nguon, vet, a.goi, tram_0=tram_0)
+        return xem_truoc(pb, cu, ban_cu, moi_nhat, bo_nao, x0, nguon, vet, a.goi, tram_0=tram_0, ng_can_truoc=ng_can_truoc)
     if moi_nhat:
         print(f'\n✔ ĐÃ LÀ BẢN MỚI NHẤT (mã {pb["phien_ban"]}, tài nguyên {pb["phien_ban_tai_nguyen"]}). Không có gì mới, không cần làm gì.')
         return bao_ban_cu(vet, don, x0, nguon)
@@ -819,7 +821,7 @@ def main():
     buoc('6/7 Skill, agent, mô hình nghe lời')
     claude = bo_nao / '.claude'
     agents_dir = bo_nao / '.agents'
-    home_skills = (bo_nao / 'home' / 'skills') if (la_tram_zaios(bo_nao) and not tram_0 and (bo_nao / 'home').is_dir()) else None
+    home_skills = (bo_nao / 'home' / 'skills') if (la_tram_zaios(bo_nao) and not tram_0) else None
     goi_da, da_chep = [], []
     dk_skill = {}
     for gj in sorted((nguon / 'goi').glob('*/goi.json')):
@@ -853,6 +855,7 @@ def main():
         print(f'✔ cất {len(sl.chua_ro)} tệp bản trước vào {sl.thu_muc} (phòng khi cần lấy lại)')
     wm = whisper(ram, gpu)
     cfg = {'_ghi_chu': 'Bộ cài Xưởng Video AI ghi tệp này; skill đọc để biết xưởng, phần mềm ở đâu. Chạy lại câu lệnh cài sẽ ghi lại.',
+           **({'che_do': 'tram-so-0'} if tram_0 else {}),
            'phien_ban': pb['phien_ban'], 'phien_ban_tai_nguyen': ptn, 'xuong': str(xuong), 'may': str(may),
            'python': sys.executable, 'bin': bin_, 'engine': str(eng), 'whisper_model': wm, 'goi_canh': goi_canh, 'ram_gb': ram}
     cfg_txt = json.dumps(cfg, ensure_ascii=False, indent=2) + '\n'
@@ -944,7 +947,7 @@ def bao_ban_cu(vet, don, xuong, nguon):
     return 0
 
 
-def xem_truoc(pb, cu, ban_cu, moi_nhat, bo_nao, x0, nguon, vet, goi=None, tram_0=False):
+def xem_truoc(pb, cu, ban_cu, moi_nhat, bo_nao, x0, nguon, vet, goi=None, tram_0=False, ng_can_truoc=()):
     """XUONG_XEM=1: in việc sẽ làm, không thay đổi gì."""
     print('\n== XEM TRƯỚC (chưa thay đổi gì trên máy)')
     if moi_nhat:
@@ -961,12 +964,16 @@ def xem_truoc(pb, cu, ban_cu, moi_nhat, bo_nao, x0, nguon, vet, goi=None, tram_0
         else:
             goi_canh = goi or ('du' if o_trong_gb(bo_nao) >= 6 else 'nhe')
             kieu, _, mb_tai = ke_hoach_tai(pb, cu, goi_canh)
-            print({'khong': 'Tài nguyên: đã đủ, không tải.',
-                   'bo-sung': f'Tài nguyên: chỉ tải phần bổ sung khoảng {mb_tai} MB.',
-                   'du': f'Tài nguyên: tải gói {"đủ" if goi_canh == "du" else "nhẹ"} khoảng {mb_tai} MB (một lần).'}[kieu])
+            print({'khong': 'Tài nguyên cốt lõi: đã đủ, không tải.',
+                   'bo-sung': f'Tài nguyên cốt lõi: chỉ tải phần bổ sung khoảng {mb_tai} MB.',
+                   'du': f'Tài nguyên cốt lõi: tải gói {"đủ" if goi_canh == "du" else "nhẹ"} khoảng {mb_tai} MB (một lần).'}[kieu])
+            if ng_can_truoc:
+                mb_ng = sum(g.get('mb', 0) for _, g in ng_can_truoc)
+                ten_ng = ', '.join(ma for ma, _ in ng_can_truoc)
+                print(f'Gói ngành ({ten_ng}): tải thêm khoảng {mb_ng} MB.')
             if x0:
                 sl = an_toan.SaoLuu(bo_nao, x0, xem=True)
-                home_skills = (bo_nao / 'home' / 'skills') if (la_tram_zaios(bo_nao) and (bo_nao / 'home').is_dir()) else None
+                home_skills = (bo_nao / 'home' / 'skills') if la_tram_zaios(bo_nao) else None
                 for gj in sorted((nguon / 'goi').glob('*/goi.json')):
                     g = json.loads(gj.read_text(encoding='utf-8'))
                     for s in g.get('skills', []):

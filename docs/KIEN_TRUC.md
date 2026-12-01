@@ -20,7 +20,7 @@ owner: Founder Đức Tuệ Nam
 | Lớp | Nội dung | Nơi lưu gốc | Dung lượng |
 |---|---|---|---|
 | **Mã** | Bộ cài, skill, agent, chỉ mục, tài liệu | GitHub công khai `ductuenam/xuong-video-ai` (thư mục này) | khoảng 15 MB |
-| **Tài nguyên** | Kho cảnh đã nén, ảnh xem trước, nhạc, tiếng hiệu ứng | Cloudflare R2 (xem `LUU_TRU_VA_PHAT_HANH.md`); bản chuẩn ở `E:\xuong-video-ai-kho\` (xem `BAN_DO_KHO.md`) | v1: 882 MB đủ, 217 MB nhẹ, 18 MB nhạc + tiếng |
+| **Tài nguyên** | Kho cảnh đã nén, ảnh xem trước, nhạc, tiếng hiệu ứng | Cloudflare R2 (xem `LUU_TRU_VA_PHAT_HANH.md`); bản chuẩn ở `<KHO_NANG>\` (xem `BAN_DO_KHO.md`) | v1: 882 MB đủ, 217 MB nhẹ, 18 MB nhạc + tiếng |
 | **Máy** | Python, FFmpeg, Node, mô hình Whisper | Tải từ nguồn chính hãng lúc cài | 0,5–3 GB tùy gói |
 
 Tệp `PHIEN_BAN.json` nối ba lớp: ghi phiên bản, đường tải, mã kiểm (sha256) và dung lượng từng gói. Bộ cài chỉ đọc tệp này, không đoán.

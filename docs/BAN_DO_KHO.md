@@ -16,8 +16,8 @@ Founder chỉ cần nói một câu kiểu *"hoàn thiện bộ cài video AI"*,
 ## 1. Toàn cảnh: một cửa vào, ba nơi chứa
 
 ```
-D:\ductuenam\workspace\zenotera-ai-academy\repos\xuong-video-ai\     ← CỬA VÀO DUY NHẤT (kho mã, lên GitHub)
-│   _kho-nang\  ──lối tắt (junction)──►  E:\xuong-video-ai-kho\     ← đồ nặng: video, zip (KHÔNG lên GitHub)
+<KHO_MA_XUONG_VIDEO_AI>\     ← CỬA VÀO DUY NHẤT (kho mã, lên GitHub)
+│   _kho-nang\  ──lối tắt (junction)──►  <KHO_NANG>\     ← đồ nặng: video, zip (KHÔNG lên GitHub)
 │                                              goi\vN\*.zip  ──Founder tải lên──►  Cloudflare R2
 └── PHIEN_BAN.json  (đường tải + sha256 từng gói)  ──bộ cài đọc──►  máy học viên
 ```
@@ -25,7 +25,7 @@ D:\ductuenam\workspace\zenotera-ai-academy\repos\xuong-video-ai\     ← CỬA V
 | Lớp | Ở đâu | Chứa gì | Ai đưa lên mạng |
 |---|---|---|---|
 | **Mã + chỉ mục** | Thư mục kho mã này (ổ D) | Skill, agent, bộ cài, chỉ mục cảnh/nhạc/tiếng, tài liệu, công cụ làm kho | GitHub `ductuenam/xuong-video-ai` — Founder tạo kho và cho phép đẩy |
-| **Đồ nặng** | `E:\xuong-video-ai-kho\` (mở qua `_kho-nang\`) | Bản chuẩn đã nén, gói zip từng phiên bản, báo cáo, hộp chờ đồ mới | Founder tải `goi\vN\*.zip` lên R2 |
+| **Đồ nặng** | `<KHO_NANG>\` (mở qua `_kho-nang\`) | Bản chuẩn đã nén, gói zip từng phiên bản, báo cáo, hộp chờ đồ mới | Founder tải `goi\vN\*.zip` lên R2 |
 | **Máy học viên** | `<Bộ Não AI>\08_XUONG_VIDEO\` | Bộ cài tự tải gói R2 + chép mã từ GitHub | Học viên dán một câu lệnh |
 
 Vì sao tách ổ: ổ E còn hơn 300 GB, thêm hoạt cảnh nhiều năm không lo đầy; video không bao giờ lọt lên GitHub (giấy phép nhạc Pixabay cấm phát lại nguyên tệp). Lối tắt `_kho-nang` giúp vẫn mở mọi thứ từ một chỗ.
@@ -52,7 +52,7 @@ Vì sao tách ổ: ổ E còn hơn 300 GB, thêm hoạt cảnh nhiều năm khô
 | `third_party/` | Giấy phép MIT của mã kế thừa — giữ nguyên |
 | `_kho-nang/` | Lối tắt sang ổ E |
 
-### Kho nặng (`E:\xuong-video-ai-kho\` = `_kho-nang\`)
+### Kho nặng (`<KHO_NANG>\` = `_kho-nang\`)
 | Đường dẫn | Là gì | Luật |
 |---|---|---|
 | `nguon-moi\canh\`, `nhac\`, `am\` | **Hộp chờ**: Founder thả hoạt cảnh, nhạc, tiếng mới vào đây (tên gì cũng được) | Không sửa tệp gốc |
@@ -114,8 +114,8 @@ Tất cả lệnh chạy từ thư mục kho mã. Mọi công cụ đều có ch
 ## 7. Phương pháp làm việc với Founder (áp dụng mọi phiên)
 
 - Nói tiếng Việt dễ hiểu, giải thích nguyên lý khi Founder hỏi; mỗi đề xuất có: vấn đề, các cách, cách khuyên chọn, lý do, hệ quả.
-- **Hỏi trước** khi: xóa (luôn chuyển vào Thùng rác, không xóa hẳn), tải lên bất kỳ đâu (R2, GitHub, Drive), ghi ZAIOS Core, đụng `E:\Nam-Nao2` hay bộ não thật, đổi chuẩn nén.
-- Thử bộ cài và công cụ chỉ trên bản sao trong `%TEMP%\zaios_<việc>\` (công cụ nhận biến `XUONG_REPO`, `XUONG_KHO_NANG` để trỏ sang bản sao). Không đặt dữ liệu thử trong `D:\ductuenam`.
+- **Hỏi trước** khi: xóa (luôn chuyển vào Thùng rác, không xóa hẳn), tải lên bất kỳ đâu (R2, GitHub, Drive), ghi ZAIOS Core, đụng `<BO_NAO_THAT>` hay bộ não thật, đổi chuẩn nén.
+- Thử bộ cài và công cụ chỉ trên bản sao trong `%TEMP%\zaios_<việc>\` (công cụ nhận biến `XUONG_REPO`, `XUONG_KHO_NANG` để trỏ sang bản sao). Không đặt dữ liệu thử trong `<TRAM_0>`.
 - Việc nặng, lặp (nén hàng trăm cảnh): giao Antigravity bằng phiếu tự đủ, kiểm ngẫu nhiên kết quả. Việc cần mắt (gắn nhãn): tác tử con theo lô + một người soát chéo độc lập.
 - "Xong" phải kèm bằng chứng chạy thật (`kiem_kho.py` ra `KHO SẠCH`, số tệp, sha256).
 - Không dùng tên đơn vị cũ của mã kế thừa ở bất kỳ đâu, trừ thông báo bản quyền MIT bắt buộc trong `third_party/`.

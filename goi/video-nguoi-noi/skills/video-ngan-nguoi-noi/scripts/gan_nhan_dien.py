@@ -91,7 +91,7 @@ def gan(du_an, h=None):
             loc.append(f"anullsrc=r=48000:cl=stereo,atrim=0:{do_dai(f):.3f}[a{i}]")
         nhan.append(f"[v{i}][a{i}]")
     loc.append("".join(nhan) + f"concat=n={len(phan)}:v=1:a=1[v][a];[a]alimiter=limit=0.95:level=0[ao]")
-    lenh += ["-filter_complex", ";".join(loc), "-map", "[v]", "-map", "[ao]", "-c:v", "libx264", "-crf", "16", "-preset", "medium",
+    lenh += ["-filter_complex", ";".join(loc), "-map", "[v]", "-map", "[ao]", "-c:v", "libx264", "-threads", "4", "-crf", "16", "-preset", "medium",
              "-c:a", "aac", "-b:a", "256k", "-movflags", "+faststart", str(ra)]
     subprocess.run(lenh, check=True)
 

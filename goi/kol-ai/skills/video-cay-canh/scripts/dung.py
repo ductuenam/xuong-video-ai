@@ -85,7 +85,11 @@ def main():
         thu_nhac = None
     else:
         thu_nhac = Path(gt) if gt else Path(__file__).resolve().parent.parent / "assets" / "nhac-mau"
-    nhac = sorted(p for p in thu_nhac.glob("*") if p.suffix.lower() in (".mp3", ".m4a", ".wav")) if thu_nhac else []
+    nhac = sorted(p for p in thu_nhac.glob("*") if p.suffix.lower() in (".mp3", ".m4a", ".wav")) if (thu_nhac and thu_nhac.is_dir()) else []
+    if not gt and thu_nhac is not None and not nhac and XUONG.get("xuong"):
+        kho_nhac = Path(XUONG["xuong"]) / "tai-nguyen" / "nhac"
+        if kho_nhac.is_dir():
+            nhac = sorted(p for p in kho_nhac.rglob("*") if p.is_file() and p.suffix.lower() in (".mp3", ".m4a", ".wav"))
     kk = (thu_nhac / "khong-khi.json") if thu_nhac else None
     khong_khi = json.loads(kk.read_text(encoding="utf-8")) if kk and kk.is_file() else {}
     da_dung = []

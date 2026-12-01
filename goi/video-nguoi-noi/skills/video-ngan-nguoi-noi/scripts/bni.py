@@ -422,14 +422,16 @@ def main():
         (da / "nhac.txt").write_text(chon_nhac(b, so), encoding="utf-8")
     print("✔ nhạc:", (da / "nhac.txt").read_text(encoding="utf-8").strip())
 
-    # 2. Clip kho cho chế độ không mặt: khớp ngành trước, rồi cảnh hợp mọi nghề, rồi nền màu
+    # 2. Clip/ảnh kho cho chế độ không mặt: khớp ngành trước, rồi cảnh hợp mọi nghề, rồi nền màu
     kho, kho_ds = kho_canh(h)
-    tu_khoa = {}
+    tu_khoa = {ma: r.get("tu_khoa", "") for ma, r in kho_ds.items()}
     if (kho / "chi-muc.csv").exists():
-        tu_khoa = {r["ma"]: r.get("tu_khoa", "") for r in csv.DictReader((kho / "chi-muc.csv").open(encoding="utf-8-sig"))}
+        for r in csv.DictReader((kho / "chi-muc.csv").open(encoding="utf-8-sig")):
+            if r.get("ma") and not tu_khoa.get(r["ma"]):
+                tu_khoa[r["ma"]] = r.get("tu_khoa", "")
     co = {}
     for ma, r in kho_ds.items():
-        if not any("CO MAT" in x.upper() for x in r["file"].relative_to(kho).parts[:-1]) \
+        if not any("CO MAT" in x.upper() for x in r["file"].parts[:-1]) \
                 and not any(t in (r["mo_ta"] or "").lower() for t in HOAT_HINH):
             co[ma] = r
     nganh = [khong_dau(x) for x in b.get("nganh", []) if len(khong_dau(x)) >= 4]

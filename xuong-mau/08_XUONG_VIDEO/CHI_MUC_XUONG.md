@@ -13,6 +13,7 @@
 > 5. **"Dọn rác tạm video"** hoặc **"Dọn dự án video cũ"** *(giải phóng dung lượng ổ đĩa an toàn, giữ nguyên thành phẩm)*
 > 6. **"Edit video giới thiệu bản thân tôi tự quay"** *(giữ nguyên lời thật, thêm chữ nhấn, ảnh thật, nhạc nhẹ)*
 > 7. **"Làm video chia sẻ kiến thức về `<chủ đề>`"** *(không cần quay người, có giọng đọc và sơ đồ minh họa)*
+> 8. **"Xem kho ngành"** hoặc **"Tải gói ngành `<tên ngành>`"** *(xem và tải thêm ảnh/video chuyên sâu từ 15 ngành nghề chỉ vài chục MB)*
 
 | Nhóm | Làm được | Câu lệnh mẫu | Cần chuẩn bị thêm |
 |---|---|---|---|
@@ -24,13 +25,13 @@
 **Trước khi làm:** việc nào có ghi "Cần chuẩn bị thêm" thì kiểm lại thật theo `CHUAN_BI_THEM.md`. Đủ thì làm luôn. Thiếu thì báo người dùng thiếu gì, cách chuẩn bị, và đề xuất cách làm được ngay.
 
 ## 2. Lấy lời và dữ liệu ở đâu
-Đọc `BAN_DO_BO_NAO.md`: hỗ trợ cả **Bộ Não Đơn Giản** (ngăn `01_`–`06_`) lẫn **Trạm ZAIOS** (kết hợp 2 lớp **Bộ Não Founder + Bộ Não Thương Hiệu**, chỉ tra qua chỉ mục để tiết kiệm token). Khi cần ảnh/video minh họa, luôn ưu tiên **ảnh thật trong Bộ Não → kho 838+ ảnh WebP đa ngành (`tai-nguyen/anh/CHI_MUC.md`) & hoạt cảnh (`tai-nguyen/canh/CHI_MUC.md`) của Xưởng → AI vẽ ảnh minh họa khái niệm (nếu công cụ hỗ trợ) → chữ nhấn & sơ đồ**. Không bịa; thiếu thì hỏi.
+Đọc `BAN_DO_BO_NAO.md`: hỗ trợ cả **Bộ Não Đơn Giản** (ngăn `01_`–`06_`) lẫn **Trạm ZAIOS** (kết hợp 2 lớp **Bộ Não Founder + Bộ Não Thương Hiệu**, chỉ tra qua chỉ mục để tiết kiệm token). Khi cần ảnh/video minh họa, luôn ưu tiên **ảnh thật trong Bộ Não → kho ảnh minh họa dọc (`tai-nguyen/anh/CHI_MUC.md`, mặc định 245 ảnh cốt lõi, có thể tải thêm tới 838 ảnh qua 15 gói ngành) & hoạt cảnh (`tai-nguyen/canh/CHI_MUC.md`) của Xưởng → AI vẽ ảnh minh họa khái niệm (nếu công cụ hỗ trợ) → chữ nhấn & sơ đồ**. Không bịa; thiếu thì hỏi.
 
 ## 3. Tài nguyên (L2: mở `CHI_MUC.md` của đúng loại, không mở lần lượt tệp)
 | Loại | Chỉ mục | Ghi chú |
 |---|---|---|
 | Cảnh trám | `tai-nguyen/canh/CHI_MUC.md` | Xem ảnh `tai-nguyen/canh/xem-truoc/<mã>.jpg` khi cần nhìn |
-| Ảnh minh họa đa ngành | `tai-nguyen/anh/CHI_MUC.md` | Ảnh dọc 9:16 WebP sắc nét; lọc theo Ngành, Nhóm, Khung; xem `tai-nguyen/anh/xem-truoc/<mã>.jpg` |
+| Ảnh minh họa đa ngành | `tai-nguyen/anh/CHI_MUC.md` | Ảnh dọc 9:16 sắc nét; lọc theo Ngành, Nhóm, Khung; xem `tai-nguyen/anh/xem-truoc/<mã>.jpg` |
 | Nhạc nền | `tai-nguyen/nhac/CHI_MUC.md` | Không phát lại nguyên tệp nhạc |
 | Tiếng hiệu ứng | `tai-nguyen/am/CHI_MUC.md` | |
 

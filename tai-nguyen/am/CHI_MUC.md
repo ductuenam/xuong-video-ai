@@ -1,6 +1,6 @@
 # CHỈ MỤC TIẾNG HIỆU ỨNG
 
-> ⚠ Chưa rõ nguồn và giấy phép: xác minh hoặc thay bằng tiếng CC0 trước khi phát hành.
+> AI đọc tệp này để chọn tiếng theo **Nhóm**, **Điểm nhấn** và **Dùng khi**; đặt giây mạnh nhất trùng lúc hình hoặc chữ xuất hiện.
 
 Tổng: 47. Cột "Gói": ★ = có trong gói cốt lõi/nhẹ; tên ngành = gói mở rộng theo ngành. Tên tệp = `<mã>_<mô-tả-ngắn>`; AI tìm theo mã và mô tả trong bảng này, không đoán theo tên tệp.
 

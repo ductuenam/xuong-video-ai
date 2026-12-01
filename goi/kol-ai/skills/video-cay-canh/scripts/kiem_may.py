@@ -42,9 +42,14 @@ def main():
             dong(True, "Không lót nhạc: chỉ xuất bản không nhạc, chọn nhạc lúc đăng")
         else:
             q = Path(nh) if nh else Path(__file__).resolve().parent.parent / "assets" / "nhac-mau"
-            n = len([x for x in q.glob("*") if x.suffix.lower() in (".mp3", ".m4a", ".wav")]) if q.is_dir() else 0
-            ten = f"Thư mục nhạc riêng: {n} bài" if nh else f"Nhạc mẫu CC0 đi kèm gói: {n} bài"
-            tot &= dong(n > 0, ten, "Thêm nhạc có bản quyền, để trống thu_muc_nhac (dùng nhạc mẫu) hoặc điền \"khong\".")
+            files_nhac = [x for x in q.glob("*") if x.suffix.lower() in (".mp3", ".m4a", ".wav")] if q.is_dir() else []
+            if not nh and not files_nhac and XUONG.get("xuong"):
+                kho_nhac = Path(XUONG["xuong"]) / "tai-nguyen" / "nhac"
+                if kho_nhac.is_dir():
+                    files_nhac = [x for x in kho_nhac.rglob("*") if x.is_file() and x.suffix.lower() in (".mp3", ".m4a", ".wav")]
+            n = len(files_nhac)
+            ten = f"Thư mục nhạc riêng: {n} bài" if nh else f"Nhạc nền sẵn sàng trong xưởng: {n} bài"
+            tot &= dong(n > 0, ten, "Thêm nhạc có bản quyền, để trống thu_muc_nhac (dùng nhạc kho xưởng) hoặc điền \"khong\".")
         if cfg.get("shop", {}).get("ten", "").startswith("Tên shop"):
             tot = dong(False, "Chưa điền thông tin shop trong cau-hinh.json", "Điền mục shop (tên, số điện thoại, phong cách).")
     print("\nMÁY SẴN SÀNG" if tot else "\nCÒN MỤC ✘ — sửa theo hướng dẫn rồi chạy lại")

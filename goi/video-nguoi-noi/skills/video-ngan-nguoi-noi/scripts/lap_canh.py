@@ -119,8 +119,11 @@ def hoat_hinh(ma):
 
 
 def co_mat(p):
-    return any("CO MAT" in x.upper() for x in p.relative_to(kho).parts[:-1])
+    return any("CO MAT" in x.upper() for x in p.parts[:-1])
 
+
+from chung import anh_thanh_clip
+ANH_TINH = {".webp", ".jpg", ".jpeg", ".png"}
 
 co_mat_ds = []
 for ma in can:
@@ -138,6 +141,8 @@ for ma in can:
         continue
     if tim is None:
         thieu.append(ma)
+    elif tim.suffix.lower() in ANH_TINH:
+        anh_thanh_clip(tim, dich)
     else:
         shutil.copy2(tim, dich)
 if thieu or co_mat_ds:

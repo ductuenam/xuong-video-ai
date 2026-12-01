@@ -20,7 +20,7 @@ Chạy ngay trong thư mục bộ não, chạy nền và chờ xong, không ch�
 
 ## Các bước
 
-1. Kiểm thư mục đang mở là **Bộ Não AI** (có `INDEX.md` và ngăn `01_...`) **hoặc Trạm ZAIOS** (có `ZAIOS.md` và thư mục `data/` hoặc `workspace/`). Không phải cả hai thì dừng, nhắc mở đúng thư mục Bộ Não AI hoặc thư mục gốc Trạm ZAIOS rồi gõ lại.
+1. Kiểm thư mục đang mở là **Bộ Não AI** (có `INDEX.md` và ngăn `01_...`) **hoặc Trạm ZAIOS** (có `ZAIOS.md` và thư mục `data/` hoặc `workspace/`). Không phải cả hai thì dừng, nhắc mở đúng thư mục Bộ Não AI hoặc thư mục gốc Trạm ZAIOS rồi gõ lại. **Riêng nếu phát hiện `workspace/xuong-video/xuong.json` hoặc `.claude/xuong-video.json` có `"che_do": "tram-so-0"`** thì dừng ngay không chạy LỆNH tải từ mạng (đây là Trạm gốc số 0 nơi xuất bản; nếu Chủ trạm muốn đóng gói phát hành kho cho học viên thì chuyển sang skill `quan-tri-dong-goi-xuong-video`).
 2. **Xem trước:** chạy LỆNH với `XUONG_XEM=1`. Lệnh in khối `XEM TRƯỚC`, không thay đổi gì.
    - Có `ĐÃ LÀ BẢN MỚI NHẤT` và không có mục "Bản cũ": báo một câu "Xưởng đang là bản mới nhất (bản …), không cần làm gì." Xong.
    - Có bản mới: kể ngắn cho học viên: bản đang có → bản mới, **có gì mới** (từng ý một dòng), sẽ tải khoảng bao nhiêu MB, tệp gốc nào học viên đã sửa sẽ được cất sao lưu, những gì giữ nguyên. Hỏi: **"Cập nhật nhé?"**
@@ -33,7 +33,7 @@ Chạy ngay trong thư mục bộ não, chạy nền và chờ xong, không ch�
 6. Học viên nói **"dọn rác tạm video"**: kiểm tra thư mục tạm `%TEMP%\video-ngan\` (Windows) hoặc `/tmp/video-ngan/` (Mac) — chỉ xóa phần sót lại trong đúng thư mục `video-ngan` (không đụng phần mềm khác) rồi báo gọn đã giải phóng bao nhiêu MB.
 7. Học viên nói **"dọn dự án video cũ"** (hoặc *"ổ đầy"*): liệt kê các thư mục trong `<Xưởng>/du-an/` kèm ngày tạo và dung lượng (gợi ý các thư mục cũ hơn 30 ngày), khẳng định **giữ nguyên 100% video thành phẩm trong `<Xưởng>/thanh-pham/`**, hỏi học viên chọn & xác nhận **OK** rồi mới **chuyển vào Thùng rác** (tuyệt đối không xóa vĩnh viễn).
 8. Học viên nói **"xem kho ngành"** / **"có gói tài nguyên ngành nào"**: chạy LỆNH với biến `XUONG_XEM_NGANH=1`, trình bày danh sách các gói ngành bằng tiếng Việt dễ hiểu (tên ngành, số ảnh/cảnh, dung lượng, trạng thái đã tải hay chưa).
-9. Học viên nói **"tải gói ngành `<tên>`"** (ví dụ *"tải kho ngành làm đẹp"*, *"tải kho ngành công nghệ AI"*): đối chiếu mã ngành từ bước 8, báo dung lượng tải (~2–3 MB với gói ảnh ngành) và hỏi **OK**, rồi chạy LỆNH với biến `XUONG_THEM_NGANH=<ma-nganh>`. Từ lần sau khi học viên nhắn **"đồng bộ tài nguyên video"**, hệ thống sẽ **tự động cập nhật đúng gói chung và các gói ngành máy đã tải**, không tải thừa gói ngành khác.
+9. Học viên nói **"tải gói ngành `<tên>`"** (ví dụ *"tải kho ngành làm đẹp"*, *"tải kho ngành công nghệ AI"*): đối chiếu mã ngành từ bước 8, báo đúng dung lượng tải in ở bước 8 (thường từ 2–44 MB tùy ngành; riêng gói `cong-nghe-ai` khoảng 485 MB) và hỏi **OK**, rồi chạy LỆNH với biến `XUONG_THEM_NGANH=<ma-nganh>`. Từ lần sau khi học viên nhắn **"đồng bộ tài nguyên video"**, hệ thống sẽ **tự động cập nhật đúng gói chung và các gói ngành máy đã tải**, không tải thừa gói ngành khác.
 
 ## Luật
 

@@ -1,6 +1,6 @@
 # Xưởng Video AI
 
-Kho chuẩn của bộ làm video cài vào **Bộ Não AI** hoặc **Trạm ZAIOS** bằng **một câu lệnh**. Trạng thái: mã **0.2.14** (0.2.14: hoàn thiện lệnh đồng bộ trên Trạm ZAIOS; 0.2.13: cầu nối 2 chế độ Bộ Não Đơn Giản + Trạm ZAIOS 2 lớp Founder/Thương hiệu & Thác chọn ảnh minh họa 4 tầng; 0.2.12: thêm gói video giữ lời thật + video chia sẻ kiến thức; 0.2.11: UX thân thiện cho người mới không thuật ngữ kỹ thuật + lệnh "dọn rác tạm video" & "dọn dự án video cũ" an toàn vào Thùng rác; 0.2.10: hỗ trợ song song Claude + Antigravity, nhắn "đồng bộ tài nguyên video" tự kiểm & cập nhật; 0.2.9: kho 31 nhạc, 47 tiếng, BNI bỏ câu dịch máy móc, dựng theo bộ nhớ còn trống; 0.2.7: cập nhật xem trước + sao lưu tệp học viên sửa + dọn bộ cài cũ 24/11; 0.2.8: nhạc tự khớp video, tiếng khớp điểm nhấn, học viên tự thêm nhạc/tiếng đúng chuẩn; bộ cài Windows đã thử thật từ GitHub trên bộ não mới tinh 25/11; skill BNI bản 2.2: khung 5 nhịp không cứng, bài 30 hoặc 60 giây, ảnh riêng từng bài, giọng tự quay, chặn lời hứa ngành có quy định; cập nhật nhanh `/cap-nhat-xuong` chỉ tải phần bổ sung; Mac chưa thử trên máy thật); tài nguyên **v2** (226 cảnh, 31 nhạc, 47 tiếng) trên Cloudflare R2.
+Kho chuẩn của bộ làm video cài vào **Bộ Não AI** hoặc **Trạm ZAIOS** bằng **một câu lệnh**. Trạng thái: mã **0.3.0** (chuẩn hóa 4 gói / 13 skill theo cấu trúc `assets/`, thêm kho ảnh minh họa dọc đa ngành + 15 gói mở rộng theo ngành, bảo toàn skill trên Trạm ZAIOS khi cập nhật hệ thống, hỗ trợ song song Claude + Antigravity); tài nguyên **v3** (838 ảnh minh họa dọc, 325 video cảnh, 31 nhạc nền, 47 tiếng hiệu ứng — chia thành Kho Chung Cốt Lõi + 15 Gói Ngành) trên Cloudflare R2.
 
 ## Cài & Đồng bộ (học viên — hỗ trợ cả Claude và Antigravity)
 
@@ -21,14 +21,14 @@ Mở **Claude** hoặc **Antigravity** **đúng thư mục Bộ Não AI**, dán 
 
 | Thư mục | Nội dung |
 |---|---|
-| `goi/video-nguoi-noi/` | Edit video, video BNI, video người nói: 1 skill, 2 agent. Không cần chuẩn bị gì |
+| `goi/video-nguoi-noi/` | Edit video, video BNI, video người nói & đồng bộ xưởng: 2 skill, 2 agent. Không cần chuẩn bị gì |
 | `goi/cat-ghep-quang-cao/` | Cắt livestream, quảng cáo, ảnh bìa, HyperFrames: 3 skill, 1 agent (ảnh bìa vẽ AI cần khóa Google) |
 | `goi/kol-ai/` | KOL AI, lookbook, nghỉ dưỡng, cây cảnh: 5 skill, 20 agent (cần Muse + Claude in Chrome) |
 | `goi/video-gioi-thieu-va-chia-se/` | Video tự quay giữ lời thật, video chia sẻ kiến thức: 2 skill + 1 bộ dựng dùng chung, gọi lại `video-nguoi-noi`. Không cần chuẩn bị gì |
 | `xuong-mau/08_XUONG_VIDEO/` | Khung ngăn mới sẽ chép vào bộ não học viên |
-| `tai-nguyen/<loai>/` | Chỉ mục từng loại (cảnh, nhạc, tiếng) theo một khuôn chung. **Không chứa video, nhạc** (để ở R2) |
+| `tai-nguyen/<loai>/` | Chỉ mục từng loại (`canh`, `anh`, `nhac`, `am`) theo một khuôn chung. **Không chứa ảnh/video/nhạc nặng** (để ở R2) |
 | `cong-cu/` | Công cụ làm kho cho người làm kho (không phát cho học viên) |
-| `_kho-nang/` | Lối tắt sang `E:\xuong-video-ai-kho\` (video, zip, báo cáo). Không lên GitHub |
+| `_kho-nang/` | Lối tắt sang kho lưu trữ nặng ngoài Git (video, ảnh gốc, zip, báo cáo). Không lên GitHub |
 | `cai/` | Bộ cài một câu lệnh: `cai.ps1` (Windows), `cai.sh` (Mac), `cai_xuong.py` (phần chính) |
 | `phieu/` | Phiếu giao việc nội bộ, không đưa lên GitHub công khai |
 | `third_party/` | Giấy phép MIT của mã kế thừa |

@@ -55,7 +55,7 @@ DAU = {
              '> Giấy phép từng bài ở cột `giay_phep` của `chi-muc.csv` (`cc0`, `pixabay`): dùng trong video được, **không phát lại nguyên tệp**. Chi tiết: `NGUON.md`.',
              '> Chọn bài theo **Tâm trạng** (từ điển cố định: vui, am-ap, soi-dong, tin-cay, sang-trong, thu-gian, cam-xuc, truyen-cam-hung, a-dong, thanh-tinh) và **Hợp video**; ghi mã bài vào `nhac.txt`. Máy tự cắt đúng độ dài video, tự bắt đầu ở cột Bắt đầu, bài ngắn thì tự nối vòng.'],
     'am': ['# CHỈ MỤC TIẾNG HIỆU ỨNG', '',
-           '> ⚠ Chưa rõ nguồn và giấy phép: xác minh hoặc thay bằng tiếng CC0 trước khi phát hành.'],
+           '> AI đọc tệp này để chọn tiếng theo **Nhóm**, **Điểm nhấn** và **Dùng khi**; đặt giây mạnh nhất trùng lúc hình hoặc chữ xuất hiện.'],
 }
 CHU_GIAI = {
     'canh': 'Cột: **Gói** (`★` = gói cốt lõi/nhẹ; tên ngành = gói mở rộng theo ngành) · **Máy** = chuyển động máy quay · **Chữ** = chỗ trống đặt phụ đề · **Dấu** = chữ/dấu in sẵn (`khong` = sạch). Đầy đủ cột ở `chi-muc.csv`.',

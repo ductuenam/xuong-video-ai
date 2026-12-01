@@ -21,7 +21,8 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[1]
 BAN_KE_P = Path(__file__).resolve().parent / "ban_ke_dong_bo.json"
 
-THU_MUC_QUET_RO_RI = ("goi", "cai", "cong-cu", "xuong-mau", "tai-nguyen")
+THU_MUC_QUET_RO_RI = ("goi", "cai", "cong-cu", "xuong-mau", "tai-nguyen", "docs")
+TEP_GOC_QUET_RO_RI = ("AGENTS.md", "README.md", "PHIEN_BAN.json")
 DUOI_NHI_PHAN_BO_QUA_TEXT = {
     ".mp3", ".wav", ".m4a", ".aac", ".ogg", ".flac",
     ".mp4", ".mov", ".mkv", ".webm",
@@ -255,47 +256,53 @@ def kiem_ro_ri(goc_repo: Path = REPO) -> int:
             loi.append(f"cau-truc-skill: {sk.relative_to(goc_repo).as_posix()} chứa mục ngoài chuẩn SOP-03: {la}")
 
     # 2. Quét tệp media nặng & nội dung văn bản nhạy cảm
-    so_tep = 0
+    ds_tep_quet = []
+    for ten_goc in TEP_GOC_QUET_RO_RI:
+        fg = goc_repo / ten_goc
+        if fg.is_file():
+            ds_tep_quet.append(fg)
     for tm in THU_MUC_QUET_RO_RI:
         goc_tm = goc_repo / tm
-        if not goc_tm.is_dir():
+        if goc_tm.is_dir():
+            ds_tep_quet.extend(sorted(goc_tm.rglob("*")))
+
+    so_tep = 0
+    for p in ds_tep_quet:
+        if not p.is_file() or any(x in p.parts for x in ("__pycache__", "node_modules", ".git")):
             continue
-        for p in sorted(goc_tm.rglob("*")):
-            if not p.is_file() or any(x in p.parts for x in ("__pycache__", "node_modules", ".git")):
-                continue
-            so_tep += 1
-            rel = p.relative_to(goc_repo).as_posix()
-            duoi = p.suffix.lower()
+        so_tep += 1
+        rel = p.relative_to(goc_repo).as_posix()
+        duoi = p.suffix.lower()
 
-            if duoi in {".mp4", ".webp", ".mov", ".mkv", ".avi", ".kdbx"}:
-                loi.append(f"tep-nang-cam: {rel} ({p.stat().st_size / 1e6:.2f} MB)")
-                continue
-            if duoi in {".mp3", ".wav", ".m4a", ".flac"}:
-                co_mb = p.stat().st_size / 1e6
-                if not rel.startswith(nhac_cho_phep) or co_mb > tran_mb:
-                    loi.append(f"am-thanh-ngoai-mau: {rel} ({co_mb:.2f} MB)")
-                continue
-            if duoi in DUOI_NHI_PHAN_BO_QUA_TEXT:
-                continue
+        if duoi in {".mp4", ".webp", ".mov", ".mkv", ".avi", ".kdbx"}:
+            loi.append(f"tep-nang-cam: {rel} ({p.stat().st_size / 1e6:.2f} MB)")
+            continue
+        if duoi in {".mp3", ".wav", ".m4a", ".flac"}:
+            co_mb = p.stat().st_size / 1e6
+            if not rel.startswith(nhac_cho_phep) or co_mb > tran_mb:
+                loi.append(f"am-thanh-ngoai-mau: {rel} ({co_mb:.2f} MB)")
+            continue
+        if duoi in DUOI_NHI_PHAN_BO_QUA_TEXT:
+            continue
 
-            try:
-                nd = p.read_text(encoding="utf-8")
-            except UnicodeDecodeError:
+        try:
+            nd = p.read_text(encoding="utf-8")
+        except UnicodeDecodeError:
+            continue
+        for nhan, rx, ngoai_le in mau_chan:
+            if rel in ngoai_le:
                 continue
-            for nhan, rx, ngoai_le in mau_chan:
-                if rel in ngoai_le:
-                    continue
-                for so_dong, dong in enumerate(nd.splitlines(), 1):
-                    if rx.search(dong):
-                        loi.append(f"{nhan}: {rel}:L{so_dong}")
-                        break
+            for so_dong, dong in enumerate(nd.splitlines(), 1):
+                if rx.search(dong):
+                    loi.append(f"{nhan}: {rel}:L{so_dong}")
+                    break
 
     if loi:
         print(f"✘ KIỂM RÒ RỈ THẤT BẠI ({len(loi)} lỗi trên {so_tep} tệp):")
         for d in loi:
             print(f"  - {d}")
         return 1
-    print(f"✔ KIỂM RÒ RỈ XANH (0 lỗi trên {so_tep} tệp trong {', '.join(THU_MUC_QUET_RO_RI)})")
+    print(f"✔ KIỂM RÒ RỈ XANH (0 lỗi trên {so_tep} tệp trong toàn kho)")
     return 0
 
 

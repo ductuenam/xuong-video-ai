@@ -38,7 +38,7 @@ updated: 2026-11-30
 ## 4. Việc Founder phải tự làm (Claude không làm thay)
 
 - Tạo bucket R2, gắn tên miền, bật đọc công khai cho bucket đó.
-- Tạo khóa R2 (API token) và lưu vào két KeePassXC (`D:\ZAIOS_VAULT\zaios.kdbx`, dự án `xuong-video-ai`); khi đẩy lên chạy qua `secrets run xuong-video-ai` (AI không thấy khóa).
+- Tạo khóa R2 (API token) và lưu vào két KeePassXC (`<VAULT_NGOAI_TRAM>/zaios.kdbx`, dự án `xuong-video-ai`); khi đẩy lên chạy qua `secrets run xuong-video-ai` (AI không thấy khóa).
 - Quyết định có giữ 3 bài nhạc Pixabay hay thay bằng nhạc CC0.
 - Kho GitHub `ductuenam/xuong-video-ai` tạo ngày 25/11/2026, nay đã **công khai** (bộ cài tải mã từ đây, không cần tài khoản). Không đưa khóa, nhạc, video vào kho mã.
 
@@ -51,7 +51,7 @@ Gói miễn phí của R2: 10 GB lưu trữ mỗi tháng, 1 triệu lượt ghi 
    - Khóa R2 (chỉ quyền bucket `xuong-video-ai`) nằm trong két KeePassXC, nhóm `xuong-video-ai`, đã khai báo tên ở dự án secrets `xuong-video-ai` (25/11).
    - Xem trước: `python -X utf8 cong-cu/tai_len_r2.py`
    - Tải lên (Founder nhập mật khẩu két ở cửa sổ Windows, 8 giờ một lần):
-     `cd D:\ductuenam\app; python -B -m zaios_core --root D:\ductuenam secrets run xuong-video-ai -- python -X utf8 cong-cu/tai_len_r2.py --ghi`
+     `python -B -m app.zaios_core --root <TRAM_0> secrets run xuong-video-ai -- python -X utf8 cong-cu/tai_len_r2.py --ghi`
      Gói đã có và khớp thì bỏ qua; đã có mà khác thì dừng, không ghi đè.
    - v1 đã tải lên và kiểm công khai ĐẠT ngày 25/11/2026.
    - Kiểm qua tên miền công khai: `python -X utf8 cong-cu/tai_len_r2.py --kiem-cong-khai`

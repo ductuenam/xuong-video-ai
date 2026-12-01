@@ -76,7 +76,7 @@ Khi Founder giao nhiệm vụ **đưa một thể loại video / bộ skill mớ
    # 1) Xem trước:
    python -X utf8 cong-cu/tai_len_r2.py
    # 2) Tải lên (Founder nhập mật khẩu két KeePassXC):
-   cd D:\ductuenam\app; python -B -m zaios_core --root D:\ductuenam secrets run xuong-video-ai -- python -X utf8 cong-cu/tai_len_r2.py --ghi
+   python -B -m app.zaios_core --root <TRAM_0> secrets run xuong-video-ai -- python -X utf8 cong-cu/tai_len_r2.py --ghi
    # 3) Kiểm tra đường dẫn công khai & khớp sha256:
    python -X utf8 cong-cu/tai_len_r2.py --kiem-cong-khai
    ```
@@ -92,7 +92,7 @@ Khi Founder giao nhiệm vụ **đưa một thể loại video / bộ skill mớ
 
 ## 2. Cổng Kiểm Bắt Buộc Trước Khi Push (100% Phải ĐẠT)
 
-Chạy từ thư mục gốc kho mã `D:\ductuenam\workspace\zenotera-ai-academy\repos\xuong-video-ai`:
+Chạy từ thư mục gốc kho mã `<KHO_MA_XUONG_VIDEO_AI>`:
 
 ```powershell
 python -I -X utf8 cong-cu/kiem_kho.py

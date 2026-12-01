@@ -125,32 +125,59 @@ def goc_kho_canh(h):
     return duong_dan(h, (h.get("khoCanh") or {}).get("thuMuc") or "tai-nguyen/canh")
 
 
+def goc_kho_anh(h):
+    """Gốc kho ảnh minh họa dọc 9:16: <xưởng>/tai-nguyen/anh."""
+    if XUONG:
+        return XUONG / "tai-nguyen" / "anh"
+    return duong_dan(h, "tai-nguyen/anh")
+
+
 def kho_canh(h):
-    """Đọc kho cảnh: trả về (gốc kho, {mã: {"ma", "nhom", "mo_ta", "file"}}).
-    Ưu tiên cột `tep` của chi-muc.csv (bỏ dòng trang_thai=an); cảnh không có trong chỉ mục (vd cua-toi/) tìm theo tên:
-    tệp bắt đầu bằng '<mã>_' hoặc đúng '<mã>.mp4'."""
+    """Đọc kho cảnh + kho ảnh minh họa: trả về (gốc kho cảnh, {mã: {"ma", "nhom", "mo_ta", "tu_khoa", "loai_nguon", "file"}}).
+    Ưu tiên cột `tep` của chi-muc.csv (bỏ dòng trang_thai=an) ở cả tai-nguyen/canh và tai-nguyen/anh; thêm tệp riêng trong cua-toi/."""
     import csv
     kho = goc_kho_canh(h)
+    kho_a = goc_kho_anh(h)
     cac, an = {}, set()
-    cm = kho / "chi-muc.csv"
-    if cm.is_file():
-        with cm.open(encoding="utf-8-sig") as f:
-            for r in csv.DictReader(f):
-                ma = (r.get("ma") or "").strip()
-                if not ma:
-                    continue
-                if (r.get("trang_thai") or "").strip() == "an":
-                    an.add(ma)
-                    continue
-                p = kho / (r.get("tep") or "")
-                if r.get("tep") and p.is_file():
-                    cac[ma] = {"ma": ma, "nhom": r.get("nhom", ""), "mo_ta": r.get("mo_ta", ""), "file": p}
+    for loai_ng, goc in (("canh", kho), ("anh", kho_a)):
+        cm = goc / "chi-muc.csv"
+        if cm.is_file():
+            with cm.open(encoding="utf-8-sig") as f:
+                for r in csv.DictReader(f):
+                    ma = (r.get("ma") or "").strip()
+                    if not ma:
+                        continue
+                    if (r.get("trang_thai") or "").strip() == "an":
+                        an.add(ma)
+                        continue
+                    p = goc / (r.get("tep") or "")
+                    if r.get("tep") and p.is_file():
+                        tk = ";".join(filter(None, [r.get("tu_khoa", ""), r.get("nganh", "")]))
+                        cac[ma] = {"ma": ma, "nhom": r.get("nhom", ""), "mo_ta": r.get("mo_ta", ""),
+                                   "tu_khoa": tk, "loai_nguon": loai_ng, "file": p}
     if kho.is_dir():
         for p in kho.rglob("*.mp4"):
             ma = p.stem.split("_")[0]
             if ma not in cac and ma not in an:
-                cac[ma] = {"ma": ma, "nhom": p.parent.name, "mo_ta": "", "file": p}
+                cac[ma] = {"ma": ma, "nhom": p.parent.name, "mo_ta": "", "tu_khoa": "", "loai_nguon": "canh", "file": p}
+    if kho_a.is_dir():
+        for p in kho_a.rglob("*"):
+            if p.is_file() and p.suffix.lower() in {".webp", ".jpg", ".jpeg", ".png"} and "xem-truoc" not in p.parts:
+                ma = p.stem.split("_")[0]
+                if ma not in cac and ma not in an:
+                    cac[ma] = {"ma": ma, "nhom": p.parent.name, "mo_ta": "", "tu_khoa": "", "loai_nguon": "anh", "file": p}
     return kho, cac
+
+
+def anh_thanh_clip(nguon: Path, dich: Path, giay: int = 8):
+    """Biến ảnh minh họa dọc 9:16 (ANxxxx.webp/.jpg/.png) thành clip dọc 1080×1920 zoom chậm mượt để dựng chung Remotion."""
+    dich.parent.mkdir(parents=True, exist_ok=True)
+    d_frames = giay * 25
+    vf = (f"scale=2160:3840:force_original_aspect_ratio=increase,crop=2160:3840,"
+          f"zoompan=z='1+0.05*on/{d_frames}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':"
+          f"d={d_frames}:s=1080x1920:fps=25,format=yuv420p")
+    chay(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-loop", "1", "-i", nguon,
+          "-t", str(giay), "-vf", vf, "-an", "-c:v", "libx264", "-threads", "4", "-preset", "fast", "-crf", "18", dich])
 
 
 def duong_dan(h, gia_tri):

@@ -81,12 +81,19 @@ class SaoLuu:
             h = sha(dich)
             if h != h_moi:
                 vt = self.cu.get(rel)
-                if vt is None:
-                    self.chua_ro.append(rel)
-                    self._cat(dich, rel)
-                elif h != vt:
-                    self.hv_sua.append(rel)
-                    self._cat(dich, rel)
+                tu_sinh_zaios = False
+                if dich.name == 'SKILL.md':
+                    try:
+                        tu_sinh_zaios = '<!-- AUTO-GENERATED từ home/skills/' in dich.read_text(encoding='utf-8', errors='ignore')[:600]
+                    except OSError:
+                        pass
+                if not tu_sinh_zaios:
+                    if vt is None:
+                        self.chua_ro.append(rel)
+                        self._cat(dich, rel)
+                    elif h != vt:
+                        self.hv_sua.append(rel)
+                        self._cat(dich, rel)
         if not self.xem:
             dich.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(src, dich)
