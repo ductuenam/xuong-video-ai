@@ -3,7 +3,7 @@
 > Giấy phép từng bài ở cột `giay_phep` của `chi-muc.csv` (`cc0`, `pixabay`): dùng trong video được, **không phát lại nguyên tệp**. Chi tiết: `NGUON.md`.
 > Chọn bài theo **Tâm trạng** (từ điển cố định: vui, am-ap, soi-dong, tin-cay, sang-trong, thu-gian, cam-xuc, truyen-cam-hung, a-dong, thanh-tinh) và **Hợp video**; ghi mã bài vào `nhac.txt`. Máy tự cắt đúng độ dài video, tự bắt đầu ở cột Bắt đầu, bài ngắn thì tự nối vòng.
 
-Tổng: 31. Cột "Nhẹ" ★ = có trong gói nhẹ. Tên tệp = `<mã>_<mô-tả-ngắn>`; AI tìm theo mã và mô tả trong bảng này, không đoán theo tên tệp.
+Tổng: 31. Cột "Gói": ★ = có trong gói cốt lõi/nhẹ; tên ngành = gói mở rộng theo ngành. Tên tệp = `<mã>_<mô-tả-ngắn>`; AI tìm theo mã và mô tả trong bảng này, không đoán theo tên tệp.
 
 | Nhóm | Ý nghĩa | Số |
 |---|---|---|
@@ -13,7 +13,7 @@ Cột: **Nhịp** = số nhịp/phút ước bằng máy · **Sức** = `vua`/`m
 
 ## Nhạc nền video ngắn (`nen-video-ngan`)
 
-| Mã | Nhẹ | Mô tả | Tâm trạng | Từ khóa | Nhịp | Sức | Hợp video | Bắt đầu |
+| Mã | Gói | Mô tả | Tâm trạng | Từ khóa | Nhịp | Sức | Hợp video | Bắt đầu |
 |---|---|---|---|---|---|---|---|---|
 | NH0001 | ★ | Nhạc hip hop vlog nhịp vừa, trống đều, vui và trẻ trung; giữa bài có đoạn lắng rồi vào lại beat (bài gốc: Vlog Hip Hop · ProducesPlatinum) | vui, am-ap | hip-hop, vlog, tre-trung, vui, nhe-nhang, doi-thuong, gioi-thieu, nhac-nen | ~92 | vua | bni, gioi-thieu-dn, day-hoc, tin-tuc | 0 hoặc 64 |
 | NH0002 | ★ | Nhạc phonk mạnh, bass dày, dồn dập suốt bài; rất to, phải hạ nhỏ khi có giọng nói (bài gốc: Charming Phonk · FreeMusicLab) | soi-dong, tin-cay | phonk, manh, don-dap, soi-dong, bass, quang-cao, ban-hang, thu-hut | ~129 | manh | quang-cao, ban-hang, chuyen-canh | 16 |

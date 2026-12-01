@@ -32,6 +32,8 @@ Chạy ngay trong thư mục bộ não, chạy nền và chờ xong, không ch�
 5. Học viên nói **"cài lại xưởng"** (xưởng hỏng): xem trước như bước 2, OK thì chạy LỆNH với `XUONG_CAI_LAI=1` (chạy đủ các bước sửa máy, vẫn giữ đồ học viên, không tải lại tài nguyên đã có).
 6. Học viên nói **"dọn rác tạm video"**: kiểm tra thư mục tạm `%TEMP%\video-ngan\` (Windows) hoặc `/tmp/video-ngan/` (Mac) — chỉ xóa phần sót lại trong đúng thư mục `video-ngan` (không đụng phần mềm khác) rồi báo gọn đã giải phóng bao nhiêu MB.
 7. Học viên nói **"dọn dự án video cũ"** (hoặc *"ổ đầy"*): liệt kê các thư mục trong `<Xưởng>/du-an/` kèm ngày tạo và dung lượng (gợi ý các thư mục cũ hơn 30 ngày), khẳng định **giữ nguyên 100% video thành phẩm trong `<Xưởng>/thanh-pham/`**, hỏi học viên chọn & xác nhận **OK** rồi mới **chuyển vào Thùng rác** (tuyệt đối không xóa vĩnh viễn).
+8. Học viên nói **"xem kho ngành"** / **"có gói tài nguyên ngành nào"**: chạy LỆNH với biến `XUONG_XEM_NGANH=1`, trình bày danh sách các gói ngành bằng tiếng Việt dễ hiểu (tên ngành, số ảnh/cảnh, dung lượng, trạng thái đã tải hay chưa).
+9. Học viên nói **"tải gói ngành `<tên>`"** (ví dụ *"tải kho ngành làm đẹp"*, *"tải kho ngành công nghệ AI"*): đối chiếu mã ngành từ bước 8, báo dung lượng tải (~2–3 MB với gói ảnh ngành) và hỏi **OK**, rồi chạy LỆNH với biến `XUONG_THEM_NGANH=<ma-nganh>`. Từ lần sau khi học viên nhắn **"đồng bộ tài nguyên video"**, hệ thống sẽ **tự động cập nhật đúng gói chung và các gói ngành máy đã tải**, không tải thừa gói ngành khác.
 
 ## Luật
 

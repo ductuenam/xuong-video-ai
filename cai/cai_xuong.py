@@ -341,12 +341,20 @@ def chuoi_bo_sung(pb, tu, den):
 
 
 def tep_cua_goi(nguon: Path, goi_canh: str):
-    """Đường dẫn trong zip (tai-nguyen/<loai>/<tep>) mà máy này cần theo chỉ mục mới: cảnh đúng gói nhẹ/đủ, mọi nhạc, tiếng."""
+    """Đường dẫn trong zip (tai-nguyen/<loai>/<tep>) mà máy này cần theo chỉ mục mới: cảnh cốt lõi, ảnh cốt lõi, mọi nhạc, tiếng."""
     hop = set()
-    for loai in ('canh', 'nhac', 'am'):
-        with open(nguon / 'tai-nguyen' / loai / 'chi-muc.csv', encoding='utf-8-sig') as f:
+    for loai in ('canh', 'anh', 'nhac', 'am'):
+        p = nguon / 'tai-nguyen' / loai / 'chi-muc.csv'
+        if not p.is_file():
+            continue
+        with open(p, encoding='utf-8-sig') as f:
             for x in csv.DictReader(f):
-                if x.get('chu', 'kho') != 'kho' or (loai == 'canh' and goi_canh not in x.get('goi', '').split(';')):
+                if x.get('chu', 'kho') != 'kho':
+                    continue
+                g = x.get('goi', '')
+                if loai == 'canh' and goi_canh not in g.split(';'):
+                    continue
+                if loai == 'anh' and g != 'cot-loi':
                     continue
                 for cot in ('tep', 'xem_truoc'):
                     if x.get(cot):
@@ -364,7 +372,28 @@ def ke_hoach_tai(pb, da, goi_canh):
     if chuoi:
         return 'bo-sung', chuoi, sum(g['mb'] for g in chuoi)
     can = [f'kho-canh-{goi_canh}', 'nhac-am']
+    if 'anh-cot-loi' in pb['goi_tai_nguyen']:
+        can.append('anh-cot-loi')
     return 'du', can, sum(pb['goi_tai_nguyen'][t]['mb'] for t in can)
+
+
+def goi_nganh_can_tai(pb, da, them_nganh):
+    """Danh sách (ma_ng, thong_tin) cần tải mới (theo yêu cầu) hoặc tự động cập nhật (đã cài trên máy mà có bản mới)."""
+    gn = pb.get('goi_nganh') or {}
+    da_tai = da.get('goi_da_tai') or {}
+    can = []
+    for ma_ng in them_nganh:
+        if ma_ng not in gn:
+            cb(f'Không có gói ngành "{ma_ng}". Dùng XUONG_XEM_NGANH=1 để xem danh sách gói ngành có sẵn.')
+            continue
+        if da_tai.get(f'nganh/{ma_ng}') != gn[ma_ng].get('phien_ban'):
+            can.append((ma_ng, gn[ma_ng]))
+    for k, v_cu in da_tai.items():
+        if k.startswith('nganh/'):
+            ma_ng = k.split('/', 1)[1]
+            if ma_ng in gn and gn[ma_ng].get('phien_ban') != v_cu and all(m != ma_ng for m, _ in can):
+                can.append((ma_ng, gn[ma_ng]))
+    return can
 
 
 def o_trong_gb(p: Path):
@@ -386,16 +415,18 @@ def kiem_o(may: Path, xuong: Path, mb_tai: int):
                  'Dọn bớt ổ (đổ Thùng rác, xóa video cũ không cần) rồi gõ lại lệnh cập nhật. Chưa có gì bị thay đổi.')
 
 
-def tai_nguyen(nguon: Path, may: Path, xuong: Path, goi_canh: str, sl=None):
+def tai_nguyen(nguon: Path, may: Path, xuong: Path, goi_canh: str, sl=None, them_nganh=()):
     pb = json.loads((nguon / 'PHIEN_BAN.json').read_text(encoding='utf-8'))
     da = json.loads((xuong / 'xuong.json').read_text(encoding='utf-8')) if (xuong / 'xuong.json').exists() else {}
     ptn = pb['phien_ban_tai_nguyen']
     kieu, ds, mb_tai = ke_hoach_tai(pb, da, goi_canh)
-    kiem_o(may, xuong, mb_tai)
+    ng_can = goi_nganh_can_tai(pb, da, them_nganh)
+    mb_ng = sum(g.get('mb', 0) for _, g in ng_can)
+    kiem_o(may, xuong, mb_tai + mb_ng)
     chuoi = ds if kieu == 'bo-sung' else None
     can = ds if kieu == 'du' else []
     if kieu == 'khong':
-        print(f'✔ tài nguyên {ptn} đã có, bỏ qua tải')
+        print(f'✔ tài nguyên cốt lõi {ptn} đã có, bỏ qua tải')
     elif chuoi:
         # Đang ở bản cũ: chỉ tải gói bổ sung (tệp mới/đổi), lọc theo gói nhẹ/đủ bằng chỉ mục mới của kho
         hop = tep_cua_goi(nguon, goi_canh)
@@ -434,13 +465,51 @@ def tai_nguyen(nguon: Path, may: Path, xuong: Path, goi_canh: str, sl=None):
                     moi += 1
             print(f'✔ {ten}: {moi} tệp mới, {giu} tệp đã có')
             z.unlink()  # gói zip đã giải nén, xóa cho nhẹ máy
-    # Chỉ mục: dòng của kho (lọc theo gói nhe/du, bỏ dòng ẩn) + giữ nguyên dòng của học viên
-    for loai in ('canh', 'nhac', 'am'):
-        src, dich = nguon / 'tai-nguyen' / loai, xuong / 'tai-nguyen' / loai
+
+    # Gói mở rộng theo ngành (chỉ tải ngành học viên yêu cầu hoặc đã cài trước đó mà có bản mới)
+    da_tai = dict(da.get('goi_da_tai') or {})
+    da_tai['cot-loi'] = ptn
+    for ma_ng, g in ng_can:
+        print(f'Tải gói ngành {g.get("ten", ma_ng)} ({g["mb"]} MB)...', flush=True)
+        z = tai(g['url'], may / 'tai-ve' / Path(g['url']).name, sha=g['sha256'], ten=f'ngành {ma_ng}')
+        moi = giu = 0
+        with zipfile.ZipFile(z) as zf:
+            for m in zf.infolist():
+                if m.is_dir() or 'cua-toi' in m.filename:
+                    continue
+                d = xuong / m.filename
+                if d.exists() and d.stat().st_size == m.file_size:
+                    giu += 1
+                    continue
+                d.parent.mkdir(parents=True, exist_ok=True)
+                with zf.open(m) as s, open(d, 'wb') as o:
+                    shutil.copyfileobj(s, o, 1 << 20)
+                moi += 1
+        print(f'✔ ngành {ma_ng}: {moi} tệp mới, {giu} tệp đã có')
+        z.unlink()
+        da_tai[f'nganh/{ma_ng}'] = g['phien_ban']
+
+    # Chỉ mục: chỉ ghi các dòng của gói cốt lõi + gói ngành đã cài (hoặc tệp đã có sẵn trên máy từ v2) + giữ nguyên đồ học viên
+    for loai in ('canh', 'anh', 'nhac', 'am'):
+        src_csv = nguon / 'tai-nguyen' / loai / 'chi-muc.csv'
+        if not src_csv.is_file():
+            continue
+        dich = xuong / 'tai-nguyen' / loai
         dich.mkdir(parents=True, exist_ok=True)
-        with open(src / 'chi-muc.csv', encoding='utf-8-sig') as f:
+        with open(src_csv, encoding='utf-8-sig') as f:
             r = csv.DictReader(f)
-            cot, kho = r.fieldnames, [x for x in r if goi_canh in x.get('goi', '').split(';')]
+            cot = r.fieldnames
+            kho = []
+            for x in r:
+                g = x.get('goi', '')
+                if loai == 'canh':
+                    chon = (goi_canh in g.split(';')) or (g in da_tai) or (dich / x['tep']).exists()
+                elif loai == 'anh':
+                    chon = (g == 'cot-loi') or (g in da_tai) or (dich / x['tep']).exists()
+                else:
+                    chon = True
+                if chon:
+                    kho.append(x)
         hv = []
         if (dich / 'chi-muc.csv').exists():
             # Giữ MỌI dòng không phải của kho (kể cả dòng học viên ghi thiếu nhãn chu=hoc-vien); cất bản cũ trước khi ghi lại
@@ -463,9 +532,9 @@ def tai_nguyen(nguon: Path, may: Path, xuong: Path, goi_canh: str, sl=None):
     import importlib
     import chung as kho_chung
     kho_chung = importlib.reload(kho_chung)  # đường dẫn đọc lúc nạp: nạp lại cho đúng xưởng này
-    for loai in ('canh', 'nhac', 'am'):
+    for loai in ('canh', 'anh', 'nhac', 'am'):
         kho_chung.sinh_md(loai)
-    return ptn
+    return ptn, da_tai
 
 
 VAI_THEO_SO = {'01': 'ho-so', '02': 'san-pham', '03': 'khach-hang', '04': 'giong-van', '05': 'quy-trinh', '06': 'media', '07': 'cong-ty'}
@@ -573,8 +642,20 @@ def main():
     # XUONG_XEM=1: chỉ xem trước sẽ làm gì, không thay đổi gì (Claude cho học viên xem rồi hỏi OK).
     # XUONG_DON_BAN_CU=1: học viên đã OK dọn bộ cài cũ ngày 24/11 (cứu đồ học viên trước, rồi Thùng rác).
     xem, don = bool(os.environ.get('XUONG_XEM')), bool(os.environ.get('XUONG_DON_BAN_CU'))
+    xem_nganh = bool(os.environ.get('XUONG_XEM_NGANH'))
+    them_nganh = [x.strip() for x in (os.environ.get('XUONG_THEM_NGANH') or '').split(',') if x.strip()]
     x0 = xuong_da_cai(bo_nao)
     cu = json.loads((x0 / 'xuong.json').read_text(encoding='utf-8')) if x0 else {}
+    if xem_nganh:
+        gn = pb.get('goi_nganh') or {}
+        da_tai = cu.get('goi_da_tai') or {}
+        print('\n== GÓI TÀI NGUYÊN MỞ RỘNG THEO NGÀNH ==')
+        if not gn:
+            print('(Chưa có gói ngành nào trong phiên bản này.)')
+        for ma_ng, g in sorted(gn.items()):
+            tt = f'✔ đã tải ({da_tai[f"nganh/{ma_ng}"]})' if f'nganh/{ma_ng}' in da_tai else 'chưa tải'
+            print(f'  - {ma_ng:15s} | {g["ten"]:35s} | {g.get("so_anh", 0):3d} ảnh, {g.get("so_canh", 0):3d} cảnh | ~{g["mb"]:3d} MB | {tt}')
+        return 0
     ban_cu = cu.get('ngay_cai') and cu.get('phien_ban')
     cfg0 = bo_nao / '.claude' / 'xuong-video.json'
     try:
@@ -586,7 +667,8 @@ def main():
     except Exception:
         con_nguyen = False
     vet = an_toan.do_ban_cu(bo_nao, nguon)
-    moi_nhat = (not os.environ.get('XUONG_CAI_LAI') and con_nguyen and ban_cu == pb['phien_ban']
+    ng_can_truoc = goi_nganh_can_tai(pb, cu, them_nganh)
+    moi_nhat = (not os.environ.get('XUONG_CAI_LAI') and not ng_can_truoc and con_nguyen and ban_cu == pb['phien_ban']
                 and cu.get('phien_ban_tai_nguyen') == pb['phien_ban_tai_nguyen'])
     if xem:
         return xem_truoc(pb, cu, ban_cu, moi_nhat, bo_nao, x0, nguon, vet, a.goi)
@@ -634,8 +716,8 @@ def main():
         shutil.copy2(nguon / 'goi' / 'video-nguoi-noi' / 'skills' / 'video-ngan-nguoi-noi' / 'references' / 'ho-so-kenh.mau.json', hs)
     print('✔ ngăn xưởng:', xuong)
 
-    buoc('5/7 Kho tài nguyên (cảnh, nhạc, tiếng)')
-    ptn = tai_nguyen(nguon, may, xuong, goi_canh, sl)
+    buoc('5/7 Kho tài nguyên (cảnh, ảnh, nhạc, tiếng)')
+    ptn, da_tai = tai_nguyen(nguon, may, xuong, goi_canh, sl, them_nganh)
 
     buoc('6/7 Skill, agent, mô hình nghe lời')
     claude = bo_nao / '.claude'
@@ -676,7 +758,8 @@ def main():
         dk.setdefault(k, 'kiem-khi-lam')
         if dk[k] == 'chua-kiem':
             dk[k] = 'kiem-khi-lam'
-    xj.update({'phien_ban': pb['phien_ban'], 'phien_ban_tai_nguyen': ptn, 'thu_muc_xuong': xuong.name, 'may_video': str(may),
+    xj.update({'phien_ban': pb['phien_ban'], 'phien_ban_tai_nguyen': ptn, 'goi_da_tai': da_tai,
+               'thu_muc_xuong': xuong.name, 'may_video': str(may),
                'may': {'he_dieu_hanh': platform.system(), 'ram_gb': ram, 'goi_tai_nguyen': goi_canh, 'gpu_nvidia': gpu},
                'whisper': wm, 'goi_da_cai': goi_da, 'dieu_kien_theo_skill': dk_skill, 'dieu_kien': dk,
                'ngay_cai': time.strftime('%Y-%m-%d %H:%M')})

@@ -26,7 +26,10 @@ loi = []
 if not BAN_CHUAN.exists():
     sys.exit('Không thấy kho nặng tại %s. Lối tắt _kho-nang phải trỏ tới E:\\xuong-video-ai-kho' % BAN_CHUAN)
 for L in LOAI:
-    rows = [r for r in doc_csv(CHI_MUC / L / 'chi-muc.csv') if r.get('chu') != 'hoc-vien']
+    csv_p = CHI_MUC / L / 'chi-muc.csv'
+    if not csv_p.is_file():
+        continue
+    rows = [r for r in doc_csv(csv_p) if r.get('chu') != 'hoc-vien']
     ma = [r['ma'] for r in rows]
     if len(ma) != len(set(ma)):
         loi.append('%s: trùng mã' % L)
@@ -35,10 +38,10 @@ for L in LOAI:
         co.add(r['tep'])
         if not (BAN_CHUAN / L / r['tep']).exists():
             loi.append('%s %s: thiếu tệp %s' % (L, r['ma'], r['tep']))
-        if L == 'canh':
+        if r.get('xem_truoc'):
             co.add(r['xem_truoc'])
             if not (BAN_CHUAN / L / r['xem_truoc']).exists():
-                loi.append('%s: thiếu ảnh xem trước' % r['ma'])
+                loi.append('%s: thiếu ảnh xem trước %s' % (r['ma'], r['xem_truoc']))
         thieu = [c for c in BAT_BUOC[L] if not r.get(c, '').strip()]
         if thieu:
             loi.append('%s %s: thiếu nhãn %s' % (L, r['ma'], thieu))
@@ -58,6 +61,18 @@ for ten, g in pb['goi_tai_nguyen'].items():
         loi.append('%s: zip không khớp SHA256SUMS' % n)
     if h != g['sha256'] or ('/%s/' % moi.name) not in g['url']:
         loi.append('PHIEN_BAN.json chưa trỏ đúng %s (chạy dong_goi.py --ghi-phien-ban)' % n)
+for ma_ng, g in pb.get('goi_nganh', {}).items():
+    v_ng = g.get('phien_ban', moi.name)
+    n = 'nganh-%s-%s.zip' % (ma_ng, v_ng)
+    zp = GOI / v_ng / n
+    if not zp.is_file():
+        loi.append('thiếu gói ngành %s' % zp)
+        continue
+    h = hashlib.sha256(zp.read_bytes()).hexdigest()
+    if v_ng == moi.name and h != sums.get(n):
+        loi.append('%s: zip ngành không khớp SHA256SUMS' % n)
+    if h != g['sha256']:
+        loi.append('PHIEN_BAN.json goi_nganh[%s] sai sha256' % ma_ng)
 print('gói mới nhất:', moi.name, '| các phiên bản:', [p.name for p in vs])
 
 if '--sau' in sys.argv:

@@ -62,7 +62,7 @@ def anh_chup(goc: Path):
     return {str(p): (p.stat().st_size, p.stat().st_mtime_ns) for p in goc.rglob('*') if p.is_file()}
 
 
-# ---- thế giới tí hon: 2 cảnh nhẹ (+1 để dành cho v2), 1 nhạc, 1 tiếng, lấy tệp thật trong kho nặng
+# ---- thế giới tí hon: 2 cảnh nhẹ (+1 để dành cho v2), 2 ảnh cốt lõi + 1 ảnh ngành lam-dep, 1 nhạc, 1 tiếng
 chon = {}
 for loai, n in (('canh', 3), ('nhac', 1), ('am', 1)):
     cot, rows = doc(KHO / 'tai-nguyen' / loai / 'chi-muc.csv')
@@ -73,6 +73,16 @@ for loai, n in (('canh', 3), ('nhac', 1), ('am', 1)):
             if r.get(c):
                 (BC / loai / r[c]).parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(BC_THAT / loai / r[c], BC / loai / r[c])
+if (KHO / 'tai-nguyen' / 'anh' / 'chi-muc.csv').is_file():
+    cot_a, rows_a = doc(KHO / 'tai-nguyen' / 'anh' / 'chi-muc.csv')
+    a_cl = [r for r in rows_a if r['chu'] == 'kho' and r['goi'] == 'cot-loi' and r['trang_thai'] == 'dung'][:2]
+    a_ng = [r for r in rows_a if r['chu'] == 'kho' and r['goi'] == 'nganh/lam-dep' and r['trang_thai'] == 'dung'][:1]
+    chon['anh'] = (cot_a, a_cl + a_ng)
+    for r in a_cl + a_ng:
+        for c in ('tep', 'xem_truoc'):
+            if r.get(c):
+                (BC / 'anh' / r[c]).parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(BC_THAT / 'anh' / r[c], BC / 'anh' / r[c])
 canh3 = chon['canh'][1].pop()
 for loai, (cot, rows) in chon.items():
     ghi(R / 'tai-nguyen' / loai / 'chi-muc.csv', cot, rows)
@@ -93,13 +103,15 @@ def dong_goi(v):
     if r.returncode:
         sys.exit(r.stdout + r.stderr)
     pb = json.loads(pbp.read_text(encoding='utf-8'))
-    for g in list(pb['goi_tai_nguyen'].values()) + [x for x in pb.get('goi_bo_sung', {}).values() if isinstance(x, dict)]:
+    for g in (list(pb['goi_tai_nguyen'].values())
+              + list((pb.get('goi_nganh') or {}).values())
+              + [x for x in pb.get('goi_bo_sung', {}).values() if isinstance(x, dict)]):
         g['url'] = (KN / 'goi' / g['url'].rsplit('/', 2)[1] / g['url'].rsplit('/', 1)[1]).as_uri()
     pbp.write_text(json.dumps(pb, ensure_ascii=False, indent=2), encoding='utf-8')
     return pb
 
 
-sua_pb(phien_ban_tai_nguyen='v0', phien_ban='0.9.0', co_gi_moi={'0.9.1': 'Dòng thử có gì mới của bản 0.9.1.'})
+sua_pb(phien_ban_tai_nguyen='v0', phien_ban='0.9.0', goi_nganh={}, co_gi_moi={'0.9.1': 'Dòng thử có gì mới của bản 0.9.1.'})
 dong_goi('v1')
 
 # ---- nạp bộ cài, thay các bước nặng bằng bản giả
@@ -310,6 +322,23 @@ kiem((Z / '.claude' / 'skills' / 'cap-nhat-xuong' / 'SKILL.md').is_file()
      and (Z / '.agents' / 'skills' / 'cap-nhat-xuong' / 'SKILL.md').is_file()
      and (Z / 'AGENTS.md').read_text(encoding='utf-8') == '<!-- GENERATED FILE - DO NOT EDIT -->\n',
      'T14 ZAIOS: đồng bộ skill Claude + Antigravity và không sửa AGENTS.md gốc')
+
+# ================= T15 Gói mở rộng theo ngành (xem + tải theo yêu cầu + ghi nhớ goi_da_tai)
+if 'anh' in chon:
+    os.environ['XUONG_XEM_NGANH'] = '1'
+    buf_x = io.StringIO()
+    with contextlib.redirect_stdout(buf_x):
+        rc_x = cx.main()
+    os.environ.pop('XUONG_XEM_NGANH', None)
+    kiem(rc_x == 0 and 'lam-dep' in buf_x.getvalue() and 'chưa tải' in buf_x.getvalue(), 'T15 Gói ngành: XUONG_XEM_NGANH liệt kê đúng gói ngành')
+    os.environ['XUONG_THEM_NGANH'] = 'lam-dep'
+    buf_t = io.StringIO()
+    with contextlib.redirect_stdout(buf_t):
+        rc_t = cx.main()
+    os.environ.pop('XUONG_THEM_NGANH', None)
+    xj_z = json.loads((xz / 'xuong.json').read_text(encoding='utf-8'))
+    kiem(rc_t == 0 and 'nganh/lam-dep' in (xj_z.get('goi_da_tai') or {}) and 'lam-dep' in (xz / 'tai-nguyen' / 'anh' / 'CHI_MUC.md').read_text(encoding='utf-8'),
+         'T15 Gói ngành: XUONG_THEM_NGANH tải đúng gói lam-dep, lưu goi_da_tai và cập nhật CHI_MUC.md')
 
 print('\nKẾT QUẢ:', 'ĐẠT HẾT' if ok else 'CÓ MỤC HỎNG')
 sys.exit(0 if ok else 1)

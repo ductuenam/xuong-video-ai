@@ -30,6 +30,7 @@
 | Loại | Chỉ mục | Ghi chú |
 |---|---|---|
 | Cảnh trám | `tai-nguyen/canh/CHI_MUC.md` | Xem ảnh `tai-nguyen/canh/xem-truoc/<mã>.jpg` khi cần nhìn |
+| Ảnh minh họa đa ngành | `tai-nguyen/anh/CHI_MUC.md` | Ảnh dọc 9:16 WebP sắc nét; lọc theo Ngành, Nhóm, Khung; xem `tai-nguyen/anh/xem-truoc/<mã>.jpg` |
 | Nhạc nền | `tai-nguyen/nhac/CHI_MUC.md` | Không phát lại nguyên tệp nhạc |
 | Tiếng hiệu ứng | `tai-nguyen/am/CHI_MUC.md` | |
 

@@ -18,7 +18,7 @@ BAO_CAO = KHO_NANG / 'bao-cao'
 NGUON_MOI = KHO_NANG / 'nguon-moi'
 CHI_MUC = _GOC / 'tai-nguyen'                         # chỉ mục (đi lên GitHub)
 PHIEN_BAN = _GOC / 'PHIEN_BAN.json'
-LOAI = {'canh': 'CA', 'nhac': 'NH', 'am': 'AM'}
+LOAI = {'canh': 'CA', 'anh': 'AN', 'nhac': 'NH', 'am': 'AM'}
 
 
 def doc_csv(p):
@@ -49,6 +49,8 @@ def ffprobe_giay(p):
 DAU = {
     'canh': ['# CHỈ MỤC CẢNH TRÁM (video dọc 9:16, 8–10 giây, không có mặt người thật)', '',
              '> AI đọc tệp này để chọn cảnh, không mở lần lượt video. Muốn nhìn thì mở `xem-truoc/<mã>.jpg`.'],
+    'anh': ['# CHỈ MỤC ẢNH MINH HỌA ĐA NGÀNH (ảnh dọc 9:16, WebP 1080×1920, thoáng đầu/chân đặt chữ)', '',
+            '> AI đọc tệp này để chọn ảnh theo **Ngành**, **Nhóm/Nhịp** và **Khung** (`can`/`vua`/`rong`). Muốn nhìn nhanh thì mở `xem-truoc/<mã>.jpg`. Lưu ý: ảnh `ai_tao=co` chỉ dùng minh họa không khí, không giả làm khách thật hay chủ kênh thật.'],
     'nhac': ['# CHỈ MỤC NHẠC NỀN', '',
              '> Giấy phép từng bài ở cột `giay_phep` của `chi-muc.csv` (`cc0`, `pixabay`): dùng trong video được, **không phát lại nguyên tệp**. Chi tiết: `NGUON.md`.',
              '> Chọn bài theo **Tâm trạng** (từ điển cố định: vui, am-ap, soi-dong, tin-cay, sang-trong, thu-gian, cam-xuc, truyen-cam-hung, a-dong, thanh-tinh) và **Hợp video**; ghi mã bài vào `nhac.txt`. Máy tự cắt đúng độ dài video, tự bắt đầu ở cột Bắt đầu, bài ngắn thì tự nối vòng.'],
@@ -56,7 +58,8 @@ DAU = {
            '> ⚠ Chưa rõ nguồn và giấy phép: xác minh hoặc thay bằng tiếng CC0 trước khi phát hành.'],
 }
 CHU_GIAI = {
-    'canh': 'Cột: **Máy** = chuyển động máy quay · **Chữ** = chỗ trống đặt phụ đề · **Dấu** = chữ/dấu in sẵn trong hình (`khong` = sạch; cảnh có `dau-sao` cần che hoặc cắt góc phải dưới nếu video cần sạch). Đầy đủ cột (màu, đổi nội dung, loại video hợp) ở `chi-muc.csv`.',
+    'canh': 'Cột: **Gói** (`★` = gói cốt lõi/nhẹ; tên ngành = gói mở rộng theo ngành) · **Máy** = chuyển động máy quay · **Chữ** = chỗ trống đặt phụ đề · **Dấu** = chữ/dấu in sẵn (`khong` = sạch). Đầy đủ cột ở `chi-muc.csv`.',
+    'anh': 'Cột: **Gói** (`★` = gói cốt lõi dùng chung; tên ngành = gói mở rộng theo ngành) · **Ngành** = ngành nghề phù hợp · **Khung** = `can`/`vua`/`rong` · **Chữ** = vùng trống đặt chữ. Đầy đủ cột ở `chi-muc.csv`.',
     'nhac': 'Cột: **Nhịp** = số nhịp/phút ước bằng máy · **Sức** = `vua`/`manh`/`tang-dan` · **Bắt đầu** = giây nên bắt đầu cắt nhạc. Các đoạn của bài và độ lớn ở `chi-muc.csv` (cột `doan`, `do_lon_lufs`). Nhạc tự đặt thấp hơn giọng nói (mặc định 10 LU) và tự nén khi có giọng, nên không cần chỉnh to nhỏ bằng tay.',
     'am': 'Cột: **Giây** = độ dài · **Điểm nhấn** = giây mạnh nhất, đặt trùng lúc hình đổi · **Dùng khi** = tình huống hợp. Độ lớn và lời khuyên tăng/giảm ở `chi-muc.csv` (cột `do_lon`).',
 }
@@ -65,6 +68,12 @@ BANG = {  # (tiêu đề cột, hàm lấy giá trị)
              ('Từ khóa', lambda r: r['tu_khoa'].replace(';', ', ')),
              ('Máy', lambda r: r.get('chuyen_dong', '')), ('Chữ', lambda r: r.get('cho_chu', '')),
              ('Dấu', lambda r: r.get('co_dau_chu', ''))],
+    'anh': [('Mô tả', lambda r: r['mo_ta'].replace('|', '/')),
+            ('Ngành', lambda r: r.get('nganh', '')),
+            ('Khung', lambda r: r.get('khung', '')),
+            ('Từ khóa', lambda r: r['tu_khoa'].replace(';', ', ')),
+            ('Chữ', lambda r: r.get('cho_chu', '')),
+            ('Màu', lambda r: r.get('mau', '').replace(';', ', '))],
     'nhac': [('Mô tả', lambda r: r['mo_ta']), ('Tâm trạng', lambda r: r.get('tam_trang', '').replace(';', ', ')),
              ('Từ khóa', lambda r: r['tu_khoa'].replace(';', ', ')),
              ('Nhịp', lambda r: r.get('nhip_bpm', '')), ('Sức', lambda r: r.get('nang_luong', '')),
@@ -75,25 +84,36 @@ BANG = {  # (tiêu đề cột, hàm lấy giá trị)
 }
 
 
+def nhan_goi(g):
+    if 'nhe' in g or g == 'cot-loi':
+        return '★'
+    if g.startswith('nganh/'):
+        return g.split('/', 1)[1]
+    return ''
+
+
 def sinh_md(loai):
-    tat_ca = [r for r in doc_csv(CHI_MUC / loai / 'chi-muc.csv') if r.get('trang_thai', 'dung') == 'dung']
+    csv_p = CHI_MUC / loai / 'chi-muc.csv'
+    if not csv_p.is_file():
+        return 0
+    tat_ca = [r for r in doc_csv(csv_p) if r.get('trang_thai', 'dung') == 'dung']
     rows = [r for r in tat_ca if r.get('chu') != 'hoc-vien']
     cua_hv = [r for r in tat_ca if r.get('chu') == 'hoc-vien']
     nhom = {}
     for r in rows:
         nhom.setdefault((r['nhom'], r['ten_nhom']), []).append(r)
     thu_tu = sorted(nhom.items(), key=lambda x: (-len(x[1]), x[0][0]))
-    out = DAU[loai] + ['', 'Tổng: %d. Cột "Nhẹ" ★ = có trong gói nhẹ. Tên tệp = `<mã>_<mô-tả-ngắn>`; AI tìm theo mã và mô tả trong bảng này, không đoán theo tên tệp.' % len(rows), '',
+    out = DAU[loai] + ['', 'Tổng: %d. Cột "Gói": ★ = có trong gói cốt lõi/nhẹ; tên ngành = gói mở rộng theo ngành. Tên tệp = `<mã>_<mô-tả-ngắn>`; AI tìm theo mã và mô tả trong bảng này, không đoán theo tên tệp.' % len(rows), '',
                        '| Nhóm | Ý nghĩa | Số |', '|---|---|---|']
     out += ['| `%s` | %s | %d |' % (k, ten, len(rs)) for (k, ten), rs in thu_tu]
     out += ['', CHU_GIAI[loai], '']
     cot = BANG[loai]
     for (k, ten), rs in thu_tu:
         out += ['## %s (`%s`)' % (ten, k), '',
-                '| Mã | Nhẹ | ' + ' | '.join(c for c, _ in cot) + ' |',
+                '| Mã | Gói | ' + ' | '.join(c for c, _ in cot) + ' |',
                 '|---|---|' + '---|' * len(cot)]
         for r in rs:
-            out.append('| %s | %s | ' % (r['ma'], '★' if 'nhe' in r['goi'] else '') + ' | '.join(f(r) for _, f in cot) + ' |')
+            out.append('| %s | %s | ' % (r['ma'], nhan_goi(r.get('goi', ''))) + ' | '.join(f(r) for _, f in cot) + ' |')
         out.append('')
     out += ['## Của riêng học viên',
             'Nằm ở `cua-toi/<nhom>/`, mã có thêm chữ `U` phía trước (ví dụ `U%s0001`), dòng có `chu=hoc-vien`. Bản cập nhật không ghi đè.' % LOAI[loai], '']

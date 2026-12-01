@@ -1,6 +1,6 @@
 {
   "ten": "xuong-video-ai",
-  "phien_ban": "0.2.14",
+  "phien_ban": "0.3.0",
   "co_gi_moi": {
     "_ghi_chu": "Mỗi bản mới thêm một dòng, tiếng Việt dễ hiểu cho học viên; bộ cài in các dòng mới hơn bản học viên đang có.",
     "0.2.3": "Video giới thiệu bản thân BNI bản mới: lời viết riêng cho từng người, làm được bài 30 hoặc 60 giây, dùng ảnh riêng từng bài, tự thu giọng mình được.",
@@ -40,28 +40,39 @@
     ],
     "0.2.14": [
       "Hoàn thiện lệnh \"đồng bộ tài nguyên video\" trên cả Trạm ZAIOS lẫn Bộ Não Đơn Giản (không còn bị dừng kiểm tra thư mục khi chạy trên Trạm ZAIOS)."
+    ],
+    "0.3.0": [
+      "Kho tài nguyên v3 siêu gọn & đa ngành: thêm 195 ảnh minh họa dọc 9:16 WebP sắc nét vào gói cốt lõi (tải thêm chỉ ~34 MB), tách 115 cảnh công nghệ/AI phụ sang gói mở rộng để học viên mới tải nhẹ hơn gần nửa.",
+      "Thêm 13 gói tài nguyên mở rộng theo ngành (làm đẹp, bán lẻ, BĐS, tài chính, đào tạo, sức khỏe, y tế, ăn uống, khách sạn, sản xuất, nông nghiệp, văn phòng và công nghệ AI — mỗi gói ảnh ngành chỉ 2–4 MB).",
+      "Tự động đồng bộ thông minh: nhắn \"xem kho ngành\" hoặc \"tải gói ngành <tên>\" để thêm đúng ngành mình cần; từ sau nhắn \"đồng bộ tài nguyên video\" máy tự cập nhật đúng các gói đã tải."
     ]
   },
-  "phien_ban_tai_nguyen": "v2",
+  "phien_ban_tai_nguyen": "v3",
   "ghi_chu": "Gói v2 đóng 25/11 tối (thêm 28 nhạc, 40 tiếng); sha256 và mb khớp gói. Gói v1 đã lên R2 (bucket xuong-video-ai, tên miền taivido.zenotera.com) ngày 25/11; tải về qua tên miền khớp sha256.",
   "goi_tai_nguyen": {
     "kho-canh-du": {
-      "url": "https://taivido.zenotera.com/xuong-video/v2/kho-canh-du-v2.zip",
-      "sha256": "b65de7d1833ab69b26edab7fbe899ae872f601bb801cb350652d77709db46261",
-      "mb": 881,
+      "url": "https://taivido.zenotera.com/xuong-video/v3/kho-canh-du-v3.zip",
+      "sha256": "4d2b0f9ab75a54caeb4832d22a45e59b7433085056bbf094edb325230d8e14e5",
+      "mb": 396,
       "giai_nen_vao": "08_XUONG_VIDEO/"
     },
     "kho-canh-nhe": {
-      "url": "https://taivido.zenotera.com/xuong-video/v2/kho-canh-nhe-v2.zip",
+      "url": "https://taivido.zenotera.com/xuong-video/v3/kho-canh-nhe-v3.zip",
       "sha256": "9cfde7239839e0a2bb276bd01e1c2245cbcf650929144980188621b4b484c611",
       "mb": 217,
       "giai_nen_vao": "08_XUONG_VIDEO/"
     },
     "nhac-am": {
-      "url": "https://taivido.zenotera.com/xuong-video/v2/nhac-am-v2.zip",
+      "url": "https://taivido.zenotera.com/xuong-video/v3/nhac-am-v3.zip",
       "sha256": "ba60ebe5eac0fd419b02a64f76f564e6d6edc2c1f1b326725d9841d5293ac3ca",
       "mb": 199,
       "giai_nen_vao": "08_XUONG_VIDEO/"
+    },
+    "anh-cot-loi": {
+      "giai_nen_vao": "08_XUONG_VIDEO/",
+      "url": "https://taivido.zenotera.com/xuong-video/v3/anh-cot-loi-v3.zip",
+      "sha256": "cf383baa94b1c22d31c80e548c537ac46a888753b0b1e6a513d24bfac7fed156",
+      "mb": 34
     }
   },
   "goi_bo_sung": {
@@ -72,6 +83,13 @@
       "url": "https://taivido.zenotera.com/xuong-video/v2/bo-sung-v1-v2.zip",
       "sha256": "5c5d9a906ff2e419707122ac4a80a2319c9fdbe7ab28d3e51b0fbdd8dc1268d7",
       "mb": 181
+    },
+    "v2-v3": {
+      "tu": "v2",
+      "den": "v3",
+      "url": "https://taivido.zenotera.com/xuong-video/v3/bo-sung-v2-v3.zip",
+      "sha256": "cf383baa94b1c22d31c80e548c537ac46a888753b0b1e6a513d24bfac7fed156",
+      "mb": 34
     }
   },
   "goi_nang_luc": {
@@ -87,5 +105,124 @@
     "toi_da_8gb": "small",
     "tu_16gb": "large-v3"
   },
-  "nguon_ke_thua": "third_party/NGUON_GOC.md"
+  "nguon_ke_thua": "third_party/NGUON_GOC.md",
+  "goi_nganh": {
+    "an-uong": {
+      "ten": "Ăn uống & thực phẩm",
+      "phien_ban": "v3",
+      "url": "https://taivido.zenotera.com/xuong-video/v3/nganh-an-uong-v3.zip",
+      "sha256": "647b0206ec3dce85d2454212342f0909bc5c5ff66bd4c32ed13f2674b2c8d9a9",
+      "mb": 2,
+      "so_anh": 11,
+      "so_canh": 0
+    },
+    "ban-le": {
+      "ten": "Bán lẻ, thời trang & bán online",
+      "phien_ban": "v3",
+      "url": "https://taivido.zenotera.com/xuong-video/v3/nganh-ban-le-v3.zip",
+      "sha256": "9f9bfb898984d15d045dd7dbff7b5c6e668ea0a540c90d87552e7da3cf4f694c",
+      "mb": 3,
+      "so_anh": 15,
+      "so_canh": 0
+    },
+    "bat-dong-san": {
+      "ten": "Bất động sản, xây dựng & nội thất",
+      "phien_ban": "v3",
+      "url": "https://taivido.zenotera.com/xuong-video/v3/nganh-bat-dong-san-v3.zip",
+      "sha256": "ae13813a70f17e52181d342870b3559dc83628153d4db4a1db75b896fdeeb9ae",
+      "mb": 3,
+      "so_anh": 14,
+      "so_canh": 0
+    },
+    "cong-nghe-ai": {
+      "ten": "Công nghệ & AI",
+      "phien_ban": "v3",
+      "url": "https://taivido.zenotera.com/xuong-video/v3/nganh-cong-nghe-ai-v3.zip",
+      "sha256": "1a12cacede72ec123d972e4a2abcdd052f6c8a0419b700cf6ed00aff864315b1",
+      "mb": 485,
+      "so_anh": 0,
+      "so_canh": 115
+    },
+    "dao-tao": {
+      "ten": "Đào tạo, giáo dục & coach",
+      "phien_ban": "v3",
+      "url": "https://taivido.zenotera.com/xuong-video/v3/nganh-dao-tao-v3.zip",
+      "sha256": "5b3d05c7f044cb6682680d9feadaab7bad9cc56d1d0ce1e0115538577792232b",
+      "mb": 2,
+      "so_anh": 12,
+      "so_canh": 0
+    },
+    "khach-san": {
+      "ten": "Khách sạn, du lịch & sự kiện",
+      "phien_ban": "v3",
+      "url": "https://taivido.zenotera.com/xuong-video/v3/nganh-khach-san-v3.zip",
+      "sha256": "3350290142bb1e72bead345564e856a4cc35f6f7d12d116dbaa547ce3f5a4621",
+      "mb": 3,
+      "so_anh": 15,
+      "so_canh": 0
+    },
+    "lam-dep": {
+      "ten": "Làm đẹp, mỹ phẩm & spa",
+      "phien_ban": "v3",
+      "url": "https://taivido.zenotera.com/xuong-video/v3/nganh-lam-dep-v3.zip",
+      "sha256": "a6e606bc81a000ccae3f738d16ef36b6303ec9bdd6979c393ba4eb0c958b2e37",
+      "mb": 2,
+      "so_anh": 10,
+      "so_canh": 0
+    },
+    "nong-nghiep": {
+      "ten": "Nông nghiệp, chăn nuôi & thú cưng",
+      "phien_ban": "v3",
+      "url": "https://taivido.zenotera.com/xuong-video/v3/nganh-nong-nghiep-v3.zip",
+      "sha256": "ee738830e3c3c189631192df829c21f4b665fc4a36b184ef2cd3fde7a9b8d822",
+      "mb": 4,
+      "so_anh": 15,
+      "so_canh": 0
+    },
+    "san-xuat": {
+      "ten": "Sản xuất, kỹ thuật & máy móc",
+      "phien_ban": "v3",
+      "url": "https://taivido.zenotera.com/xuong-video/v3/nganh-san-xuat-v3.zip",
+      "sha256": "fc390d7dd3ce23647f94fd253cc80c6d007e410c3036157abc04e5372deabfc6",
+      "mb": 3,
+      "so_anh": 14,
+      "so_canh": 0
+    },
+    "suc-khoe": {
+      "ten": "Sức khỏe, đông y & yoga",
+      "phien_ban": "v3",
+      "url": "https://taivido.zenotera.com/xuong-video/v3/nganh-suc-khoe-v3.zip",
+      "sha256": "8af07a7b4d140a93253dcb4ecbf72836d2cee89fbce85beae28e29a5ddc8e6f7",
+      "mb": 2,
+      "so_anh": 12,
+      "so_canh": 0
+    },
+    "tai-chinh": {
+      "ten": "Tài chính, bảo hiểm & kế toán",
+      "phien_ban": "v3",
+      "url": "https://taivido.zenotera.com/xuong-video/v3/nganh-tai-chinh-v3.zip",
+      "sha256": "e631e8bc33b706e02de2c836c5927c94aa844c0d44a77ebad6190148631c5f29",
+      "mb": 2,
+      "so_anh": 12,
+      "so_canh": 0
+    },
+    "van-phong": {
+      "ten": "Văn phòng, dịch vụ & tư vấn",
+      "phien_ban": "v3",
+      "url": "https://taivido.zenotera.com/xuong-video/v3/nganh-van-phong-v3.zip",
+      "sha256": "2fdcfb3d99f6ab3167f632d81bad5e8cca9f6b2d7b228768a99804478d76853e",
+      "mb": 3,
+      "so_anh": 15,
+      "so_canh": 0
+    },
+    "y-te": {
+      "ten": "Y tế & dược phẩm",
+      "phien_ban": "v3",
+      "url": "https://taivido.zenotera.com/xuong-video/v3/nganh-y-te-v3.zip",
+      "sha256": "7fb48e2e595575981dbfef8635c1291647d5d3674006d898638f51ab8daf66b0",
+      "mb": 2,
+      "so_anh": 11,
+      "so_canh": 0
+    }
+  }
 }

@@ -24,6 +24,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from chung import BAN_CHUAN, CHI_MUC, LOAI, NGUON_MOI, cot_cua, doc_csv, ffprobe_giay, ghi_csv, sinh_md  # noqa: E402
 
 BAT_BUOC = {'canh': ['mo_ta', 'tu_khoa', 'mau', 'chuyen_dong', 'cho_chu', 'doi_noi_dung', 'hop_video', 'co_dau_chu'],
+            'anh': ['mo_ta', 'tu_khoa', 'nganh', 'khung', 'cho_chu', 'mau', 'ai_tao'],
             'nhac': ['mo_ta', 'tu_khoa', 'nhip_bpm', 'nang_luong', 'tam_trang', 'hop_video', 'doan', 'bat_dau_goi_y', 'do_lon_lufs'],
             'am': ['mo_ta', 'tu_khoa', 'giay', 'diem_nhan_s', 'do_lon', 'dung_khi']}
 

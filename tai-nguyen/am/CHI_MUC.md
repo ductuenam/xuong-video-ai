@@ -2,7 +2,7 @@
 
 > ⚠ Chưa rõ nguồn và giấy phép: xác minh hoặc thay bằng tiếng CC0 trước khi phát hành.
 
-Tổng: 47. Cột "Nhẹ" ★ = có trong gói nhẹ. Tên tệp = `<mã>_<mô-tả-ngắn>`; AI tìm theo mã và mô tả trong bảng này, không đoán theo tên tệp.
+Tổng: 47. Cột "Gói": ★ = có trong gói cốt lõi/nhẹ; tên ngành = gói mở rộng theo ngành. Tên tệp = `<mã>_<mô-tả-ngắn>`; AI tìm theo mã và mô tả trong bảng này, không đoán theo tên tệp.
 
 | Nhóm | Ý nghĩa | Số |
 |---|---|---|
@@ -17,7 +17,7 @@ Cột: **Giây** = độ dài · **Điểm nhấn** = giây mạnh nhất, đặ
 
 ## Tiếng giao diện (`giao-dien`)
 
-| Mã | Nhẹ | Mô tả | Từ khóa | Giây | Điểm nhấn | Dùng khi |
+| Mã | Gói | Mô tả | Từ khóa | Giây | Điểm nhấn | Dùng khi |
 |---|---|---|---|---|---|---|
 | AM0001 | ★ | Tiếng màn trập máy ảnh: ba tiếng tách rất ngắn, nhỏ | chup-anh, may-anh, man-trap, tach, khoanh-khac | 0.35 | 0.19 | hiện ảnh chụp, khoảnh khắc, khung ảnh bật ra |
 | AM0002 | ★ | Tiếng "bụp" trầm rất ngắn khi một thẻ hay dòng chữ bật ra | hien-the, hien-chu, bat-ra, pop, giao-dien, nhan-manh | 0.18 | 0.02 | thẻ chữ, từ khóa, con số hiện lên màn hình |
@@ -37,7 +37,7 @@ Cột: **Giây** = độ dài · **Điểm nhấn** = giây mạnh nhất, đặ
 
 ## Chuyển cảnh (`chuyen-canh`)
 
-| Mã | Nhẹ | Mô tả | Từ khóa | Giây | Điểm nhấn | Dùng khi |
+| Mã | Gói | Mô tả | Từ khóa | Giây | Điểm nhấn | Dùng khi |
 |---|---|---|---|---|---|---|
 | AM0003 | ★ | Tiếng vút lướt nhanh, nhẹ, tắt dần trong nửa giây | luot, vut, whoosh, chuyen-canh, nhanh, nhe | 0.78 | 0.33 | chuyển cảnh nhẹ, chữ trượt vào |
 | AM0004 | ★ | Tiếng gió vút dồn dần lên rồi cắt gọn ở giây 1,1 | luot-manh, vut, riser, don-len, chuyen-canh, cao-trao | 1.33 | 1.10 | chuyển cảnh lớn; đặt sao cho giây 1,1 trùng điểm cắt cảnh |
@@ -50,7 +50,7 @@ Cột: **Giây** = độ dài · **Điểm nhấn** = giây mạnh nhất, đặ
 
 ## Đời sống (`doi-song`)
 
-| Mã | Nhẹ | Mô tả | Từ khóa | Giây | Điểm nhấn | Dùng khi |
+| Mã | Gói | Mô tả | Từ khóa | Giây | Điểm nhấn | Dùng khi |
 |---|---|---|---|---|---|---|
 | AM0019 | ★ | Tiếng xèo đều trên chảo nóng suốt 5 s, ồn dồn ở dải rất cao (trọng tâm ~12 kHz), vào ra mềm, vài tiếng lách tách nổi lên quanh giây 3,2–3,5 (trang nguồn: Frying pan 2 · BigSoundBank) | bep, nau-an, xeo, chao, nha-hang, quan-an, am-thuc, mon-ngon | 5.00 | 0.00 | cảnh bếp, món đang nấu, quảng cáo quán ăn; trải nền suốt cảnh, không có điểm nhấn rõ |
 | AM0020 | ★ | Tiếng bút chì sột soạt trên giấy từ giây 0,3 đến 3,0, nhiều nét ngắn liên tiếp, ngắt nhịp ở giây 0,8 (trang nguồn: Pencil signature 1 · BigSoundBank) | ky-ten, but, hop-dong, chot-don, van-phong, giay-to, cam-ket | 3.41 | 0.86 | ký hợp đồng, chốt đơn, cam kết; trải từ giây 0,3 tới 3,0, nét mạnh ở giây 0,86 và 1,8 |
@@ -63,7 +63,7 @@ Cột: **Giây** = độ dài · **Điểm nhấn** = giây mạnh nhất, đặ
 
 ## Nền không khí (`nen-khong-khi`)
 
-| Mã | Nhẹ | Mô tả | Từ khóa | Giây | Điểm nhấn | Dùng khi |
+| Mã | Gói | Mô tả | Từ khóa | Giây | Điểm nhấn | Dùng khi |
 |---|---|---|---|---|---|---|
 | AM0036 | ★ | Tiếng chim hót buổi sáng 30 s: nền ríu rít đều, có hai đoạn chim hót to rõ ở giây 4,5–7 và 18–19, vào ra mềm (trang nguồn: Wake birds 2 · BigSoundBank) | chim, buoi-sang, thien-nhien, thu-gian, spa, cafe, yen-binh, nen | 30.00 | 5.03 | trải nền mở đầu buổi sáng, spa, quán cà phê sân vườn; đoạn chim to ở giây 4,5–7 có thể làm điểm nhấn |
 | AM0037 | ★ | Tiếng mưa nhẹ rơi trên sân suốt 30 s, ồn đều phủ rộng dải tần, vài giọt to lẻ tẻ, vào ra mềm (trang nguồn: Summer rain on terrace · BigSoundBank) | mua, mua-nhe, thu-gian, cafe, spa, tram-lang, ke-chuyen, nen | 30.00 | 0.00 | trải nền cảnh trầm lắng, kể chuyện, quán cà phê ngày mưa; đều suốt tệp, không có điểm nhấn |
@@ -74,7 +74,7 @@ Cột: **Giây** = độ dài · **Điểm nhấn** = giây mạnh nhất, đặ
 
 ## Tiền và bán hàng (`tien-ban-hang`)
 
-| Mã | Nhẹ | Mô tả | Từ khóa | Giây | Điểm nhấn | Dùng khi |
+| Mã | Gói | Mô tả | Từ khóa | Giây | Điểm nhấn | Dùng khi |
 |---|---|---|---|---|---|---|
 | AM0042 | ★ | Tiếng chuông treo cửa hàng leng keng: chùm nhịp dồn ở giây 0,05–0,55 rồi vài nhịp lẻ ở 1,5, 1,9, 2,4 và 2,8, ngân cao nhỏ dần (trang nguồn: Shop doorbell chime · BigSoundBank) | chuong-cua, khach-vao, cua-hang, ban-hang, chao-don, khai-truong, shop | 3.00 | 0.20 | khách bước vào cửa hàng, mở đầu video bán hàng, khai trương; đặt giây 0,2 trùng lúc cửa mở trên hình |
 | AM0043 | ★ | Tiếng đồng xu rơi nảy trên mặt cứng: chạm mạnh ở giây 0,47, nảy tiếp ở 0,57 và 0,63 rồi lăn nhỏ dần tới khoảng giây 1,0; đầu tệp im gần nửa giây (trang nguồn: Coin drop · OpenGameArt) | dong-xu, tien, thanh-toan, tiet-kiem, ban-hang, khuyen-mai, loi-nhuan | 1.42 | 0.47 | nói về tiền, tiết kiệm, giá rẻ, thanh toán; đặt giây 0,47 trùng lúc hình đổi hoặc cắt bỏ 0,45 s đầu |
@@ -85,7 +85,7 @@ Cột: **Giây** = độ dài · **Điểm nhấn** = giây mạnh nhất, đặ
 
 ## Cảm xúc (`cam-xuc`)
 
-| Mã | Nhẹ | Mô tả | Từ khóa | Giây | Điểm nhấn | Dùng khi |
+| Mã | Gói | Mô tả | Từ khóa | Giây | Điểm nhấn | Dùng khi |
 |---|---|---|---|---|---|---|
 | AM0008 | ★ | Tiếng bật nút chai sâm-panh: một tiếng bốp rất ngắn ở giây 0,03, tắt trong khoảng 0,1 s, phần còn lại gần như im (trang nguồn: Champagne cork · BigSoundBank) | an-mung, bat-nut, champagne, chuc-mung, khai-truong, su-kien, nha-hang | 1.40 | 0.03 | ăn mừng, khai trương, chúc mừng đạt mục tiêu; đặt giây 0,03 trùng lúc hình đổi, cắt bỏ phần im sau giây 0,2 |
 | AM0009 | ★ | Một giọng người kéo dài tiếng "ooo" có cao độ rõ (nhiều vạch hài âm), đều từ giây 0,1 đến khoảng 1,5 rồi nhỏ dần, tắt ở giây 1,9 (trang nguồn: Oooooooooo · OpenGameArt) | giong-nguoi, ooo, ngac-nhien, tan-thuong, phan-ung, hai-huoc, cam-xuc | 2.42 | 0.83 | phản ứng ngạc nhiên, thán phục khi lộ con số hay kết quả; tiếng trải từ giây 0,1 đến 1,9, đặt đầu tiếng trùng lúc hình đổi |
