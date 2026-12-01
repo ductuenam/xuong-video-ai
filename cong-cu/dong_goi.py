@@ -36,6 +36,8 @@ def dong(p, ds):
 
 TEN_NGANH = {
     'cong-nghe-ai': 'Công nghệ & AI',
+    'cay-canh': 'Cây cảnh & Bonsai',
+    'van-tai': 'Vận tải & Kho vận',
     'ban-le': 'Bán lẻ, thời trang & bán online',
     'lam-dep': 'Làm đẹp, mỹ phẩm & spa',
     'suc-khoe': 'Sức khỏe, đông y & yoga',
