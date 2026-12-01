@@ -20,7 +20,7 @@ Chạy ngay trong thư mục bộ não, chạy nền và chờ xong, không ch�
 
 ## Các bước
 
-1. Kiểm thư mục đang mở là **Bộ Não AI** (có `INDEX.md` và ngăn `01_...`). Không phải thì dừng, nhắc mở đúng thư mục bộ não rồi gõ lại.
+1. Kiểm thư mục đang mở là **Bộ Não AI** (có `INDEX.md` và ngăn `01_...`) **hoặc Trạm ZAIOS** (có `ZAIOS.md` và thư mục `data/` hoặc `workspace/`). Không phải cả hai thì dừng, nhắc mở đúng thư mục Bộ Não AI hoặc thư mục gốc Trạm ZAIOS rồi gõ lại.
 2. **Xem trước:** chạy LỆNH với `XUONG_XEM=1`. Lệnh in khối `XEM TRƯỚC`, không thay đổi gì.
    - Có `ĐÃ LÀ BẢN MỚI NHẤT` và không có mục "Bản cũ": báo một câu "Xưởng đang là bản mới nhất (bản …), không cần làm gì." Xong.
    - Có bản mới: kể ngắn cho học viên: bản đang có → bản mới, **có gì mới** (từng ý một dòng), sẽ tải khoảng bao nhiêu MB, tệp gốc nào học viên đã sửa sẽ được cất sao lưu, những gì giữ nguyên. Hỏi: **"Cập nhật nhé?"**

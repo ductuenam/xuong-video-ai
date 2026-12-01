@@ -4,7 +4,7 @@
 
 Học viên chưa có Bộ Não AI thì tạo trước bằng câu ở `docs/MUC_TIEU.md` mục 2, bước 1 (kho `ductuenam/bo-nao-ai-khoi-dong`).
 
-Mở **Claude** (thẻ Code, **This computer**) hoặc **Antigravity** **đúng thư mục Bộ Não AI** đã cài ở buổi trước, dán nguyên đoạn sau:
+Mở **Claude** (thẻ Code, **This computer**) hoặc **Antigravity** **đúng thư mục Bộ Não AI** (hoặc **thư mục gốc Trạm ZAIOS** nếu đã có ZAIOS), dán nguyên đoạn sau:
 
 ```
 Cài Xưởng Video AI vào bộ não này. Chạy đúng một lệnh theo máy của tôi, ngay trong thư mục đang mở, chờ chạy xong rồi báo kết quả bằng tiếng Việt dễ hiểu:
