@@ -2,20 +2,20 @@
 
 > AI đọc tệp này để chọn cảnh, không mở lần lượt video. Muốn nhìn thì mở `xem-truoc/<mã>.jpg`.
 
-Tổng: 325. Cột "Gói": ★ = có trong gói cốt lõi/nhẹ; tên ngành = gói mở rộng theo ngành. Tên tệp = `<mã>_<mô-tả-ngắn>`; AI tìm theo mã và mô tả trong bảng này, không đoán theo tên tệp.
+Tổng: 316. Cột "Gói": ★ = có trong gói cốt lõi/nhẹ; tên ngành = gói mở rộng theo ngành. Tên tệp = `<mã>_<mô-tả-ngắn>`; AI tìm theo mã và mô tả trong bảng này, không đoán theo tên tệp.
 
 | Nhóm | Ý nghĩa | Số |
 |---|---|---|
-| `nganh-nghe` | Ngành nghề | 111 |
+| `nganh-nghe` | Ngành nghề | 104 |
 | `man-hinh-ao` | Màn hình ảo, HUD | 30 |
 | `du-lieu` | Dữ liệu, biểu đồ | 26 |
 | `thiet-bi` | Thiết bị, điện thoại, laptop | 23 |
 | `ung-dung` | Ứng dụng, phần mềm | 15 |
-| `lap-trinh` | Lập trình, mã | 12 |
 | `nen-chu` | Nền để đặt chữ | 12 |
 | `an-du` | Ẩn dụ (ý tưởng, tăng trưởng) | 11 |
 | `phong-cong-nghe` | Phòng, văn phòng công nghệ | 11 |
 | `ha-tang` | Hạ tầng, máy chủ, chip | 10 |
+| `lap-trinh` | Lập trình, mã | 10 |
 | `robot` | Robot | 10 |
 | `viet-nam` | Việt Nam | 10 |
 | `trang-thai` | Trạng thái (đang tải, hoàn tất) | 8 |
@@ -70,14 +70,10 @@ Cột: **Gói** (`★` = gói cốt lõi/nhẹ; tên ngành = gói mở rộng t
 | CA0246 | cay-canh | 0 người, 1 mảng rêu xanh trên 1 gốc cây, 1 rễ cây nổi và 3 lá non mới nhú, giọt mưa đọng trên lá. Gốc cây trong sân vườn nhà Việt ngày mưa, nền là đất ẩm và lá rụng mờ, không có người | cay-canh, nganh-nghe, am-mat, su-song-sau-mua | cham | tren;duoi | khong |
 | CA0247 | cay-canh | 0 người, 3 chậu treo trầu bà và 1 giàn leo gỗ trên tường nhà, lá rủ xuống, 1 đèn lồng nhỏ. Tường nhà phố Việt buổi tối, giàn leo và chậu treo, phía xa là đèn phố mờ, không có người | cay-canh, nganh-nghe, xanh-mat-buoi-toi, goc-nha-co-cay | cham | tren;duoi | khong |
 | CA0248 | cay-canh | 0 người, 1 cây bonsai mini trong 1 khay gốm trơn, kèm 3 viên đá nhỏ và 1 mảng rêu, đặt trên 1 kệ gỗ. Kệ gỗ trong phòng khách nhà Việt buổi trưa, nhìn qua khe kệ, nền là phòng mờ và cửa sổ sáng, không có người | cay-canh, nganh-nghe, nho-ma-co-vo, bonsai-de-ban | cham | tren;duoi | khong |
-| CA0249 | san-xuat | 1 thợ sửa chữa nam người Việt trẻ, mặc áo thun xám và quần lao động, đeo găng tay, đang dùng 1 cờ lê siết 1 ống nước kim loại dưới bồn rửa trong 1 căn bếp nhà dân. Góc bếp nhỏ gọn gàng, 1 bồn rửa inox, 1 hộp dụng cụ mở c | sua-chua, nganh-nghe, chac-tay, dang-tin, dang-tap-trung-lam | cham | tren;duoi | khong |
 | CA0250 | san-xuat | 1 thợ sửa xe nam người Việt trung niên mặc áo thun xám và quần lao động, đang mở cửa cuốn 1 tiệm sửa xe máy ven đường; 1 khách nữ trung niên mặc áo mưa mỏng đứng chờ bên 1 xe máy. Tiệm sửa xe máy ven đường buổi sáng sớm, | sua-chua, nganh-nghe, bat-dau-ngay-lam-v, cham-chi, gan-gui | cham | tren;duoi | khong |
 | CA0251 | san-xuat | 1 nữ thợ sửa chữa trẻ người Việt mặc áo thun xanh đậm và quần lao động, đang dùng 1 tua vít kiểm tra 1 ổ điện Việt trên tường nhà ống. Phòng khách nhà ống buổi trưa, 1 ổ điện Việt trên tường trắng, 1 hộp dụng cụ nhỏ mở t | sua-chua, nganh-nghe, can-than, chuyen-nghiep, dang-tin | cham | tren;duoi | khong |
-| CA0252 | san-xuat | 2 tay của 1 thợ nam trẻ người Việt đeo găng tay, đang dùng 1 cờ lê siết 1 con ốc trên 1 bánh xe máy. Góc tiệm sửa xe buổi chiều, 1 xe máy dựng chân chống, nền xi măng có vết dầu, 1 hộp dụng cụ mờ phía sau | sua-chua, nganh-nghe, chac-tay, tap-trung, lam-nghe-that | cham | tren;duoi | khong |
 | CA0253 | san-xuat | Không người. 1 cờ lê, 1 tua vít, 1 kìm và 1 cuộn băng keo điện xếp gọn trên 1 mặt bàn gỗ dài. Mặt bàn gỗ trong tiệm sửa chữa buổi sáng sớm, bàn gỗ kéo dài liền mạch khắp khung hình, 1 chậu cây nhỏ mờ ở mép bàn | sua-chua, nganh-nghe, ngan-nap, san-sang-lam-viec | cham | tren;duoi | khong |
-| CA0254 | san-xuat | 1 thợ điện nam người Việt già mặc áo sơ mi trắng, đang đứng trên 1 thang nhôm thay 1 bóng đèn trần; chỉ thấy vai nhòe của 1 người khác ở mép trái khung. Phòng khách nhà ống buổi tối, 1 thang nhôm, 1 bóng đèn mới, đèn bàn | sua-chua, nganh-nghe, tan-tam, lam-viec-buoi-toi, am-ap | cham | tren;duoi | khong |
 | CA0255 | san-xuat | 1 thợ nước nam người Việt trung niên mặc áo thun xanh, đang cúi sửa 1 đường ống nước ngoài sân; 1 bà chủ nhà già mặc áo bà ba đứng nhìn bên cạnh. Sân nhà ống buổi chiều, 1 đường ống nước kim loại, 1 xô nước, tường gạch,  | sua-chua, nganh-nghe, giup-nhau, sua-xong-la-yen-ta | cham | tren;duoi | khong |
-| CA0256 | san-xuat | 2 tay của 1 thợ nam người Việt trung niên đeo găng tay xám, đang nối 2 dây điện đồng trong 1 hộp điện mở. Góc tường nhà ống buổi trưa, 1 hộp điện mở, 1 cuộn băng keo điện, 1 tua vít đặt cạnh, tường trắng sáng | sua-chua, nganh-nghe, ti-mi, an-toan, dung-ky-thuat | cham | tren;duoi | khong |
 | CA0257 | san-xuat | Không người. 1 đồng hồ đo điện trơn không chữ số và 2 dây đo điện đặt trên 1 kệ gỗ trong tiệm sửa chữa. Kệ gỗ trong tiệm sửa chữa ngày mưa âm u, nhìn qua khe kệ, phía sau là 1 hộp dụng cụ mờ và tường gạch | sua-chua, nganh-nghe, yen-tinh-ngay-mua, do-nghe-san-sang | cham | tren;duoi | khong |
 | CA0258 | san-xuat | 1 thợ nam trẻ người Việt mặc áo thun đen, đang cúi kiểm tra 1 máy bơm nước đặt cạnh 1 giếng nước trong sân nhà. Sân nhà quê buổi sáng sớm, 1 giếng nước, 1 máy bơm nước, 1 xô nhựa, cây xanh và tường gạch, sương nhẹ | sua-chua, nganh-nghe, sang-som, nuoc-ve-la-ca-nha | cham | tren;duoi | khong |
 | CA0259 | san-xuat | 1 thợ sửa ống nước nam người Việt trung niên mặc áo thun xám, đang ngồi xổm sửa 1 vòi nước dưới bồn rửa; 1 bà chủ nhà già mặc áo bà ba đứng bên cạnh nhìn. Góc bếp nhà ống buổi trưa, 1 bồn rửa inox, 1 hộp dụng cụ mở, tủ g | sua-chua, nganh-nghe, nhanh-gon, sua-xong-dung-duoc | cham | tren;duoi | khong |
@@ -85,7 +81,6 @@ Cột: **Gói** (`★` = gói cốt lõi/nhẹ; tên ngành = gói mở rộng t
 | CA0261 | san-xuat | Không người. 1 ổ điện Việt trơn không chữ, 2 phích cắm trơn và 1 tua vít đặt trên 1 mặt bàn gỗ dài. Mặt bàn gỗ trong nhà ống buổi chiều, bàn gỗ kéo dài liền mạch khắp khung hình, nắng chiều chiếu xiên trên mặt bàn | sua-chua, nganh-nghe, do-dien-quen-thuoc, nha-nao-cung-co | cham | tren;duoi | khong |
 | CA0262 | san-xuat | 2 tay của 1 nữ thợ trung niên người Việt, đang vặn 1 vòi nước mới bằng 1 cờ lê nhỏ trong góc bếp. Góc bếp nhà ống buổi sáng sớm, 1 bồn rửa, 1 vòi nước mới, khăn lau, cửa sổ có nắng sớm | sua-chua, nganh-nghe, kheo-tay, voi-moi-chay-em | cham | tren;duoi | khong |
 | CA0263 | san-xuat | Không người. 1 bình ắc quy xe máy trơn không chữ và 2 kìm đặt trên 1 nền xi măng trong tiệm sửa xe. Nền xi măng trong tiệm sửa xe buổi trưa, 1 bình ắc quy, 2 kìm, 1 bánh xe máy mờ phía sau, nắng qua cửa tiệm | sua-chua, nganh-nghe, do-nghe-xe-may, quen-thuoc | cham | tren;duoi | khong |
-| CA0264 | san-xuat | 1 thợ điện nam người Việt già mặc áo sơ mi trắng, đang ngồi sửa 1 quạt điện trong phòng khách. Phòng khách nhà ống buổi chiều, nhìn qua cửa phòng, 1 quạt điện mở, 1 hộp dụng cụ, 1 ghế gỗ, nắng chiều qua cửa sổ | sua-chua, nganh-nghe, quat-chay-lai, chieu-mat-hon | cham | tren;duoi | khong |
 | CA0265 | ban-le | 1 cô gái Việt trẻ bán quần áo online, mặc áo sơ mi trắng trơn và quần jean, đang dùng 2 tay giơ 1 chiếc váy hoa nhí màu kem trước 1 giá treo có 6 chiếc áo váy trơn nhiều màu pastel. Góc phòng bán hàng online tại nhà, giá | thoi-trang, nganh-nghe, tuoi-sang, tre-trung, gan-gui-nhu-dang-l | cham | tren;duoi | khong |
 | CA0266 | ban-le | 1 người mẹ Việt trẻ mặc áo thun trắng trơn, đang bế 1 em bé 8 tháng tuổi mặc áo trắng trơn, 2 mẹ con nhìn nhau cười nhẹ, tay mẹ đỡ lưng bé. Phòng khách sáng sủa tại nhà, 1 ghế sofa vải màu be, 1 tấm thảm chơi có 3 món đồ | me-va-be, nganh-nghe, am-ap, diu-dang, binh-yen | cham | tren;duoi | khong |
 | CA0267 | nong-nghiep | 1 nông dân Việt lớn tuổi mặc áo bà ba nâu và nón lá, đang dùng 2 tay nâng 1 nắm lúa chín vàng, đứng giữa ruộng lúa. Ruộng lúa chín vàng mênh mông buổi chiều, 1 con đường đất nhỏ phía sau, xa xa có 2 cây dừa và mái nhà ng | lua-gao, nganh-nghe, no-am, tu-hao-ve-mua-gat | cham | tren;duoi | khong |
@@ -114,7 +109,6 @@ Cột: **Gói** (`★` = gói cốt lõi/nhẹ; tên ngành = gói mở rộng t
 | CA0291 | lam-dep | 0 người, 1 nến điện ấm, 1 chậu cây xanh nhỏ và 1 khăn trắng gấp trên 1 bàn gỗ. Bàn gỗ spa buổi tối, nến điện, cây xanh, khăn trắng, 1 kệ gỗ mờ phía sau, đèn vàng ấm | spa-lam-dep, nganh-nghe, am-cung, thu-gian-buoi-toi | cham | tren;duoi | khong |
 | CA0292 | lam-dep | 0 người, 1 giường spa phủ khăn trắng trơn, 1 gối trắng và 1 cành hoa nhỏ đặt trên khăn. Phòng trị liệu spa ngày mưa, giường spa, 1 tủ gỗ nhỏ, 1 chậu cây, rèm kem, cửa kính nhìn ra sân ướt mưa | spa-lam-dep, nganh-nghe, yen-tinh, sach-se, cho-khach-ngay-mua | cham | tren;duoi | khong |
 | CA0293 | lam-dep | 0 người, 1 kệ gỗ có 4 chai thủy tinh trơn không nhãn, 3 khăn trắng xếp và 1 chậu cây xanh. Góc kệ spa sáng sớm, kệ gỗ, chai trơn, khăn trắng, chậu cây, tường trắng, ánh sáng sớm qua cửa sổ | spa-lam-dep, nganh-nghe, ngan-nap, sach-se-buoi-sang | cham | tren;duoi | khong |
-| CA0294 | dao-tao | 1 cô giáo Việt trẻ mặc áo dài trắng trơn, đang đứng giảng bài trước 1 bảng trắng trơn không chữ, tay phải cầm 1 bút dạ, tay trái cầm 1 cuốn sách. Lớp học nhỏ sáng sủa, 4 bàn học gỗ với 4 học sinh ngồi sau lưng quay về ph | lop-hoc, nganh-nghe, trong-sang, hao-hung-hoc-tap | cham | tren;duoi | khong |
 | CA0295 | van-phong | 2 nhân viên văn phòng Việt trẻ, 1 nam mặc sơ mi trắng và 1 nữ mặc áo xanh nhạt, đang cùng nhìn vào 1 laptop trên bàn làm việc gỗ, tay nữ chỉ nhẹ vào màn hình trơn không chữ. Văn phòng nhỏ hiện đại, 1 bàn gỗ có 2 laptop,  | van-phong, nganh-nghe, chuyen-nghiep, tap-trung, lam-viec-nhom-vui | cham | tren;duoi | khong |
 | CA0296 | tai-chinh | 1 nữ kế toán Việt trung niên mặc áo sơ mi trắng trơn, đang dùng 2 tay sắp xếp 1 chồng giấy tờ trắng trơn và 1 máy tính bỏ túi trơn không chữ số trên bàn làm việc. Góc làm việc kế toán gọn gàng, bàn gỗ có 1 laptop mở màn  | ke-toan-thue, nganh-nghe, ngan-nap, can-than, yen-tam-ve-so-sach | cham | tren;duoi | khong |
 | CA0297 | ★ | 1 cô gái Việt trẻ bán hàng online mặc áo thun trắng trơn, đang dùng 2 tay dán băng keo đóng 1 thùng carton trơn không chữ trên bàn, bên cạnh có 4 thùng đã đóng và 1 cuộn băng keo. Góc kho nhỏ tại nhà, kệ có 6 hộp hàng tr | ban-online, nganh-nghe, ban-ron-vui-ve, don-hang-dang-di-d | cham | tren;duoi | khong |
@@ -133,7 +127,6 @@ Cột: **Gói** (`★` = gói cốt lõi/nhẹ; tên ngành = gói mở rộng t
 | CA0310 | van-tai | 1 tài xế nam người Việt trung niên mặc áo sơ mi xanh và 1 hành khách nữ người Việt trẻ mặc áo trắng trơn, đang trò chuyện trong xe giường nằm, vai tài xế nhòe ở mép trái khung. Nội thất xe khách giường nằm buổi chiều, 2  | van-tai, nganh-nghe, tro-chuyen-than-th, chieu-em | cham | tren;duoi | khong |
 | CA0311 | van-tai | 1 hành khách nữ người Việt trẻ mặc áo mưa vàng trơn và 1 người đàn ông Việt già mặc áo mưa xanh trơn, đang đứng trú mưa dưới mái tôn trạm dừng chân. Trạm dừng chân ven quốc lộ Việt Nam ngày mưa, mái tôn, 1 xe khách giườn | van-tai, nganh-nghe, tru-mua-tren-duong, cho-xe-chay-tiep | cham | tren;duoi | khong |
 | CA0312 | van-tai | 1 bàn tay của 1 hành khách nữ người Việt trẻ đang kéo 1 cửa xe giường nằm, chỉ thấy tay và một phần áo khoác be. Nhìn qua cửa xe giường nằm buổi sáng sớm, bên ngoài là bến xe tỉnh có sương, 1 xe khách khác mờ, tay nắm cử | van-tai, nganh-nghe, buoc-len-xe-buoi-s, bat-dau-chuyen-di | cham | tren;duoi | khong |
-| CA0313 | van-tai | 0 người. 1 áo mưa vàng gấp, 1 đôi ủng cao su xanh và 1 ô đen gấp đặt trên 1 ghế nhựa xanh tại bến xe. Góc bến xe tỉnh ngày mưa, ghế nhựa xếp thành hàng, mặt sàn ướt, 1 mái tôn, ánh sáng mưa xám qua cửa bến | van-tai, nganh-nghe, do-di-mua-cho-san, ngay-mua-o-ben-xe | cham | tren;duoi | khong |
 | CA0314 | van-tai | 1 hành khách nam người Việt trẻ mặc áo thun trắng trơn, đang nằm trên 1 giường nằm trong xe khách, tay cầm 1 cuốn sách trơn không chữ, vai của hành khách khác nhòe ở mép trái khung. Nội thất xe khách giường nằm ban đêm,  | van-tai, nganh-nghe, ngu-dem-tren-xe-gi, yen-tinh, am | cham | tren;duoi | khong |
 | CA0315 | van-tai | 1 hành khách nữ người Việt già mặc áo bà ba tím và 1 nhân viên bến xe nam người Việt trung niên mặc áo xanh trơn, đang đứng cạnh 1 xe khách giường nằm trắng trơn sắp rời bến. Bến xe tỉnh buổi chiều dưới 1 cầu vượt bê tôn | van-tai, nganh-nghe, chuyen-xe-chieu-ro, tam-biet-ben-xe-ti | cham | tren;duoi | khong |
 | CA0316 | van-tai | 0 người. 1 bánh xe khách với lốp đen và vành bạc, và 1 chắn bùn xe khách trắng trơn. Bên hông xe khách giường nằm trắng trơn buổi sáng sớm tại bến xe tỉnh, mặt đường bê tông ướt sương, 1 vũng nước nhỏ phản chiếu trời sớm | van-tai, nganh-nghe, xe-san-sang-lan-ba, chi-tiet-chac-chan | cham | tren;duoi | khong |
@@ -262,23 +255,6 @@ Cột: **Gói** (`★` = gói cốt lõi/nhẹ; tên ngành = gói mở rộng t
 | CA0093 | cong-nghe-ai | Dòng dữ liệu xanh chảy qua phễu cơ khí, sau chuyển sang hàng khối lập phương cam xếp trên băng chuyền. *(đổi cảnh ~7s)* | pheu, loc-du-lieu, du-lieu, bo-loc, ban-hang, quy-trinh, khoi, bang-chuyen | bay-qua | khong | khong |
 | CA0094 | cong-nghe-ai | Nhiều thẻ bài mạng xã hội trong suốt bay lơ lửng, có tim, bình luận, chuông, nền tối neon. | mang-xa-hoi, the-nguoi-dung, facebook, like, binh-luan, thong-bao, tuong-tac, bai-viet | lia-ngang | khong | chu-vo-nghia@the |
 
-## Lập trình, mã (`lap-trinh`)
-
-| Mã | Gói | Mô tả | Từ khóa | Máy | Chữ | Dấu |
-|---|---|---|---|---|---|---|
-| CA0095 | ★ | Hai màn hình hiển thị dòng code chạy dày đặc, nền tối, viền cam, cận cảnh. | dong-lenh, code, lap-trinh, man-hinh, terminal, ma-nguon, lap-trinh-vien, lenh | day-vao | khong | chu-vo-nghia@man-hinh |
-| CA0096 | cong-nghe-ai | Thư mục root phát sáng, mở ra cây thư mục phân nhánh rồi tỏa thành nhiều biểu tượng tệp nhiều màu. | cay-thu-muc, thu-muc, folder, tep, root, du-lieu, phan-nhanh, file | lui-ra | khong | chu:ROOT-DIRECTORY@trai-giua |
-| CA0097 | cong-nghe-ai | Ống sáng xanh và nhánh cam hội tụ rồi gộp thành một ống, có nút khối và lưới lục giác. | nhanh-code, git, branch, gop, tach, merge, ket-noi, phien-ban | day-vao | khong | khong |
-| CA0098 | cong-nghe-ai | Tên lửa bay lên từ laptop qua thành phố máy chủ rồi tới một đám mây dữ liệu khổng lồ tím xanh. *(đổi cảnh ~4s)* | ten-lua, trien-khai, deploy, dam-may, cloud, may-chu, khoi-chay, len-mang | bay-qua | khong | chu-vo-nghia@man-hinh |
-| CA0099 | cong-nghe-ai | Những ngôi sao vàng khối xếp chồng cao dần thành tháp, có dải ruy băng và hoa giấy, nền trắng sáng. | ngoi-sao, sao-vang, danh-gia, tang, thanh-tich, 5-sao, xep-chong, an-mung | dung-yen | khong | khong |
-| CA0100 | cong-nghe-ai | Các khối ghép bay xuống xếp thành thanh bảng điều khiển ứng dụng nhiều biểu đồ, mạch điện, nền tối. | khoi-ma, ung-dung, app, ghep-khoi, giao-dien, lap-rap, dashboard, lap-trinh | dung-yen | khong | chu-vo-nghia@giao-dien |
-| CA0101 | cong-nghe-ai | Dãy đèn tròn trên máy móc ống dẫn đổi từ cam đỏ sang xanh lá sáng, nền công nghiệp tối. | kiem-thu, den-xanh, den-do, test, pass, thanh-cong, may-moc, kiem-tra | lia-ngang | khong | khong |
-| CA0102 | cong-nghe-ai | Hộp giấy trắng mở nắp, bên trong hiện hologram biểu đồ, bánh răng, ổ khóa màu pastel. | goi-phan-mem, mo-hop, hop, san-pham, unboxing, ung-dung, phan-mem, hologram | day-vao | khong | khong |
-| CA0103 | cong-nghe-ai | Đám mây kết cấu máy chủ phát sáng xanh, các sợi cáp cam chảy xuống nền mạch điện, nhận dữ liệu. | may-chu, dam-may, cloud, server, du-lieu, luu-tru, ket-noi, mang | dung-yen | khong | khong |
-| CA0104 | cong-nghe-ai | Bàn làm việc lập trình viên ban đêm: bàn phím, màn hình code, đèn bàn cam, cửa sổ thấy thành phố mưa. | ban-lam-viec, lap-trinh-vien, ban-phim, ban-dem, thanh-pho, code, den-ban, lam-viec | lui-ra | duoi | chu-vo-nghia@man-hinh |
-| CA0105 | ★ | Màn hình máy tính hiện dòng code trong phòng tối, từ xa cận dần vào chữ rồi mờ hẳn. | man-hinh, code, lap-trinh, may-tinh, ma-nguon, nen-mo, lam-nen, cong-nghe | day-vao | khong | dau-sao@goc-phai-duoi;chu-vo-nghia@man-hinh |
-| CA0106 | ★ | Cận cảnh bàn phím đen có ánh viền cam, phím nghiêng, chuột mờ phía sau. | ban-phim, keyboard, phim, go-phim, may-tinh, lam-viec, can-canh, lap-trinh | lia-ngang | khong | dau-sao@goc-phai-duoi;chu-vo-nghia@phim |
-
 ## Nền để đặt chữ (`nen-chu`)
 
 | Mã | Gói | Mô tả | Từ khóa | Máy | Chữ | Dấu |
@@ -342,6 +318,21 @@ Cột: **Gói** (`★` = gói cốt lõi/nhẹ; tên ngành = gói mở rộng t
 | CA0160 | ★ | Cận bảng mạch điện tử có chip và các đường mạch sáng cam lan ra; máy lướt qua bo mạch | chip, bo-mach, vi-xu-ly, mach-dien, linh-kien, cong-nghe, phan-cung, ai | lia-ngang | khong | dau-sao@goc-phai-duoi |
 | CA0161 | ★ | Trạm dữ liệu bay trên biển mây lúc hoàng hôn có tia sáng bắn lên trời; sau chuyển sang cận bên trong trạm với tủ máy chủ *(đổi cảnh ~6s)* | trung-tam-du-lieu, bien-may, dam-may, cloud, may-chu, luu-tru, dien-toan-dam-may | day-vao | khong | dau-sao@goc-phai-duoi |
 | CA0162 | cong-nghe-ai | Bó sợi quang trong suốt phát sáng cam xanh ngọc trên nền đen; cuối clip nở thành chùm sợi tỏa tia | soi-quang, cap-quang, anh-sang, mang, truyen-dan, ket-noi, tia-sang, internet | day-vao | khong | dau-sao@goc-phai-duoi |
+
+## Lập trình, mã (`lap-trinh`)
+
+| Mã | Gói | Mô tả | Từ khóa | Máy | Chữ | Dấu |
+|---|---|---|---|---|---|---|
+| CA0095 | ★ | Hai màn hình hiển thị dòng code chạy dày đặc, nền tối, viền cam, cận cảnh. | dong-lenh, code, lap-trinh, man-hinh, terminal, ma-nguon, lap-trinh-vien, lenh | day-vao | khong | chu-vo-nghia@man-hinh |
+| CA0096 | cong-nghe-ai | Thư mục root phát sáng, mở ra cây thư mục phân nhánh rồi tỏa thành nhiều biểu tượng tệp nhiều màu. | cay-thu-muc, thu-muc, folder, tep, root, du-lieu, phan-nhanh, file | lui-ra | khong | chu:ROOT-DIRECTORY@trai-giua |
+| CA0097 | cong-nghe-ai | Ống sáng xanh và nhánh cam hội tụ rồi gộp thành một ống, có nút khối và lưới lục giác. | nhanh-code, git, branch, gop, tach, merge, ket-noi, phien-ban | day-vao | khong | khong |
+| CA0098 | cong-nghe-ai | Tên lửa bay lên từ laptop qua thành phố máy chủ rồi tới một đám mây dữ liệu khổng lồ tím xanh. *(đổi cảnh ~4s)* | ten-lua, trien-khai, deploy, dam-may, cloud, may-chu, khoi-chay, len-mang | bay-qua | khong | chu-vo-nghia@man-hinh |
+| CA0099 | cong-nghe-ai | Những ngôi sao vàng khối xếp chồng cao dần thành tháp, có dải ruy băng và hoa giấy, nền trắng sáng. | ngoi-sao, sao-vang, danh-gia, tang, thanh-tich, 5-sao, xep-chong, an-mung | dung-yen | khong | khong |
+| CA0100 | cong-nghe-ai | Các khối ghép bay xuống xếp thành thanh bảng điều khiển ứng dụng nhiều biểu đồ, mạch điện, nền tối. | khoi-ma, ung-dung, app, ghep-khoi, giao-dien, lap-rap, dashboard, lap-trinh | dung-yen | khong | chu-vo-nghia@giao-dien |
+| CA0101 | cong-nghe-ai | Dãy đèn tròn trên máy móc ống dẫn đổi từ cam đỏ sang xanh lá sáng, nền công nghiệp tối. | kiem-thu, den-xanh, den-do, test, pass, thanh-cong, may-moc, kiem-tra | lia-ngang | khong | khong |
+| CA0102 | cong-nghe-ai | Hộp giấy trắng mở nắp, bên trong hiện hologram biểu đồ, bánh răng, ổ khóa màu pastel. | goi-phan-mem, mo-hop, hop, san-pham, unboxing, ung-dung, phan-mem, hologram | day-vao | khong | khong |
+| CA0103 | cong-nghe-ai | Đám mây kết cấu máy chủ phát sáng xanh, các sợi cáp cam chảy xuống nền mạch điện, nhận dữ liệu. | may-chu, dam-may, cloud, server, du-lieu, luu-tru, ket-noi, mang | dung-yen | khong | khong |
+| CA0104 | cong-nghe-ai | Bàn làm việc lập trình viên ban đêm: bàn phím, màn hình code, đèn bàn cam, cửa sổ thấy thành phố mưa. | ban-lam-viec, lap-trinh-vien, ban-phim, ban-dem, thanh-pho, code, den-ban, lam-viec | lui-ra | duoi | chu-vo-nghia@man-hinh |
 
 ## Robot (`robot`)
 

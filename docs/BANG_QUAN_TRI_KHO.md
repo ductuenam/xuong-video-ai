@@ -1,14 +1,14 @@
 ---
 status: current
-version: 0.4.0
-updated: 2026-12-01
+version: 0.5.0
+updated: 2026-12-03
 owner: Founder Đức Tuệ Nam
 ---
 
 # BẢNG QUẢN TRỊ TỔNG HỆ THỐNG — XƯỞNG VIDEO AI
 
-> Sinh tự động bởi `python -I -X utf8 cong-cu/bao_cao_kho.py` ngày **2026-12-01**.  
-> **Phiên bản mã:** `0.4.0` · **Phiên bản tài nguyên:** `v3` · **Chạy song song:** Claude + Antigravity · **Tương thích:** Bộ Não Đơn Giản + Trạm ZAIOS.
+> Sinh tự động bởi `python -I -X utf8 cong-cu/bao_cao_kho.py` ngày **2026-12-03**.  
+> **Phiên bản mã:** `0.5.0` · **Phiên bản tài nguyên:** `v4` · **Chạy song song:** Claude + Antigravity · **Tương thích:** Bộ Não Đơn Giản + Trạm ZAIOS.
 
 ---
 
@@ -17,10 +17,10 @@ owner: Founder Đức Tuệ Nam
 | Hạng mục | Số lượng hiện có | Ghi chú |
 |---|---:|---|
 | **Gói Skill** | **5 gói** (17 skill) | Tự động cài đủ 1 lần sang cả `.claude/skills/` & `.agents/skills/` |
-| **Ảnh minh họa (`anh`)** | **838 ảnh** | WebP q=90 dọc `1080×1920`, đã qua Bộ Quy Tắc QA 8 tiêu chuẩn |
-| **Video minh họa (`canh`)** | **325 video** | MP4 dọc `720×1280` · 24fps · tắt tiếng |
-| **Nhạc nền (`nhac`)** | **31 bài** | Có nhãn tâm trạng, nhịp BPM, tự nối vòng & tự hạ dưới giọng |
-| **Tiếng hiệu ứng (`am`)** | **47 tiếng** | Tự khớp điểm nhấn lúc đổi cảnh / hiện chữ |
+| **Ảnh minh họa (`anh`)** | **1160 ảnh** | WebP q=90 dọc `1080×1920`, đã qua Bộ Quy Tắc QA 8 tiêu chuẩn |
+| **Video minh họa (`canh`)** | **316 video** | MP4 dọc `720×1280` · 24fps · tắt tiếng |
+| **Nhạc nền (`nhac`)** | **66 bài** | Có nhãn tâm trạng, nhịp BPM, tự nối vòng & tự hạ dưới giọng |
+| **Tiếng hiệu ứng (`am`)** | **112 tiếng** | Tự khớp điểm nhấn lúc đổi cảnh / hiện chữ |
 | **Gói mở rộng theo ngành** | **15 gói** | Học viên chỉ tải đúng ngành mình cần, tự động đồng bộ bản mới |
 
 ---
@@ -42,50 +42,51 @@ owner: Founder Đức Tuệ Nam
 ### A. Kho Chung Cốt Lõi (Mọi học viên cài mặc định)
 | Gói `.zip` | Ảnh | Video | Nhạc | Tiếng | Dung lượng |
 |---|---:|---:|---:|---:|---:|
-| `kho-canh-du-v3.zip` | 0 | 113 | 0 | 0 | **399 MB** |
-| `anh-cot-loi-v3.zip` | 245 | 0 | 0 | 0 | **44 MB** |
-| `nhac-am-v3.zip` | 0 | 0 | 31 | 47 | **199 MB** |
-| `kho-canh-nhe-v3.zip` *(máy ít ổ)* | 0 | 66 | 0 | 0 | **219 MB** |
+| `kho-canh-du-v4.zip` | 0 | 111 | 0 | 0 | **396 MB** |
+| `anh-cot-loi-v4.zip` | 245 | 0 | 0 | 0 | **51 MB** |
+| `nhac-am-v4.zip` | 0 | 0 | 66 | 112 | **286 MB** |
+| `kho-canh-nhe-v4.zip` *(máy ít ổ)* | 0 | 64 | 0 | 0 | **217 MB** |
 
 ### B. Chi tiết từng Gói Mở Rộng Theo Ngành (`goi_nganh`)
 | Mã ngành | Tên ngành | Ảnh WebP | Video MP4 | Dung lượng | Mức độ đầy đủ |
 |---|---|---:|---:|---:|---|
-| `an-uong` | Ăn uống & thực phẩm | 36 | 1 | 10 MB | 🟡 **Khá** (giàu ảnh, ít video) |
-| `ban-le` | Bán lẻ, thời trang & bán online | 87 | 3 | 25 MB | 🟡 **Khá** (giàu ảnh, ít video) |
-| `bat-dong-san` | Bất động sản, xây dựng & nội thất | 38 | 1 | 12 MB | 🟡 **Khá** (giàu ảnh, ít video) |
-| `cay-canh` | Cây cảnh & Bonsai | 22 | 22 | 41 MB | 🟢 **Mạnh** (đủ cả ảnh & video) |
-| `cong-nghe-ai` | Công nghệ & AI | 0 | 115 | 485 MB | 🟢 **Mạnh** (chuyên video AI/tech) |
-| `dao-tao` | Đào tạo, giáo dục & coach | 36 | 1 | 8 MB | 🟡 **Khá** (giàu ảnh, ít video) |
-| `khach-san` | Khách sạn, du lịch & sự kiện | 63 | 2 | 18 MB | 🟡 **Khá** (giàu ảnh, ít video) |
-| `lam-dep` | Làm đẹp, mỹ phẩm & spa | 33 | 23 | 29 MB | 🟢 **Mạnh** (đủ cả ảnh & video) |
-| `nong-nghiep` | Nông nghiệp, chăn nuôi & thú cưng | 40 | 1 | 14 MB | 🟡 **Khá** (giàu ảnh, ít video) |
-| `san-xuat` | Sản xuất, kỹ thuật & máy móc | 89 | 18 | 44 MB | 🟢 **Mạnh** (đủ cả ảnh & video) |
-| `suc-khoe` | Sức khỏe, đông y & yoga | 12 | 0 | 2 MB | 🟠 **Cần bổ sung thêm** |
-| `tai-chinh` | Tài chính, bảo hiểm & kế toán | 37 | 1 | 7 MB | 🟡 **Khá** (giàu ảnh, ít video) |
-| `van-phong` | Văn phòng, dịch vụ & tư vấn | 40 | 1 | 8 MB | 🟡 **Khá** (giàu ảnh, ít video) |
-| `van-tai` | Vận tải & Kho vận | 24 | 22 | 28 MB | 🟢 **Mạnh** (đủ cả ảnh & video) |
-| `y-te` | Y tế & dược phẩm | 36 | 1 | 8 MB | 🟡 **Khá** (giàu ảnh, ít video) |
+| `an-uong` | Ăn uống & thực phẩm | 55 | 1 | 15 MB | 🟡 **Khá** (giàu ảnh, ít video) |
+| `ban-le` | Bán lẻ, thời trang & bán online | 110 | 3 | 31 MB | 🟡 **Khá** (giàu ảnh, ít video) |
+| `bat-dong-san` | Bất động sản, xây dựng & nội thất | 65 | 1 | 22 MB | 🟡 **Khá** (giàu ảnh, ít video) |
+| `cay-canh` | Cây cảnh & Bonsai | 30 | 22 | 47 MB | 🟢 **Mạnh** (đủ cả ảnh & video) |
+| `cong-nghe-ai` | Công nghệ & AI | 30 | 115 | 491 MB | 🟢 **Mạnh** (đủ cả ảnh & video) |
+| `dao-tao` | Đào tạo, giáo dục & coach | 65 | 0 | 13 MB | 🟡 **Khá** (giàu ảnh, ít video) |
+| `khach-san` | Khách sạn, du lịch & sự kiện | 60 | 2 | 19 MB | 🟡 **Khá** (giàu ảnh, ít video) |
+| `lam-dep` | Làm đẹp, mỹ phẩm & spa | 55 | 23 | 34 MB | 🟢 **Mạnh** (đủ cả ảnh & video) |
+| `nong-nghiep` | Nông nghiệp, chăn nuôi & thú cưng | 55 | 1 | 25 MB | 🟡 **Khá** (giàu ảnh, ít video) |
+| `san-xuat` | Sản xuất, kỹ thuật & máy móc | 100 | 13 | 49 MB | 🟠 **Cần bổ sung thêm** |
+| `suc-khoe` | Sức khỏe, đông y & yoga | 60 | 0 | 15 MB | 🟡 **Khá** (giàu ảnh, ít video) |
+| `tai-chinh` | Tài chính, bảo hiểm & kế toán | 65 | 1 | 14 MB | 🟡 **Khá** (giàu ảnh, ít video) |
+| `van-phong` | Văn phòng, dịch vụ & tư vấn | 70 | 1 | 14 MB | 🟡 **Khá** (giàu ảnh, ít video) |
+| `van-tai` | Vận tải & Kho vận | 35 | 21 | 32 MB | 🟢 **Mạnh** (đủ cả ảnh & video) |
+| `y-te` | Y tế & dược phẩm | 60 | 1 | 14 MB | 🟡 **Khá** (giàu ảnh, ít video) |
 
 ---
 
 ## 4. Phân tích Khoảng trống & Đề xuất ưu tiên bổ sung đợt tiếp theo
 
 ### Ưu tiên 1 — Ngành đang còn ít cả Ảnh lẫn Video:
-- **`suc-khoe` (Sức khỏe, đông y & yoga):** hiện mới có **12 ảnh, 0 video** → nên ưu tiên tạo thêm ~15–20 ảnh + 10 video.
+- **`san-xuat` (Sản xuất, kỹ thuật & máy móc):** hiện mới có **100 ảnh, 13 video** → nên ưu tiên tạo thêm ~15–20 ảnh + 10 video.
 
 ### Ưu tiên 2 — Ngành đã giàu Ảnh WebP (≥ 20 ảnh) nhưng mới chỉ có 1–3 Video:
-- **`an-uong` (Ăn uống & thực phẩm):** 36 ảnh, mới có **1 video** → chọn 8–12 ảnh đẹp nhất của ngành này chuyển thành video 6 giây (Image-to-Video).
-- **`ban-le` (Bán lẻ, thời trang & bán online):** 87 ảnh, mới có **3 video** → chọn 8–12 ảnh đẹp nhất của ngành này chuyển thành video 6 giây (Image-to-Video).
-- **`bat-dong-san` (Bất động sản, xây dựng & nội thất):** 38 ảnh, mới có **1 video** → chọn 8–12 ảnh đẹp nhất của ngành này chuyển thành video 6 giây (Image-to-Video).
-- **`dao-tao` (Đào tạo, giáo dục & coach):** 36 ảnh, mới có **1 video** → chọn 8–12 ảnh đẹp nhất của ngành này chuyển thành video 6 giây (Image-to-Video).
-- **`khach-san` (Khách sạn, du lịch & sự kiện):** 63 ảnh, mới có **2 video** → chọn 8–12 ảnh đẹp nhất của ngành này chuyển thành video 6 giây (Image-to-Video).
-- **`nong-nghiep` (Nông nghiệp, chăn nuôi & thú cưng):** 40 ảnh, mới có **1 video** → chọn 8–12 ảnh đẹp nhất của ngành này chuyển thành video 6 giây (Image-to-Video).
-- **`tai-chinh` (Tài chính, bảo hiểm & kế toán):** 37 ảnh, mới có **1 video** → chọn 8–12 ảnh đẹp nhất của ngành này chuyển thành video 6 giây (Image-to-Video).
-- **`van-phong` (Văn phòng, dịch vụ & tư vấn):** 40 ảnh, mới có **1 video** → chọn 8–12 ảnh đẹp nhất của ngành này chuyển thành video 6 giây (Image-to-Video).
-- **`y-te` (Y tế & dược phẩm):** 36 ảnh, mới có **1 video** → chọn 8–12 ảnh đẹp nhất của ngành này chuyển thành video 6 giây (Image-to-Video).
+- **`an-uong` (Ăn uống & thực phẩm):** 55 ảnh, mới có **1 video** → chọn 8–12 ảnh đẹp nhất của ngành này chuyển thành video 6 giây (Image-to-Video).
+- **`ban-le` (Bán lẻ, thời trang & bán online):** 110 ảnh, mới có **3 video** → chọn 8–12 ảnh đẹp nhất của ngành này chuyển thành video 6 giây (Image-to-Video).
+- **`bat-dong-san` (Bất động sản, xây dựng & nội thất):** 65 ảnh, mới có **1 video** → chọn 8–12 ảnh đẹp nhất của ngành này chuyển thành video 6 giây (Image-to-Video).
+- **`dao-tao` (Đào tạo, giáo dục & coach):** 65 ảnh, mới có **0 video** → chọn 8–12 ảnh đẹp nhất của ngành này chuyển thành video 6 giây (Image-to-Video).
+- **`khach-san` (Khách sạn, du lịch & sự kiện):** 60 ảnh, mới có **2 video** → chọn 8–12 ảnh đẹp nhất của ngành này chuyển thành video 6 giây (Image-to-Video).
+- **`nong-nghiep` (Nông nghiệp, chăn nuôi & thú cưng):** 55 ảnh, mới có **1 video** → chọn 8–12 ảnh đẹp nhất của ngành này chuyển thành video 6 giây (Image-to-Video).
+- **`suc-khoe` (Sức khỏe, đông y & yoga):** 60 ảnh, mới có **0 video** → chọn 8–12 ảnh đẹp nhất của ngành này chuyển thành video 6 giây (Image-to-Video).
+- **`tai-chinh` (Tài chính, bảo hiểm & kế toán):** 65 ảnh, mới có **1 video** → chọn 8–12 ảnh đẹp nhất của ngành này chuyển thành video 6 giây (Image-to-Video).
+- **`van-phong` (Văn phòng, dịch vụ & tư vấn):** 70 ảnh, mới có **1 video** → chọn 8–12 ảnh đẹp nhất của ngành này chuyển thành video 6 giây (Image-to-Video).
+- **`y-te` (Y tế & dược phẩm):** 60 ảnh, mới có **1 video** → chọn 8–12 ảnh đẹp nhất của ngành này chuyển thành video 6 giây (Image-to-Video).
 
 ### Ưu tiên 3 — Kho Chung & Âm thanh:
-- **Kho Chung Cốt Lõi** đã có **245 ảnh WebP** và **113 video** — có thể bổ sung thêm ~15–20 video chuyển động cho nhóm *bán hàng online, gia đình, BNI* để tăng độ sống động.
+- **Kho Chung Cốt Lõi** đã có **245 ảnh WebP** và **111 video** — có thể bổ sung thêm ~15–20 video chuyển động cho nhóm *bán hàng online, gia đình, BNI* để tăng độ sống động.
 - **Vẽ lại các ảnh đã loại theo Bộ Quy Tắc QA 8 tiêu chuẩn:** xem danh sách chi tiết trong `_kho-nang/bao-cao/v3/danh_sach_anh_video_loai.md`.
 
 ---

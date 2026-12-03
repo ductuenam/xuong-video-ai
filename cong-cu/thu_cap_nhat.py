@@ -369,6 +369,36 @@ if 'anh' in chon:
     kiem(rc_t == 0 and 'nganh/lam-dep' in (xj_z.get('goi_da_tai') or {}) and 'lam-dep' in (xz / 'tai-nguyen' / 'anh' / 'CHI_MUC.md').read_text(encoding='utf-8'),
          'T15 Gói ngành: XUONG_THEM_NGANH tải đúng gói lam-dep, lưu goi_da_tai và cập nhật CHI_MUC.md')
 
+    # T15b Nâng cấp gói v3 -> v4: ảnh đổi nội dung nhưng TRÙNG ĐÚNG SỐ BYTE vẫn phải được ghi đè qua CRC32, giữ nguyên cua-toi/
+    anh_rieng_z = xz / 'tai-nguyen' / 'anh' / 'cua-toi' / 'anh-rieng-khach.jpg'
+    anh_rieng_z.write_bytes(b'anh rieng cua hoc vien')
+    r_ng = next(r for r in chon['anh'][1] if r['goi'] == 'nganh/lam-dep')
+    r_cl = next(r for r in chon['anh'][1] if r['goi'] == 'cot-loi')
+    p_ng_src = BC / 'anh' / r_ng['tep']
+    p_cl_src = BC / 'anh' / r_cl['tep']
+    b_ng_cu, b_cl_cu = p_ng_src.read_bytes(), p_cl_src.read_bytes()
+    b_ng_moi = bytes([b_ng_cu[0] ^ 0xFF]) + b_ng_cu[1:]
+    b_cl_moi = bytes([b_cl_cu[0] ^ 0xFF]) + b_cl_cu[1:]
+    p_ng_src.write_bytes(b_ng_moi)
+    p_cl_src.write_bytes(b_cl_moi)
+    sua_pb(phien_ban='0.9.3')
+    dong_goi('v4')
+    os.environ['XUONG_XEM'] = '1'
+    buf_x4 = io.StringIO()
+    with contextlib.redirect_stdout(buf_x4):
+        rc_x4 = cx.main()
+    os.environ.pop('XUONG_XEM', None)
+    kiem(rc_x4 == 0 and 'Thay thế tài nguyên cũ:' in buf_x4.getvalue() and 'Gói ngành (lam-dep)' in buf_x4.getvalue(),
+         'T15b Xem trước v3→v4: báo rõ thay thế tài nguyên cũ và tự nhận gói ngành lam-dep đã cài')
+    buf_u4 = io.StringIO()
+    with contextlib.redirect_stdout(buf_u4):
+        rc_u4 = cx.main()
+    kiem(rc_u4 == 0
+         and (xz / 'tai-nguyen' / 'anh' / r_ng['tep']).read_bytes() == b_ng_moi
+         and (xz / 'tai-nguyen' / 'anh' / r_cl['tep']).read_bytes() == b_cl_moi
+         and anh_rieng_z.read_bytes() == b'anh rieng cua hoc vien',
+         'T15b Ghi đè CRC32 v3→v4: ảnh ngành & ảnh cốt lõi đổi nội dung cùng số byte đều được ghi đè chuẩn, giữ nguyên cua-toi/')
+
 # ================= T16 Chế độ Trạm số 0 (che_do="tram-so-0") & Xuất 1 chiều dong_bo_tram_0.py
 Z0 = T / 'Tram-So-0'
 (Z0 / 'ZAIOS.md').parent.mkdir(parents=True, exist_ok=True)

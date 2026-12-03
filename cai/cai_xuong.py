@@ -21,6 +21,7 @@ import tarfile
 import time
 import urllib.request
 import zipfile
+import zlib
 from pathlib import Path
 
 import an_toan  # cùng thư mục cai/: sao lưu tệp học viên đã sửa, Thùng rác, dò và dọn bộ cài cũ
@@ -124,6 +125,17 @@ def sha256(p):
         for k in iter(lambda: f.read(1 << 20), b''):
             h.update(k)
     return h.hexdigest()
+
+
+def khop_tep_zip(d: Path, m: zipfile.ZipInfo) -> bool:
+    """Khớp cả kích thước lẫn CRC32: tệp kho đã đổi nội dung (kể cả trùng đúng số byte) luôn được ghi đè."""
+    if not d.is_file() or d.stat().st_size != m.file_size:
+        return False
+    crc = 0
+    with open(d, 'rb') as f:
+        for k in iter(lambda: f.read(1 << 20), b''):
+            crc = zlib.crc32(k, crc)
+    return (crc & 0xFFFFFFFF) == m.CRC
 
 
 def giai_nen(goi: Path, dich: Path):
@@ -546,7 +558,7 @@ def tai_nguyen(nguon: Path, may: Path, xuong: Path, goi_canh: str, sl=None, them
                         if m.is_dir() or 'cua-toi' in m.filename:
                             continue
                         d = xuong / m.filename
-                        if d.exists() and d.stat().st_size == m.file_size:
+                        if khop_tep_zip(d, m):
                             giu += 1
                             continue
                         d.parent.mkdir(parents=True, exist_ok=True)
@@ -568,7 +580,7 @@ def tai_nguyen(nguon: Path, may: Path, xuong: Path, goi_canh: str, sl=None, them
                     if m.is_dir() or 'cua-toi' in m.filename:
                         continue
                     d = xuong / m.filename
-                    if d.exists() and d.stat().st_size == m.file_size:
+                    if khop_tep_zip(d, m):
                         giu += 1
                         continue
                     d.parent.mkdir(parents=True, exist_ok=True)
@@ -984,6 +996,9 @@ def xem_truoc(pb, cu, ban_cu, moi_nhat, bo_nao, x0, nguon, vet, goi=None, tram_0
                 mb_ng = sum(g.get('mb', 0) for _, g in ng_can_truoc)
                 ten_ng = ', '.join(ma for ma, _ in ng_can_truoc)
                 print(f'Gói ngành ({ten_ng}): tải thêm khoảng {mb_ng} MB.')
+            if ban_cu and (kieu != 'khong' or ng_can_truoc):
+                print('Thay thế tài nguyên cũ: ảnh/tài nguyên gốc của kho có bản mới sẽ được ghi đè bằng bản mới '
+                      '(ảnh, video, mẫu riêng trong cua-toi và thanh-pham được giữ nguyên 100%).')
             if x0:
                 sl = an_toan.SaoLuu(bo_nao, x0, xem=True)
                 home_skills = (bo_nao / 'home' / 'skills') if la_tram_zaios(bo_nao) else None
