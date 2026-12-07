@@ -1,6 +1,6 @@
 {
   "ten": "xuong-video-ai",
-  "phien_ban": "0.6.0",
+  "phien_ban": "0.6.1",
   "co_gi_moi": {
     "_ghi_chu": "Mỗi bản mới thêm một dòng, tiếng Việt dễ hiểu cho học viên; bộ cài in các dòng mới hơn bản học viên đang có.",
     "0.2.3": "Video giới thiệu bản thân BNI bản mới: lời viết riêng cho từng người, làm được bài 30 hoặc 60 giây, dùng ảnh riêng từng bài, tự thu giọng mình được.",
@@ -63,6 +63,10 @@
       "Kỹ năng làm video hiện đúng tên, đúng nhóm \"Marketing & Traffic\" ở màn Quy Trình của trạm; chạy cập nhật của trạm không còn xóa nhầm kỹ năng xưởng.",
       "Khách đã cài ở bộ não cũ: dự án, thành phẩm, ảnh riêng, cấu hình, hồ sơ kênh và kho tài nguyên được CHÉP sang (không tải lại 1–2 GB, bộ não cũ giữ nguyên); chỉ tắt xưởng cũ khi khách đồng ý.",
       "Không bao giờ ghi đè kỹ năng hay vai của trạm trùng tên, không đụng CLAUDE.md, AGENTS.md, ZAIOS.md, cài đặt và hooks của trạm."
+    ],
+    "0.6.1": [
+      "Dán câu lệnh cài không còn hiện dòng đỏ ở đầu.",
+      "Máy từng cài xưởng bằng Claude bản cửa hàng: bộ cài tự bỏ qua chỗ phần mềm cũ nằm trong gói của Claude (PowerShell thường không chạy được), hoặc có Python hỏng; báo một dòng dễ hiểu rồi cài bản mới ở chỗ khác, không còn dừng với lỗi \"No Python\"."
     ]
   },
   "phien_ban_tai_nguyen": "v4",

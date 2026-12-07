@@ -777,6 +777,7 @@ def thu_ps1():
         return
     nguon_gia = T / 'ps1-nguon'
     viet(nguon_gia / 'cai' / 'cai_xuong.py', 'import sys\nprint("ARGS|" + "|".join(sys.argv[1:]))\n')
+    shutil.copy2(KHO / 'cai' / 'cai-chinh.ps1', nguon_gia / 'cai' / 'cai-chinh.ps1')
 
     def may_gia(goc):
         subprocess.run([sys.executable, '-m', 'venv', '--without-pip', str(goc / 'venv')], check=True, capture_output=True)
@@ -786,7 +787,7 @@ def thu_ps1():
 
     def chay_ps1(z, **env):
         r = subprocess.run([ps, '-NoProfile', '-ExecutionPolicy', 'Bypass', '-Command',
-                            "Get-Content -Raw -Encoding UTF8 '%s' | iex" % (KHO / 'cai' / 'cai.ps1')],
+                            "Get-Content -Raw -Encoding UTF8 '%s' | iex" % (KHO / 'cai' / 'cai-chinh.ps1')],
                            cwd=z, capture_output=True, text=True, encoding='utf-8', errors='replace',
                            env=dict(os.environ, XUONG_NGUON=str(nguon_gia), **env))
         return r.returncode, r.stdout + r.stderr
@@ -808,6 +809,37 @@ def thu_ps1():
     sai.mkdir(exist_ok=True)
     rc, out = chay_ps1(sai, LOCALAPPDATA=str(la))
     kiem(rc != 0 and 'Trạm ZAIOS' in out, 'T18d cai.ps1: thư mục không phải trạm/bộ não thì DỪNG, lời nói cả hai loại thư mục')
+
+    # ---- 0.6.1: tệp khởi động cai.ps1 (ASCII, không BOM) + bỏ chỗ phần mềm trong gói MSIX / Python hỏng
+    raw = (KHO / 'cai' / 'cai.ps1').read_bytes()
+    kiem(not raw.startswith(b'\xef\xbb\xbf') and all(b < 128 for b in raw), 'T18e cai.ps1 là tệp khởi động chỉ chữ ASCII, không BOM (lệnh irm|iex không vấp dòng đỏ)')
+    kiem((KHO / 'cai' / 'cai-chinh.ps1').read_bytes().startswith(b'\xef\xbb\xbf'), 'T18e cai-chinh.ps1 giữ BOM UTF-8 (chạy từ tệp trên PowerShell 5.1 đúng dấu tiếng Việt)')
+    # lệnh khách (Get-Content | iex giả lập irm | iex) đi qua cai.ps1 → cai-chinh.ps1 chạy như tệp
+    r = subprocess.run([ps, '-NoProfile', '-ExecutionPolicy', 'Bypass', '-Command',
+                        "Get-Content -Raw -Encoding UTF8 '%s' | iex" % (KHO / 'cai' / 'cai.ps1')],
+                       cwd=zps, capture_output=True, text=True, encoding='utf-8', errors='replace',
+                       env=dict(os.environ, XUONG_NGUON=str(nguon_gia), LOCALAPPDATA=str(la)))
+    out = r.stdout + r.stderr
+    arg = next((x for x in out.splitlines() if x.startswith('ARGS|')), '')
+    kiem(r.returncode == 0 and f'--may|{may_la}' in arg and 'dùng lại' in out and 'DUNG' not in out and 'not recognized' not in out,
+         'T18e lệnh khách qua cai.ps1 → tải cai-chinh.ps1 thành tệp → chạy tiếp, không dòng đỏ')
+    ao = T / 'AppData-ao' / 'Local' / 'Packages' / 'Claude_pzs8sxrjxfjjc' / 'LocalCache' / 'Local'
+    may_ao = may_gia(ao / 'XuongVideoAI')
+    viet(OLD / '.claude' / 'xuong-video.json', json.dumps({'may': str(may_ao)}))
+    nha_that = T / 'nha-that'
+    rc, out = chay_ps1(zps, LOCALAPPDATA=str(ao), USERPROFILE=str(nha_that), XUONG_BO_NAO_CU=str(OLD))
+    arg = next((x for x in out.splitlines() if x.startswith('ARGS|')), '')
+    may_dung = arg.split('--may|')[-1].split('|')[0]
+    kiem(rc == 0 and 'Bỏ qua phần mềm xưởng cũ' in out and may_dung != str(may_ao) and '\\Packages\\' not in may_dung and '\\LocalCache\\' not in may_dung,
+         'T18e mục "may" trỏ vào ...\\Packages\\...\\LocalCache\\ (gói Claude cửa hàng) → bỏ qua, báo 1 dòng, không dùng lại')
+    kiem(may_dung == str(nha_that / 'XuongVideoAI'), 'T18e %LOCALAPPDATA% bị ảo hóa thì mặc định đặt ở thư mục người dùng, không rơi vào LocalCache')
+    hong = T / 'may-hong'
+    (hong / 'venv' / 'Scripts').mkdir(parents=True, exist_ok=True)
+    (hong / 'venv' / 'Scripts' / 'python.exe').write_text('khong phai python', encoding='utf-8')
+    viet(OLD / '.claude' / 'xuong-video.json', json.dumps({'may': str(hong)}))
+    rc, out = chay_ps1(zps, LOCALAPPDATA=str(T / 'localappdata-trong'), XUONG_BO_NAO_CU=str(OLD))
+    arg = next((x for x in out.splitlines() if x.startswith('ARGS|')), '')
+    kiem(rc == 0 and f'--may|{hong}' not in arg and 'Python ở đó không chạy được' in out, 'T18e venv có python.exe nhưng không chạy được → bỏ qua, báo 1 dòng, không dừng')
 
 
 thu_ps1()

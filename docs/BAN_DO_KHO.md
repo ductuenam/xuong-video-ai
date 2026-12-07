@@ -47,7 +47,7 @@ Vì sao tách ổ: ổ E còn hơn 300 GB, thêm hoạt cảnh nhiều năm khô
 | `tai-nguyen/nhac/NGUON.md` | Nguồn và giấy phép từng bài nhạc |
 | `tai-nguyen/_doi-chieu/` | `bang-doi-ten.csv` (mã mới ↔ mã cũ ↔ tên gốc), danh mục gốc 24/11. Nội bộ, không chép sang máy học viên |
 | `cong-cu/` | Công cụ làm kho: nén, đo âm, nhập kho, sinh chỉ mục, đóng gói, kiểm kho + `huong-dan/` gắn nhãn |
-| `cai/` | Bộ cài một câu lệnh: `cai.ps1` (Windows), `cai.sh` (Mac, chưa thử máy thật), `cai_xuong.py`, `an_toan.py`. Từ 0.6.0 cài được vào Trạm ZAIOS cho mọi khách và chuyển đồ từ bộ não cũ (xem `cai/README.md`) |
+| `cai/` | Bộ cài một câu lệnh: `cai.ps1` (Windows, tệp khởi động ASCII không BOM) + `cai-chinh.ps1` (Windows, phần chính, có BOM), `cai.sh` (Mac, chưa thử máy thật), `cai_xuong.py`, `an_toan.py`. Từ 0.6.0 cài được vào Trạm ZAIOS cho mọi khách và chuyển đồ từ bộ não cũ (xem `cai/README.md`) |
 | `phieu/` | Phiếu giao Antigravity (nội bộ, không lên GitHub) |
 | `third_party/` | Giấy phép MIT của mã kế thừa — giữ nguyên |
 | `_kho-nang/` | Lối tắt sang ổ E |
@@ -134,3 +134,4 @@ Tất cả lệnh chạy từ thư mục kho mã. Mọi công cụ đều có ch
 | 25/11 | Bố trí "một cửa vào ổ D, đồ nặng ổ E" + bản đồ này + `cong-cu/` | Founder duyệt cách 2 |
 | 25/11 | **Bỏ chia cấp**: cài đủ mọi skill một lần; skill cần tài khoản/khóa thì Claude kiểm lúc làm, thiếu thì báo cách chuẩn bị + đề xuất làm tạm; đủ thì làm theo ý người dùng | Founder: skill nhẹ, không bắt người dùng mở cấp | 
 | 07/12 | **0.6.0**: một câu lệnh cài vào Trạm ZAIOS cho mọi khách (đăng ký sổ kỹ năng chuẩn trạm, không đè kỹ năng/vai trạm, chuyển đồ từ bộ não cũ, tắt bộ não cũ chỉ khi khách OK) | Founder: "mọi khách dùng câu lệnh này đều tương thích 100%, cài là dùng được ngay" |
+| 07/12 | **0.6.1**: `cai.ps1` thành tệp khởi động chỉ ASCII không BOM (tải `cai-chinh.ps1` có BOM về chạy như tệp, URL khách đang dùng giữ nguyên); bỏ chỗ phần mềm cũ nằm trong gói MSIX Claude (`\Packages\`, `\LocalCache\`) hoặc có Python không chạy được | Lỗi gặp thật khi cài cho khách 07/12: dòng đỏ BOM; "No Python" |

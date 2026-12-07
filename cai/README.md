@@ -45,7 +45,7 @@ Trên Trạm ZAIOS khách bộ cài chỉ ghi trong vùng của xưởng, không
 
 | Bước | Việc | Ở đâu |
 |---|---|---|
-| `cai.ps1` / `cai.sh` | Kiểm đúng thư mục bộ não; tải `uv`, cài Python 3.12 riêng; tải mã xưởng từ GitHub | Phần mềm đặt ngoài bộ não: Windows `%LOCALAPPDATA%\XuongVideoAI` (ổ C dưới 6 GB thì sang ổ trống nhất), Mac `~/Library/Application Support/XuongVideoAI` |
+| `cai.ps1` → `cai-chinh.ps1` / `cai.sh` | (0.6.1) `cai.ps1` chỉ chữ ASCII, không BOM, để `irm \| iex` không vấp; nó tải `cai-chinh.ps1` (có BOM, đúng dấu tiếng Việt) về thư mục tạm rồi chạy như tệp. Phần chính: bỏ chỗ phần mềm cũ trong gói MSIX Claude (`\Packages\`, `\LocalCache\`) hoặc có Python không chạy được. Kiểm đúng thư mục bộ não; tải `uv`, cài Python 3.12 riêng; tải mã xưởng từ GitHub | Phần mềm đặt ngoài bộ não: Windows `%LOCALAPPDATA%\XuongVideoAI` (ổ C dưới 6 GB thì sang ổ trống nhất), Mac `~/Library/Application Support/XuongVideoAI` |
 | `cai_xuong.py` 1 | Kiểm RAM, ổ, GPU → chọn gói cảnh `du` (ổ trống ≥ 6 GB, không xét RAM) hay `nhe` | |
 | 2 | FFmpeg, Node: dùng bản có sẵn trên máy, thiếu thì tải bản chạy ngay; thư viện Python | thư mục phần mềm |
 | 3 | Remotion (`npm install`) | thư mục phần mềm `engine/` |

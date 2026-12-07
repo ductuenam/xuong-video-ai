@@ -18,7 +18,10 @@ if [ -z "$MAY" ]; then
   for d in "$BO_NAO" "${XUONG_BO_NAO_CU:-}"; do
     { [ -n "$d" ] && [ -f "$d/.claude/xuong-video.json" ]; } || continue
     m="$(sed -n 's/.*"may": *"\([^"]*\)".*/\1/p' "$d/.claude/xuong-video.json" | head -n 1)"
-    if [ -n "$m" ] && [ -x "$m/venv/bin/python" ]; then MAY="$m"; break; fi
+    if [ -n "$m" ] && [ -x "$m/venv/bin/python" ]; then
+      if [ "$("$m/venv/bin/python" -c 'print(1)' 2>/dev/null)" = "1" ]; then MAY="$m"; break; fi
+      echo "Bỏ qua phần mềm xưởng cũ ở $m (Python ở đó không chạy được): sẽ cài bản mới."
+    fi
   done
 fi
 MAY="${MAY:-$HOME/Library/Application Support/XuongVideoAI}"
