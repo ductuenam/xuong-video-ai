@@ -21,6 +21,14 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[1]
 BAN_KE_P = Path(__file__).resolve().parent / "ban_ke_dong_bo.json"
 
+# Dòng chỉ dẫn chèn ngay sau frontmatter của mỗi skill xuất cho khách (Trạm 0 không có dòng này; 0.6.0)
+DONG_CHI_DAN_XUONG = ("> **Xưởng Video AI:** trước khi làm, đọc `CHI_MUC_XUONG.md` ở ngăn xưởng (đường dẫn ghi ở mục `xuong` trong "
+                      "`.claude/xuong-video.json`; trên Trạm ZAIOS là `workspace/xuong-video/`). Cảnh, nhạc, tiếng, ảnh chọn qua "
+                      "`tai-nguyen/<loại>/CHI_MUC.md`.")
+# Chỉ giữ những khóa này của catalog Trạm 0 cho khách (bỏ projects, owner_agent và mọi thứ nội bộ)
+KHOA_CATALOG_GIU = ("name", "description", "scope", "workstream", "workflow")
+TU_NOI_BO_CAM = ("duc-tue-nam", "đức tuệ nam", "zenotera-ai-academy", "zenotera ai academy", "projects")
+
 THU_MUC_QUET_RO_RI = ("goi", "cai", "cong-cu", "xuong-mau", "tai-nguyen", "docs")
 TEP_GOC_QUET_RO_RI = ("AGENTS.md", "README.md", "PHIEN_BAN.json")
 DUOI_NHI_PHAN_BO_QUA_TEXT = {
@@ -92,7 +100,10 @@ def lam_gon_skill_md(nd: str, ten_skill: str) -> str:
     can_ngoac = any(c in mo_ta for c in (":", "#", '"', "\n")) or mo_ta.startswith(("-", "[", "{", "'"))
     dong_mo_ta = f"description: {json.dumps(mo_ta, ensure_ascii=False)}" if can_ngoac else f"description: {mo_ta}"
     dau = f"---\nname: {ten}\n{dong_mo_ta}\n---\n"
-    return dau + ("\n" + than.lstrip("\n") if than.strip() else "")
+    than = than.lstrip("\n")
+    if not than.startswith(DONG_CHI_DAN_XUONG):
+        than = DONG_CHI_DAN_XUONG + "\n\n" + than
+    return dau + "\n" + than
 
 
 def co_bo_qua(rel: Path, bk: dict) -> bool:
@@ -131,6 +142,37 @@ def tap_tep_nguon_skill(src_skill: Path, ten_skill: str, bk: dict) -> dict[str, 
         else:
             ket[rp] = f.read_bytes()
     return ket
+
+
+def xuat_catalog(tram_0: Path, ghi: bool = False) -> int:
+    """Xuất goi/<gói>/catalog.json: tên hiển thị, nhóm, quy trình và phiên bản từng skill, lấy từ home/skills/registry.json của Trạm 0.
+    Đã làm sạch (bỏ projects, owner_agent, tên nội bộ) để bộ cài ghi vào sổ kỹ năng của trạm khách, màn Quy Trình hiện đúng tên/nhóm."""
+    bk = doc_ban_ke()
+    p = tram_0 / "home" / "skills" / "registry.json"
+    if not p.is_file():
+        print("  (Trạm không có home/skills/registry.json: bỏ qua catalog.json)")
+        return 0
+    reg = json.loads(p.read_text(encoding="utf-8-sig"))
+    muc = {x.get("id"): x for x in reg.get("vault_skills", []) if isinstance(x, dict)}
+    for ma_goi, ds in bk["goi"].items():
+        ra = {}
+        for s in ds:
+            x = muc.get(s)
+            if not x or not isinstance(x.get("catalog"), dict):
+                print(f"DỪNG: skill {s} chưa có mục catalog trong registry Trạm 0.")
+                return 1
+            c = {k: x["catalog"][k] for k in KHOA_CATALOG_GIU if k in x["catalog"]}
+            ra[s] = {"version": str(x.get("version") or ""), "catalog": c}
+        nd = json.dumps({"_ghi_chu": "Sinh bởi cong-cu/dong_bo_tram_0.py từ sổ kỹ năng Trạm 0 (đã làm sạch). Đừng sửa tay.",
+                         "skills": ra}, ensure_ascii=False, indent=2) + "\n"
+        lot = [t for t in TU_NOI_BO_CAM if t in nd.lower()]
+        if lot:
+            print(f"DỪNG: catalog của gói {ma_goi} còn từ nội bộ {lot}. Chưa ghi.")
+            return 1
+        if ghi:
+            (REPO / "goi" / ma_goi / "catalog.json").write_text(nd, encoding="utf-8", newline="\n")
+    print(f"✔ catalog.json: {sum(len(v) for v in bk['goi'].values())} skill, đã làm sạch" + (" (đã ghi)" if ghi else " (xem trước)"))
+    return 0
 
 
 def dong_bo(tram_0: Path, ghi: bool = False) -> int:
@@ -208,6 +250,9 @@ def dong_bo(tram_0: Path, ghi: bool = False) -> int:
                         f_cu.unlink()
 
     print(f"Tổng hợp {tong_so_skill} skill: +{tong_moi} mới, ~{tong_sua} đổi, -{tong_xoa} xóa, ={tong_giu} giữ nguyên.")
+    rc_cat = xuat_catalog(tram_0, ghi)
+    if rc_cat:
+        return rc_cat
     if ghi:
         return kiem_ro_ri(REPO)
     return 0
@@ -314,9 +359,12 @@ def main() -> int:
     ap.add_argument("--tram-0", help="đường dẫn gốc Trạm số 0 (mặc định tự dò thư mục cha có ZAIOS.md + home/skills)")
     ap.add_argument("--xem-truoc", action="store_true", help="so sánh 13 skill từ home/skills/ mà không ghi đè")
     ap.add_argument("--ghi", action="store_true", help="xuất 1 chiều 13 skill từ home/skills/ sang goi/*/skills/")
+    ap.add_argument("--chi-catalog", action="store_true", help="chỉ xuất goi/*/catalog.json từ registry Trạm 0 (cùng --ghi để ghi thật)")
     ap.add_argument("--kiem-ro-ri", action="store_true", help="chạy cổng Zero-Leakage quét đường dẫn cá nhân, khóa và media nặng")
     a = ap.parse_args()
 
+    if a.chi_catalog:
+        return xuat_catalog(do_tram_0(a.tram_0), ghi=a.ghi)
     if not (a.xem_truoc or a.ghi or a.kiem_ro_ri):
         ap.print_help()
         return 1

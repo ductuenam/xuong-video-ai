@@ -3,6 +3,8 @@ name: anh-bia-video
 description: "Làm ảnh bìa dọc 9:16 cho video ngắn theo công thức nền đen, ánh cam, tiêu đề lớn hai dòng, nhãn nghiêng, biểu tượng 3D phát sáng và mặt người dẫn nhìn lên. Hình do AI tạo không có chữ, chữ ghép bằng code nên luôn đúng dấu tiếng Việt. Dùng ngay khi người dùng muốn làm ảnh bìa, thumbnail, cover cho video ngắn, đổi chữ trên bìa, hoặc video vừa dựng xong cần bìa, kể cả khi không nói chữ \"skill\"."
 ---
 
+> **Xưởng Video AI:** trước khi làm, đọc `CHI_MUC_XUONG.md` ở ngăn xưởng (đường dẫn ghi ở mục `xuong` trong `.claude/xuong-video.json`; trên Trạm ZAIOS là `workspace/xuong-video/`). Cảnh, nhạc, tiếng, ảnh chọn qua `tai-nguyen/<loại>/CHI_MUC.md`.
+
 # Ảnh bìa video
 
 Bìa gồm 2 lớp: **hình** tạo bằng Nano Banana qua API, **chữ** ghép bằng composition `AnhBia` của bộ `video-ngan-nguoi-noi`. Không để AI vẽ chữ vì sẽ sai dấu.

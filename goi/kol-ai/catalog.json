@@ -1,0 +1,103 @@
+{
+  "_ghi_chu": "Sinh bởi cong-cu/dong_bo_tram_0.py từ sổ kỹ năng Trạm 0 (đã làm sạch). Đừng sửa tay.",
+  "skills": {
+    "kol-ban-quan-ao": {
+      "version": "0.4.0",
+      "catalog": {
+        "name": "Video KOL AI Bán Quần Áo Phong Cách Livestream",
+        "description": "Làm video dọc 9:16 khoảng 28 giây, một KOL AI riêng của shop (gương mặt và căn phòng cố định) mặc sản phẩm và nói giọng người bán hàng livestream chuyên nghiệp, 3 cảnh nói xen 2 cảnh cận chi tiết, cuối lùi máy ra toàn thân mời...",
+        "scope": 1,
+        "workstream": "marketing_traffic",
+        "workflow": {
+          "input": "Yêu cầu làm video / tư liệu đầu vào hoặc kho tài nguyên Xưởng Video AI",
+          "steps": "Đọc CHI_MUC_XUONG & BAN_DO_BO_NAO ➔ Chọn tư liệu kho chuẩn ➔ Dựng Remotion/FFmpeg ➔ Nghiệm thu hình & âm",
+          "output": "Thành phẩm video MP4 chuẩn 9:16 tại workspace/xuong-video/thanh-pham/ (hoặc gói phát hành sạch)"
+        }
+      }
+    },
+    "kol-lookbook": {
+      "version": "0.4.0",
+      "catalog": {
+        "name": "Video KOL AI Lookbook Thời Trang Khớp Nhịp Nhạc",
+        "description": "Làm video lookbook thời trang dọc 9:16 khoảng 15–28 giây, KOL AI của shop mặc 3–5 bộ đồ (hoặc 1 mẫu nhiều màu) trong studio phông trơn hoặc phòng khách sáng, không lời chỉ có nhạc, cắt cảnh nguyên phách nhạc (toàn thân → cận chân...",
+        "scope": 1,
+        "workstream": "marketing_traffic",
+        "workflow": {
+          "input": "Yêu cầu làm video / tư liệu đầu vào hoặc kho tài nguyên Xưởng Video AI",
+          "steps": "Đọc CHI_MUC_XUONG & BAN_DO_BO_NAO ➔ Chọn tư liệu kho chuẩn ➔ Dựng Remotion/FFmpeg ➔ Nghiệm thu hình & âm",
+          "output": "Thành phẩm video MP4 chuẩn 9:16 tại workspace/xuong-video/thanh-pham/ (hoặc gói phát hành sạch)"
+        }
+      }
+    },
+    "kol-mac-thu-mot-khung": {
+      "version": "0.4.0",
+      "catalog": {
+        "name": "Video KOL AI Mặc Thử Một Khung Cầm Tay Tự Nhiên",
+        "description": "Làm video dọc 9:16 khoảng 20 giây, KOL của bạn mặc thử một sản phẩm (áo khoác, áo, quần, set đồ) và nói giới thiệu như người bán hàng online, quay như điện thoại cầm tay một khung, vừa nói vừa quay lưng khoe áo, tay chạm đúng chi...",
+        "scope": 1,
+        "workstream": "marketing_traffic",
+        "workflow": {
+          "input": "Yêu cầu làm video / tư liệu đầu vào hoặc kho tài nguyên Xưởng Video AI",
+          "steps": "Đọc CHI_MUC_XUONG & BAN_DO_BO_NAO ➔ Chọn tư liệu kho chuẩn ➔ Dựng Remotion/FFmpeg ➔ Nghiệm thu hình & âm",
+          "output": "Thành phẩm video MP4 chuẩn 9:16 tại workspace/xuong-video/thanh-pham/ (hoặc gói phát hành sạch)"
+        }
+      }
+    },
+    "kol-phoi-do": {
+      "version": "0.4.0",
+      "catalog": {
+        "name": "Video Ảnh Phối Đồ Nhiều Set Theo Phách Nhạc (9:16)",
+        "description": "Làm \"video ảnh phối đồ\" dọc 9:16 dài 15–30 giây từ QUẦN ÁO THẬT của shop: một người mẫu AI (KOL) mặc lần lượt 5–12 bộ, mỗi bộ một khung ghép đôi toàn thân + nửa người kèm nhãn \"set N\", đổi khung khớp khít phách nhạc (khô...",
+        "scope": 1,
+        "workstream": "marketing_traffic",
+        "workflow": {
+          "input": "Yêu cầu làm video / tư liệu đầu vào hoặc kho tài nguyên Xưởng Video AI",
+          "steps": "Đọc CHI_MUC_XUONG & BAN_DO_BO_NAO ➔ Kiểm nguồn & Cổng chất lượng ➔ Dựng FFmpeg/Remotion ➔ Nghiệm thu -14 LUFS",
+          "output": "Thành phẩm video MP4 chuẩn 9:16 tại workspace/xuong-video/thanh-pham/"
+        }
+      }
+    },
+    "kol-noi": {
+      "version": "0.4.0",
+      "catalog": {
+        "name": "Video KOL AI / Trợ Giảng AI Nói Đa Ngành (9:16)",
+        "description": "Làm video dọc 9:16 dài 45–60 giây với nhân vật đại diện KOL AI / Trợ giảng AI nói chuyện trực tiếp vào ống kính qua 10–12 góc bối cảnh, tự động cắt lặng vlog, đo đáy cằm bằng YuNet để bật thẻ chữ xếp chồng dưới cằm đúng ...",
+        "scope": 1,
+        "workstream": "marketing_traffic",
+        "workflow": {
+          "input": "Yêu cầu làm video / tư liệu đầu vào hoặc kho tài nguyên Xưởng Video AI",
+          "steps": "Đọc CHI_MUC_XUONG & BAN_DO_BO_NAO ➔ Kiểm nguồn & Cổng chất lượng ➔ Dựng FFmpeg/Remotion ➔ Nghiệm thu -14 LUFS",
+          "output": "Thành phẩm video MP4 chuẩn 9:16 tại workspace/xuong-video/thanh-pham/"
+        }
+      }
+    },
+    "kol-review-nghi-duong": {
+      "version": "0.4.0",
+      "catalog": {
+        "name": "Video KOL AI Review Khu Nghỉ Dưỡng, Resort & Địa Danh Du Lịch",
+        "description": "Làm video dọc 9:16 khoảng 45–55 giây, KOL AI riêng của kênh (khóa mặt chuẩn, trang phục 5 phong cách biển/núi/phố/đông/hè cho cả Nam & Nữ) đi review KHU NGHỈ DƯỠNG, RESORT, HOMESTAY, KHÁCH SẠN, VILLA (từ ảnh chủ khu gửi)...",
+        "scope": 1,
+        "workstream": "marketing_traffic",
+        "workflow": {
+          "input": "Yêu cầu làm video / tư liệu đầu vào hoặc kho tài nguyên Xưởng Video AI",
+          "steps": "Đọc CHI_MUC_XUONG & BAN_DO_BO_NAO ➔ Chọn tư liệu kho chuẩn ➔ Dựng Remotion/FFmpeg ➔ Nghiệm thu hình & âm",
+          "output": "Thành phẩm video MP4 chuẩn 9:16 tại workspace/xuong-video/thanh-pham/ (hoặc gói phát hành sạch)"
+        }
+      }
+    },
+    "video-cay-canh": {
+      "version": "0.4.0",
+      "catalog": {
+        "name": "Sản Xuất Lô Video Cây Cảnh, Bonsai & Sân Vườn",
+        "description": "Sản xuất hàng loạt video dọc 9:16 cho shop cây cảnh, sân vườn, tiểu cảnh theo kiểu \"ảnh thiết kế chuyển động\" - từ mô tả cảnh, Claude tạo ảnh thiết kế đẹp (nhiều cây, xếp tầng, có hồ cá) rồi biến thành clip máy quay lướt chậm như...",
+        "scope": 1,
+        "workstream": "marketing_traffic",
+        "workflow": {
+          "input": "Yêu cầu làm video / tư liệu đầu vào hoặc kho tài nguyên Xưởng Video AI",
+          "steps": "Đọc CHI_MUC_XUONG & BAN_DO_BO_NAO ➔ Chọn tư liệu kho chuẩn ➔ Dựng Remotion/FFmpeg ➔ Nghiệm thu hình & âm",
+          "output": "Thành phẩm video MP4 chuẩn 9:16 tại workspace/xuong-video/thanh-pham/ (hoặc gói phát hành sạch)"
+        }
+      }
+    }
+  }
+}

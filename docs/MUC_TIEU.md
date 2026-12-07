@@ -48,10 +48,10 @@ Nguồn gốc duy nhất: `cai/README.md`. Sửa câu lệnh thì sửa ở đó
 Học viên mở Claude (thẻ Code, **This computer**), chọn **đúng thư mục Bộ Não AI** ở bước 1, rồi dán:
 
 ```
-Cài Xưởng Video AI vào bộ não này. Chạy đúng một lệnh theo máy của tôi, ngay trong thư mục đang mở, chờ chạy xong rồi báo kết quả bằng tiếng Việt dễ hiểu:
+Cài Xưởng Video AI vào **thư mục này** (gốc Trạm ZAIOS hoặc Bộ Não AI). Tự chạy trong phiên chính của anh, không giao cho tác tử con. Chạy đúng một lệnh theo máy của tôi, ngay trong thư mục đang mở, chờ chạy xong rồi báo kết quả bằng tiếng Việt dễ hiểu:
 - Windows: powershell -NoProfile -ExecutionPolicy Bypass -Command "irm https://raw.githubusercontent.com/ductuenam/xuong-video-ai/main/cai/cai.ps1 | iex"
 - Mac: curl -fsSL https://raw.githubusercontent.com/ductuenam/xuong-video-ai/main/cai/cai.sh | bash
-Lệnh chạy lâu (10–30 phút): chạy nền và chờ, đừng chạy lại giữa chừng. Nếu lệnh DỪNG thì đọc dòng DỪNG và làm đúng hướng dẫn trong đó. Có dòng ⚠ thì giải thích cho tôi và làm theo dòng đó (hỏi tôi trước khi xóa hay chuyển thứ gì).
+Lệnh chạy lâu (10–30 phút): chạy nền và chờ, đừng chạy lại giữa chừng. Nếu lệnh DỪNG thì đọc dòng DỪNG và làm đúng hướng dẫn trong đó. Có khối BỘ NÃO CŨ hoặc dòng ⚠ thì giải thích cho tôi và hỏi tôi trước khi tắt hay chuyển gì vào Thùng rác.
 ```
 
 Dặn thêm học viên:

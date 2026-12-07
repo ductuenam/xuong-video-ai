@@ -3,6 +3,8 @@ name: video-chia-se-kien-thuc
 description: "Làm video dọc chia sẻ kiến thức hoặc hướng dẫn từng bước KHÔNG cần quay người - từ chủ đề, tài liệu hoặc file giọng thu sẵn, thành giọng nói khớp chữ động, sơ đồ, con số và cửa sổ tư liệu; kiểm nguồn trước khi viết. Có hai lần duyệt (lời, ảnh mẫu). Dùng khi người dùng nói \"Làm video chia sẻ kiến thức về…\", \"Biến tài liệu này thành video hướng dẫn\", \"Làm video từ giọng thu này, có sơ đồ minh họa\". Không dùng cho file quay có người nói (dùng edit-video-loi-that hoặc video-ngan-nguoi-noi), video giới thiệu BNI hay video review công cụ theo phong cách kênh (dùng video-ngan-nguoi-noi), cắt livestream hay biến thể quảng cáo (dùng ab-edit). Câu nói hợp cả hai skill thì hỏi đúng một câu rồi làm."
 ---
 
+> **Xưởng Video AI:** trước khi làm, đọc `CHI_MUC_XUONG.md` ở ngăn xưởng (đường dẫn ghi ở mục `xuong` trong `.claude/xuong-video.json`; trên Trạm ZAIOS là `workspace/xuong-video/`). Cảnh, nhạc, tiếng, ảnh chọn qua `tai-nguyen/<loại>/CHI_MUC.md`.
+
 # Video chia sẻ kiến thức
 
 > **Tham chiếu phong cách & concept (`assets/mau/to-khung-mau.jpg` + `references/doi-chieu-VM0002.md`):** Mở tờ lưới ảnh mẫu đi kèm để học tinh thần bố cục, độ thoáng chữ, ánh sáng và nhịp dựng; **linh hoạt điều chỉnh theo nội dung và tư liệu thật của người dùng, không rập khuôn máy móc 100%**.

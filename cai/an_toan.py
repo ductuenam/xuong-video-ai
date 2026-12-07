@@ -299,3 +299,273 @@ def don_ban_cu(ket, xuong: Path, nguon: Path):
     if khong_bo:
         bao.append(f'{len(khong_bo)} mục chưa chuyển được (đóng các cửa sổ đang mở chúng rồi cập nhật lại): {", ".join(map(str, khong_bo[:3]))}')
     return bao, bool(khong_bo)
+
+
+# ---------------------------------------------------------------- Trạm ZAIOS: dấu tự sinh, bộ não cũ (0.6.0, 07/12/2026)
+
+DAU_TU_SINH = '<!-- AUTO-GENERATED từ '
+TEN_THU_MUC_KHACH = ('du-an', 'thanh-pham', 'anh-video-cua-toi', 'cau-hinh', 'mau-cua-toi')
+LOAI_TAI_NGUYEN = ('canh', 'anh', 'nhac', 'am')
+
+
+def la_tu_sinh(p: Path) -> bool:
+    """Tệp .md do bộ sinh của Trạm ZAIOS tạo (có dấu AUTO-GENERATED ở đầu). Tệp chưa có thì False."""
+    try:
+        return DAU_TU_SINH in p.read_text(encoding='utf-8', errors='ignore')[:4096]
+    except OSError:
+        return False
+
+
+def _xuong_trong(bn: Path):
+    """Ngăn xưởng đã cài trong một bộ não/trạm (thư mục con có xuong.json + tai-nguyen). None nếu không có."""
+    if not bn.is_dir():
+        return None
+    cand = [bn / 'workspace' / 'xuong-video']
+    try:
+        cand += sorted((d for d in bn.iterdir() if d.is_dir()), key=lambda d: not d.name.endswith('_XUONG_VIDEO'))
+    except OSError:
+        return None
+    for d in cand:
+        if (d / 'xuong.json').is_file() and (d / 'tai-nguyen').is_dir():
+            return d
+    return None
+
+
+def _la_tram_so_0_xuong(xuong: Path) -> bool:
+    try:
+        return json.loads((xuong / 'xuong.json').read_text(encoding='utf-8')).get('che_do') == 'tram-so-0'
+    except Exception:
+        return False
+
+
+def tim_bo_nao_cu(bo_nao: Path, may: Path | None = None):
+    """Chỉ đọc. Dò bộ não khác trên máy đã cài xưởng bản cũ. Thứ tự: biến XUONG_BO_NAO_CU, <may>/cai-dat.json,
+    `projects` trong ~/.claude.json, rồi quét nông Desktop/Documents/thư mục nhà (và gốc ổ đĩa khi không phải máy thử).
+    Trả [{'bo_nao': Path, 'xuong': Path, 'nguon': str}], đã bỏ trùng, bỏ chính trạm này, bỏ Trạm số 0."""
+    hien = bo_nao.resolve()
+    thay, ket = set(), []
+
+    def them(p, nguon):
+        try:
+            p = Path(p).resolve()
+        except OSError:
+            return
+        if p in thay or p == hien or hien in p.parents or p in hien.parents:
+            return
+        if (p / 'ZAIOS.md').is_file():
+            return  # một Trạm ZAIOS khác không phải "bộ não cũ"
+        x = _xuong_trong(p)
+        if x and not _la_tram_so_0_xuong(x):
+            thay.add(p)
+            ket.append({'bo_nao': p, 'xuong': x, 'nguon': nguon})
+
+    ep = (os.environ.get('XUONG_BO_NAO_CU') or '').strip()
+    if ep:
+        them(ep, 'khách chỉ định')
+        return ket
+    if may and (may / 'cai-dat.json').is_file():
+        try:
+            for x in json.loads((may / 'cai-dat.json').read_text(encoding='utf-8')).get('noi_da_cai', []):
+                them(x.get('bo_nao', ''), 'sổ cài đặt của xưởng')
+        except Exception:
+            pass
+    h = nha()
+    try:
+        for k in json.loads((h / '.claude.json').read_text(encoding='utf-8')).get('projects', {}):
+            them(k, 'Claude đã từng mở')
+    except Exception:
+        pass
+    goc = [h / 'Desktop', h / 'Documents', h]
+    if not os.environ.get('XUONG_NHA') and WIN:
+        goc += [Path(f'{c}:/') for c in 'CDEFGH' if Path(f'{c}:/').exists()]
+    for g in goc:
+        try:
+            for d in sorted(g.iterdir()):
+                if d.is_dir() and not d.name.startswith(('.', '$')) and d.name not in ('Windows', 'Program Files', 'Program Files (x86)', 'AppData'):
+                    them(d, 'tìm thấy trong máy')
+        except OSError:
+            continue
+    return ket
+
+
+def mo_ta_bo_nao_cu(c) -> str:
+    x = c['xuong']
+    try:
+        xj = json.loads((x / 'xuong.json').read_text(encoding='utf-8'))
+    except Exception:
+        xj = {}
+    return (f'{c["bo_nao"]} (xưởng bản {xj.get("phien_ban", "?")}, tài nguyên {xj.get("phien_ban_tai_nguyen", "?")}, '
+            f'video đã làm {dung_luong(x / "thanh-pham") and mb(dung_luong(x / "thanh-pham")) or "chưa có"}; {c["nguon"]})')
+
+
+def _chep_khong_de(src: Path, dich: Path, kq: dict):
+    """Chép một tệp, không đè: đã có thì giữ bản có (đúng cỡ thì coi như đã chép, khác cỡ thì ghi vào 'trung')."""
+    if dich.exists():
+        if dich.stat().st_size != src.stat().st_size:
+            kq['trung'].append(str(dich))
+        return
+    dich.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(src, dich)
+    kq['tep'] += 1
+
+
+def _chep_cay(src: Path, dich: Path, kq: dict):
+    if not src.is_dir():
+        return
+    for f in sorted(src.rglob('*')):
+        if f.is_file() and not co_bo_qua(f.relative_to(src)):
+            _chep_khong_de(f, dich / f.relative_to(src), kq)
+
+
+def _doc_csv(p: Path):
+    import csv
+    with open(p, encoding='utf-8-sig') as f:
+        r = csv.DictReader(f)
+        return r.fieldnames, list(r)
+
+
+def _cung_o(a: Path, b: Path) -> bool:
+    try:
+        return os.stat(a).st_dev == os.stat(b).st_dev if not WIN else a.resolve().drive.lower() == b.resolve().drive.lower()
+    except OSError:
+        return False
+
+
+def chuyen_tu_bo_nao_cu(cu: dict, xuong: Path, bo_nao: Path, nguon: Path, home_skills, tranh_skill=(), o_trong_gb=None):
+    """Chép (không xóa, không đè) đồ của khách từ bộ não cũ sang xưởng mới. Gọi SAU khi ngăn xưởng mới đã có khung.
+    Trả dict kết quả; 'kho_day_du' True khi kho tài nguyên cũ đã sang đủ (khỏi tải lại)."""
+    import csv
+    cx, cb = cu['xuong'], cu['bo_nao']
+    kq = {'tep': 0, 'trung': [], 'kho_lien_ket': 0, 'kho_chep': 0, 'dong_chi_muc': 0, 'skill_them': 0, 'kho_day_du': False,
+          'xj_cu': {}, 'ghi_chu': []}
+    try:
+        kq['xj_cu'] = json.loads((cx / 'xuong.json').read_text(encoding='utf-8'))
+    except Exception:
+        pass
+    for d in TEN_THU_MUC_KHACH:
+        _chep_cay(cx / d, xuong / d, kq)
+    for loai in LOAI_TAI_NGUYEN:
+        _chep_cay(cx / 'tai-nguyen' / loai / 'cua-toi', xuong / 'tai-nguyen' / loai / 'cua-toi', kq)
+        # dòng chỉ mục của khách (chu khác 'kho', kể cả dòng quên ghi nhãn)
+        pc = cx / 'tai-nguyen' / loai / 'chi-muc.csv'
+        if not pc.is_file():
+            continue
+        cot, rows = _doc_csv(pc)
+        hv = [x for x in rows if (x.get('chu') or '').strip() != 'kho']
+        if not hv:
+            continue
+        dc = xuong / 'tai-nguyen' / loai / 'chi-muc.csv'
+        cot_moi, dang = (_doc_csv(dc) if dc.is_file() else (cot, []))
+        co = {x.get('ma') for x in dang}
+        them = [x for x in hv if x.get('ma') not in co]
+        if them:
+            dc.parent.mkdir(parents=True, exist_ok=True)
+            with open(dc, 'w', encoding='utf-8-sig', newline='') as f:
+                w = csv.DictWriter(f, fieldnames=cot_moi or cot, extrasaction='ignore')
+                w.writeheader()
+                w.writerows(dang + them)
+            kq['dong_chi_muc'] += len(them)
+    # hồ sơ kênh: thay hồ sơ mẫu trống, còn nếu khác thì chép cạnh
+    hs_cu, hs = cx / 'ho-so-kenh.json', xuong / 'ho-so-kenh.json'
+    mau = nguon / 'goi' / 'video-nguoi-noi' / 'skills' / 'video-ngan-nguoi-noi' / 'references' / 'ho-so-kenh.mau.json'
+    if hs_cu.is_file():
+        if not hs.exists() or (mau.is_file() and hs.read_bytes() == mau.read_bytes()):
+            shutil.copy2(hs_cu, hs)
+            kq['tep'] += 1
+        elif hs.read_bytes() != hs_cu.read_bytes():
+            _chep_khong_de(hs_cu, xuong / 'ho-so-kenh.tu-bo-nao-cu.json', kq)
+    # CHI_MUC_XUONG.md: bộ cài thay mục 1–4, giữ mục 5 của khách → chép bản cũ làm nền nếu chưa có
+    if (cx / 'CHI_MUC_XUONG.md').is_file() and not (xuong / 'CHI_MUC_XUONG.md').exists():
+        shutil.copy2(cx / 'CHI_MUC_XUONG.md', xuong / 'CHI_MUC_XUONG.md')
+    # tệp khách tự thêm trong skill cũ → home/skills/<skill>/ (không đè); SKILL.md khách đã sửa → cất ở nhật ký chuyển
+    cuu = xuong / 'chuyen-tu-bo-nao-cu' / time.strftime('%Y-%m-%d_%H%M%S')
+    for gj in sorted((nguon / 'goi').glob('*/goi.json')):
+        for s in json.loads(gj.read_text(encoding='utf-8')).get('skills', []):
+            if s in tranh_skill:
+                continue
+            sc, sg = cb / '.claude' / 'skills' / s, gj.parent / 'skills' / s
+            if not sc.is_dir():
+                continue
+            for f in sorted(sc.rglob('*')):
+                if not f.is_file() or co_bo_qua(f.relative_to(sc)):
+                    continue
+                r = f.relative_to(sc)
+                if (sg / r).exists():
+                    if r.as_posix() == 'SKILL.md' and '<!-- AUTO-GENERATED' not in f.read_text(encoding='utf-8', errors='ignore')[:4096]:
+                        # so với bản kho cũ không biết; cất bản của khách phòng khi họ đã sửa
+                        _chep_khong_de(f, cuu / 'skills' / s / 'SKILL.md', kq)
+                    continue
+                dich = (home_skills / s / r) if home_skills is not None else (cuu / 'skills' / s / r)
+                _chep_khong_de(f, dich, kq)
+                kq['skill_them'] += 1
+    # kho tài nguyên: liên kết cứng nếu cùng ổ, khác ổ thì chép (kiểm chỗ trước) → khỏi tải lại 1–2 GB
+    tep_kho = []
+    for loai in LOAI_TAI_NGUYEN:
+        g = cx / 'tai-nguyen' / loai
+        if g.is_dir():
+            tep_kho += [(f, xuong / 'tai-nguyen' / loai / f.relative_to(g)) for f in sorted(g.rglob('*'))
+                        if f.is_file() and 'cua-toi' not in f.relative_to(g).parts and f.name not in ('chi-muc.csv', 'CHI_MUC.md')]
+    can_chep = [(s, d) for s, d in tep_kho if not d.exists()]
+    lien_ket = _cung_o(cx, xuong.parent if xuong.parent.exists() else bo_nao)
+    if can_chep and not lien_ket:
+        can = sum(s.stat().st_size for s, _ in can_chep) / 2 ** 30 + 1
+        con = o_trong_gb(xuong.parent) if o_trong_gb else shutil.disk_usage(xuong.parent).free / 2 ** 30
+        if con < can:
+            kq['ghi_chu'].append(f'Ổ trạm còn {con:.1f} GB, chưa đủ {can:.1f} GB để chép kho tài nguyên cũ: sẽ tải lại như cài mới.')
+            can_chep = []
+            tep_kho = []
+    for s, d in can_chep:
+        d.parent.mkdir(parents=True, exist_ok=True)
+        try:
+            if not lien_ket:
+                raise OSError('khác ổ')
+            os.link(s, d)
+            kq['kho_lien_ket'] += 1
+        except OSError:
+            shutil.copy2(s, d)
+            kq['kho_chep'] += 1
+    kq['kho_day_du'] = bool(tep_kho) and all(d.exists() and d.stat().st_size == s.stat().st_size for s, d in tep_kho)
+    # nhật ký
+    nk = xuong / 'NHAT_KY_CHUYEN_BO_NAO_CU.md'
+    dong = [f'\n## Chuyển từ bộ não cũ {time.strftime("%Y-%m-%d_%H%M%S")}\n', f'Nguồn: `{cb}` (ngăn xưởng `{cx}`). Chỉ CHÉP, bộ não cũ không bị đổi.',
+            f'- Tệp của khách đã chép: {kq["tep"]} (dự án, thành phẩm, ảnh riêng, cấu hình, mẫu riêng, tệp riêng trong skill)',
+            f'- Dòng chỉ mục của khách: {kq["dong_chi_muc"]}', f'- Kho tài nguyên: {kq["kho_lien_ket"]} tệp liên kết, {kq["kho_chep"]} tệp chép'
+            + (' (đủ, không cần tải lại)' if kq['kho_day_du'] else '')]
+    dong += [f'- Trùng tên khác nội dung, giữ bản mới: `{x}`' for x in kq['trung']] + [f'- {x}' for x in kq['ghi_chu']]
+    nk.write_text((nk.read_text(encoding='utf-8') if nk.exists() else '# Nhật ký chuyển từ bộ não cũ\n') + '\n'.join(dong) + '\n', encoding='utf-8')
+    kq['nhat_ky'] = nk
+    return kq
+
+
+def tat_bo_nao_cu(cu: dict, ten_xuong_moi: str, bo_nao_moi: Path, nguon: Path):
+    """CHỈ gọi khi khách đã OK (XUONG_TAT_BO_NAO_CU=1) và việc chuyển đã xong. Khối xưởng cũ trong CLAUDE.md/AGENTS.md/INDEX.md thành
+    lời chuyển hướng; skill/agent xưởng cũ vào Thùng rác; ngăn xưởng cũ (dự án, thành phẩm) giữ nguyên."""
+    cb, dong = cu['bo_nao'], []
+    dau, cuoi = '<!-- XUONG-VIDEO:BEGIN -->', '<!-- XUONG-VIDEO:END -->'
+    loi = (f'{dau}\n## Xưởng Video AI đã chuyển sang Trạm ZAIOS\n\nXưởng Video AI giờ nằm ở `{bo_nao_moi}` (ngăn `workspace/{ten_xuong_moi}`). '
+           f'Muốn làm video: mở Claude/Antigravity ở thư mục đó, không dùng thư mục này nữa. Dữ liệu cũ ở đây vẫn còn nguyên.\n{cuoi}')
+    for t in ('CLAUDE.md', 'AGENTS.md', 'INDEX.md'):
+        p = cb / t
+        if p.is_file():
+            s = p.read_text(encoding='utf-8')
+            if dau in s and cuoi in s:
+                p.write_text(s[:s.index(dau)] + loi + s[s.index(cuoi) + len(cuoi):], encoding='utf-8', newline='\n')
+                dong.append(f'Khối xưởng cũ trong {t} đã đổi thành lời chuyển hướng')
+    skills, agents = set(), set()
+    for gj in (nguon / 'goi').glob('*/goi.json'):
+        skills |= set(json.loads(gj.read_text(encoding='utf-8')).get('skills', []))
+        agents |= {f.stem for f in (gj.parent / 'agents').glob('*.md')}
+    for goc, ten in [(cb / '.claude' / 'skills', s) for s in sorted(skills)] + [(cb / '.agents' / 'skills', s) for s in sorted(skills)] \
+            + [(cb / '.claude' / 'agents', a + '.md') for a in sorted(agents)]:
+        p = goc / ten
+        if p.exists():
+            dong.append(('Đã vào Thùng rác: ' if vao_thung_rac(p) else 'Chưa chuyển được (đang mở?): ') + str(p))
+    return dong
+
+
+def thu_muc_rules_antigravity(bo_nao: Path) -> Path:
+    """Thư mục luật của Antigravity trong dự án: dùng cái đang có (.agents/rules rồi .agent/rules), chưa có thì .agents/rules."""
+    for d in ('.agents/rules', '.agent/rules'):
+        if (bo_nao / d).is_dir():
+            return bo_nao / d
+    return bo_nao / '.agents' / 'rules'

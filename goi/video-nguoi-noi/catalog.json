@@ -1,0 +1,33 @@
+{
+  "_ghi_chu": "Sinh bởi cong-cu/dong_bo_tram_0.py từ sổ kỹ năng Trạm 0 (đã làm sạch). Đừng sửa tay.",
+  "skills": {
+    "video-ngan-nguoi-noi": {
+      "version": "0.4.1",
+      "catalog": {
+        "name": "Dựng Video Ngắn Người Nói, Giới Thiệu BNI & Không Quay",
+        "description": "Sản xuất trọn video ngắn dọc 9:16 dạng người thật nói đầu-cuối, đoạn giữa là giọng trên đồ họa và cảnh/ảnh AI: viết kịch bản từ mẫu hoặc chủ đề, kiểm nguồn, dựng từ file quay, tự nghiệm thu, làm ảnh bìa, viết content đăng kèm và...",
+        "scope": 1,
+        "workstream": "marketing_traffic",
+        "workflow": {
+          "input": "Yêu cầu làm video / tư liệu đầu vào hoặc kho tài nguyên Xưởng Video AI",
+          "steps": "Đọc CHI_MUC_XUONG & BAN_DO_BO_NAO ➔ Chọn tư liệu kho chuẩn ➔ Dựng Remotion/FFmpeg ➔ Nghiệm thu hình & âm",
+          "output": "Thành phẩm video MP4 chuẩn 9:16 tại workspace/xuong-video/thanh-pham/ (hoặc gói phát hành sạch)"
+        }
+      }
+    },
+    "cap-nhat-xuong": {
+      "version": "0.4.0",
+      "catalog": {
+        "name": "Đồng Bộ Tài Nguyên Video, Gói Ngành & Dọn Rác Tạm",
+        "description": "Đồng bộ, cập nhật Xưởng Video AI lên bản mới nhất và dọn rác tạm / dự án video cũ an toàn, luôn cho học viên xem trước và hỏi OK. Không có gì mới thì báo ngay; có mã/skill mới thì thay mã, có cảnh/nhạc/tiếng mới thì chỉ tải phần...",
+        "scope": 1,
+        "workstream": "marketing_traffic",
+        "workflow": {
+          "input": "Yêu cầu làm video / tư liệu đầu vào hoặc kho tài nguyên Xưởng Video AI",
+          "steps": "Đọc CHI_MUC_XUONG & BAN_DO_BO_NAO ➔ Chọn tư liệu kho chuẩn ➔ Dựng Remotion/FFmpeg ➔ Nghiệm thu hình & âm",
+          "output": "Thành phẩm video MP4 chuẩn 9:16 tại workspace/xuong-video/thanh-pham/ (hoặc gói phát hành sạch)"
+        }
+      }
+    }
+  }
+}

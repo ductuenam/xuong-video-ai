@@ -3,6 +3,8 @@ name: video-gioi-thieu-doanh-nghiep
 description: "Làm phim ngang 16:9 dài 2–4 phút giới thiệu trường học, doanh nghiệp, phòng khám, nhà máy theo công thức \"THẬT LÀM KHUNG, AI LẤP GIỮA\": tư liệu thật của khách (logo, cổng, clip thực tế/Reels) làm khung uy tín, cảnh AI 16:9 lấp khoảng giữa kèm nhãn minh họa, giọng đọc đồng nhất, viên chương mục, chữ lớn, phụ đề tự cân 2 dòng và thẻ kết hotline. KÍCH HOẠT KHI: Người dùng muốn làm phim giới thiệu doanh nghiệp, trường học, cơ sở kinh doanh khổ ngang 16:9. KHÔNG KÍCH HOẠT KHI: Làm video dọc ngắn 9:16 người nói (dùng video-ngan-nguoi-noi / edit-video-loi-that) hoặc quay màn hình bài giảng phần mềm (dùng video-quay-khoa-hoc)."
 ---
 
+> **Xưởng Video AI:** trước khi làm, đọc `CHI_MUC_XUONG.md` ở ngăn xưởng (đường dẫn ghi ở mục `xuong` trong `.claude/xuong-video.json`; trên Trạm ZAIOS là `workspace/xuong-video/`). Cảnh, nhạc, tiếng, ảnh chọn qua `tai-nguyen/<loại>/CHI_MUC.md`.
+
 # Video giới thiệu trường học / doanh nghiệp (16:9, 2–4 phút)
 
 > **Nguyên tắc học theo mẫu (`assets/mau/to-khung-mau.jpg` + `references/doi-chieu-VM0004.md`):** Học phong cách thẩm mỹ, nhịp chuyển cảnh và độ thoáng bố cục của mẫu, **không bám chấp làm giống hệt 100% số cảnh hay câu chữ cứng nhắc**.

@@ -3,6 +3,8 @@ name: edit-video-loi-that
 description: "Edit video người dùng TỰ QUAY theo cách giữ nguyên lời thật và nhịp nói thật - chọn lần nói tốt, bỏ chỗ vấp, thêm phụ đề, chữ nhấn, ảnh thật và nhạc nhẹ, giữ nguyên hình nền gốc. Có hai lần duyệt (lời, ảnh mẫu). Dùng khi người dùng nói \"Edit video giới thiệu bản thân tôi tự quay\", \"Giữ lời thật của tôi, thêm chữ nhấn và ảnh\", \"Edit tự nhiên theo mạch tôi nói\". Không dùng cho câu ngắn \"Edit video <tên file> cho tôi\" hoặc \"Dựng video giới thiệu bản thân theo cấu trúc BNI\" (dùng video-ngan-nguoi-noi), cắt livestream hay biến thể quảng cáo (dùng ab-edit), video không có người quay (dùng video-chia-se-kien-thuc). Câu nói hợp cả hai skill thì hỏi đúng một câu rồi làm."
 ---
 
+> **Xưởng Video AI:** trước khi làm, đọc `CHI_MUC_XUONG.md` ở ngăn xưởng (đường dẫn ghi ở mục `xuong` trong `.claude/xuong-video.json`; trên Trạm ZAIOS là `workspace/xuong-video/`). Cảnh, nhạc, tiếng, ảnh chọn qua `tai-nguyen/<loại>/CHI_MUC.md`.
+
 # Edit video giữ lời thật
 
 > **Tham chiếu phong cách & concept (`assets/mau/to-khung-mau.jpg` + `references/doi-chieu-VM0001.md`):** Mở tờ lưới ảnh mẫu đi kèm để học tinh thần bố cục, độ thoáng chữ, ánh sáng và nhịp dựng; **linh hoạt điều chỉnh theo nội dung và tư liệu thật của người dùng, không rập khuôn máy móc 100%**.

@@ -299,40 +299,113 @@ def la_tram_zaios(bo_nao: Path):
 
 
 def la_tram_so_0(bo_nao: Path, cu: dict | None = None):
-    """Nhận diện Trạm số 0 Chủ quyền (nguồn xuất bản skill gốc trong home/skills/)."""
-    return bool((cu or {}).get('che_do') == 'tram-so-0' or os.environ.get('XUONG_TRAM_SO_0') == '1')
+    """Nhận diện Trạm số 0 Chủ quyền (nguồn xuất bản skill gốc trong home/skills/): cờ che_do, biến XUONG_TRAM_SO_0, hoặc dấu
+    sop-19 trong source_sops của skill video-ngan-nguoi-noi (nguồn gốc skill ở Trạm 0; bản xuất cho khách đã bỏ dấu này).
+    Trạm số 0 không bao giờ bị ghi home/skills, vault_skills, .claude/.agents."""
+    if (cu or {}).get('che_do') == 'tram-so-0' or os.environ.get('XUONG_TRAM_SO_0') == '1':
+        return True
+    sk = bo_nao / 'home' / 'skills' / 'video-ngan-nguoi-noi' / 'SKILL.md'
+    try:
+        return sk.is_file() and 'sop-19' in sk.read_text(encoding='utf-8', errors='ignore')[:4000].lower()
+    except OSError:
+        return False
 
 
-def _nang_frontmatter_home_zaios(nd: str, ten_skill: str, phien_ban: str) -> str:
-    """Đảm bảo SKILL.md cài vào home/skills/ trên Trạm ZAIOS Khách có frontmatter agentskills.io + metadata chuẩn SOP-03."""
+NGUON_XUONG = 'xuong-video-ai'
+VAI_XUONG_MAC_DINH = 'MARKETING_LEAD'
+
+
+def _doc_frontmatter(nd: str):
+    """Đọc frontmatter đơn giản: trả (danh sách khối top-level [(khóa, [dòng...])], thân). Hiểu >-, |, và khối metadata lồng nhau."""
     nd = nd.replace('\r\n', '\n')
-    m = re.match(r'^---\n(.*?)\n---\n(.*)$', nd, re.S)
-    ten, mo_ta, than = ten_skill, '', nd
-    if m:
-        fm, than = m.group(1), m.group(2)
-        for dong in fm.splitlines():
-            if dong.startswith('name:'):
-                v = dong.split(':', 1)[1].strip()
-                ten = json.loads(v) if (v.startswith('"') and v.endswith('"')) else v.strip("'\"")
-            elif dong.startswith('description:'):
-                v = dong.split(':', 1)[1].strip()
-                mo_ta = json.loads(v) if (v.startswith('"') and v.endswith('"')) else v.strip("'\"")
+    m = re.match(r'^---\n(.*?)\n---\n?(.*)$', nd, re.S)
+    if not m:
+        return [], nd
+    khoi, dong = [], m.group(1).splitlines()
+    for d in dong:
+        if d and not d[0].isspace() and ':' in d:
+            khoi.append((d.split(':', 1)[0].strip(), [d]))
+        elif khoi:
+            khoi[-1][1].append(d)
+    return khoi, m.group(2)
+
+
+def _gia_tri_khoi(dong_khoi):
+    """Giá trị chuỗi của một khối top-level (hiểu JSON, nháy, >-, |)."""
+    v = dong_khoi[0].split(':', 1)[1].strip()
+    if v in ('>', '>-', '|', '|-', '>+', '|+'):
+        phan = [x.strip() for x in dong_khoi[1:] if x.strip()]
+        return ' '.join(phan) if v.startswith('>') else '\n'.join(phan)
+    if v.startswith('"') and v.endswith('"'):
+        try:
+            return json.loads(v)
+        except ValueError:
+            return v[1:-1]
+    return v.strip("'")
+
+
+def _nang_frontmatter_home_zaios(nd: str, ten_skill: str, phien_ban: str, vai: str | None = None) -> str:
+    """SKILL.md cài vào home/skills/ trên Trạm ZAIOS Khách: frontmatter agentskills.io + metadata chuẩn SOP-03. Giữ trường có sẵn
+    (license, metadata cũ...), thêm metadata.nguon = xuong-video-ai, version theo từng skill, owner_agent chỉ khi vai có trong trạm."""
+    khoi, than = _doc_frontmatter(nd) if nd.lstrip().startswith('---') else ([], nd.replace('\r\n', '\n'))
+    ten, mo_ta, khac, meta = ten_skill, '', [], {}
+    for k, dong in khoi:
+        if k == 'name':
+            ten = _gia_tri_khoi(dong) or ten_skill
+        elif k == 'description':
+            mo_ta = _gia_tri_khoi(dong)
+        elif k == 'metadata':
+            for d in dong[1:]:
+                if ':' in d and d.strip():
+                    kk, vv = d.strip().split(':', 1)
+                    meta[kk.strip()] = vv.strip()
+        elif k not in ('source_sops',):
+            khac += dong
     ver = phien_ban if re.fullmatch(r'\d+\.\d+\.\d+', str(phien_ban or '')) else '1.0.0'
-    dau_moi = '\n'.join([
-        '---',
-        f'name: {json.dumps(ten or ten_skill, ensure_ascii=False)}',
-        f'description: {json.dumps(mo_ta, ensure_ascii=False)}',
-        'metadata:',
-        f'  skill_id: {json.dumps(f"skill-{ten_skill}", ensure_ascii=False)}',
-        f'  version: {json.dumps(ver, ensure_ascii=False)}',
-        '  status: "active"',
-        '  scope: "station-global"',
-        '---',
-    ])
-    return dau_moi + '\n' + than.lstrip('\n')
+    meta.update({'skill_id': json.dumps(f'skill-{ten_skill}'), 'version': json.dumps(ver), 'status': '"active"',
+                 'scope': '"station-global"', 'nguon': json.dumps(NGUON_XUONG)})
+    if vai:
+        meta['owner_agent'] = json.dumps(vai)
+    dau = ['---', f'name: {json.dumps(ten or ten_skill, ensure_ascii=False)}', f'description: {json.dumps(mo_ta, ensure_ascii=False)}',
+           *khac, 'metadata:', *[f'  {k}: {v}' for k, v in meta.items()], '---']
+    return '\n'.join(dau) + '\n' + than.lstrip('\n')
 
 
-def chep_skill_home_zaios(src_skill: Path, dich_skill: Path, phien_ban: str, sl):
+def _doc_json(p: Path, mac_dinh=None):
+    try:
+        return json.loads(p.read_text(encoding='utf-8-sig'))
+    except Exception:
+        return mac_dinh
+
+
+def vai_tram(bo_nao: Path) -> set:
+    """Mã các vai (agent) đã đăng ký trên trạm (home/agents/registry.json)."""
+    reg = _doc_json(bo_nao / 'home' / 'agents' / 'registry.json', {})
+    ra = set()
+    for a in (reg.get('agents') or []) if isinstance(reg, dict) else []:
+        if isinstance(a, dict):
+            ra |= {str(a.get(k)) for k in ('code', 'id', 'ma') if a.get(k)}
+    return ra
+
+
+def skill_cua_tram(bo_nao: Path, ten: str, sl) -> str | None:
+    """Skill trạm cùng tên (không phải của xưởng) thì trả lý do để KHÔNG đè; của xưởng hoặc chưa có thì None."""
+    goc = _doc_json(bo_nao / 'home' / 'skills' / 'goc.lock.json', {})
+    if ten in ((goc.get('ky_nang') or {}) if isinstance(goc, dict) else {}):
+        return 'là kỹ năng gốc của trạm (goc.lock.json)'
+    sk = bo_nao / 'home' / 'skills' / ten / 'SKILL.md'
+    if not sk.is_file():
+        return None
+    try:
+        dau = sk.read_text(encoding='utf-8', errors='ignore')[:3000]
+    except OSError:
+        return 'không đọc được'
+    if re.search(r'^\s+nguon:\s*"?' + NGUON_XUONG, dau, re.M) or sl._rel(sk) in sl.cu:
+        return None  # của xưởng (bản 0.6.0 hoặc bản cài trước đó có vân tay)
+    return 'đã có kỹ năng cùng tên không phải của xưởng'
+
+
+def chep_skill_home_zaios(src_skill: Path, dich_skill: Path, phien_ban: str, sl, vai: str | None = None):
     """Chép trọn skill (SKILL.md chuẩn hóa metadata + scripts/ + references/ + assets/) vào home/skills/<ten-skill> cho Trạm ZAIOS Khách."""
     for f in sorted(src_skill.rglob('*')):
         rel_f = f.relative_to(src_skill)
@@ -342,7 +415,7 @@ def chep_skill_home_zaios(src_skill: Path, dich_skill: Path, phien_ban: str, sl)
         if rel_f.as_posix() != 'SKILL.md':
             sl.chep(f, dich)
             continue
-        nd_moi = _nang_frontmatter_home_zaios(f.read_text(encoding='utf-8'), src_skill.name, phien_ban)
+        nd_moi = _nang_frontmatter_home_zaios(f.read_text(encoding='utf-8'), src_skill.name, phien_ban, vai)
         b_moi = nd_moi.encode('utf-8')
         h_moi = hashlib.sha256(b_moi).hexdigest()
         rel = sl._rel(dich)
@@ -360,6 +433,108 @@ def chep_skill_home_zaios(src_skill: Path, dich_skill: Path, phien_ban: str, sl)
             dich.parent.mkdir(parents=True, exist_ok=True)
             dich.write_text(nd_moi, encoding='utf-8', newline='\n')
         sl.moi[rel] = h_moi
+    return nd_moi if (src_skill / 'SKILL.md').is_file() else None
+
+
+def xuat_adapter_tram(bo_nao: Path, ten: str, nd_home: str, src_skill: Path, sl):
+    """Ghi .claude/skills/<ten> và .agents/skills/<ten> đúng khuôn bộ sinh của trạm (frontmatter rút gọn + dấu AUTO-GENERATED),
+    để lần cập nhật sau trạm nhận là tệp của nó, tự sinh lại, không xóa nhầm. Thư mục tài nguyên chép nguyên."""
+    khoi, than = _doc_frontmatter(nd_home)
+    meta = {}
+    for k, dong in khoi:
+        if k == 'metadata':
+            for d in dong[1:]:
+                if ':' in d and d.strip():
+                    kk, vv = d.strip().split(':', 1)
+                    meta[kk.strip()] = _gia_tri_khoi([f'{kk}: {vv.strip()}'])
+    ten_fm = next((_gia_tri_khoi(d) for k, d in khoi if k == 'name'), ten)
+    mo_ta = re.sub(r'\s+', ' ', next((_gia_tri_khoi(d) for k, d in khoi if k == 'description'), '')).strip()
+    gt = lambda v: json.dumps(v, ensure_ascii=False)  # noqa: E731
+    ngu = ['---', f'name: {gt(ten_fm)}', f'description: {gt(mo_ta)}']
+    for k, d in khoi:
+        if k in ('license', 'compatibility'):
+            ngu.append(f'{k}: {gt(_gia_tri_khoi(d))}')
+    ngu.append('metadata:')
+    ngu += [f'  {k}: {gt(v)}' for k, v in sorted(meta.items())]
+    ngu.append('---')
+    lf = nd_home.replace('\r\n', '\n')
+    ma = hashlib.sha256((lf if lf.endswith('\n') else lf + '\n').encode('utf-8')).hexdigest()
+    noi = '\n'.join(ngu) + f'\n<!-- AUTO-GENERATED từ home/skills/{ten}/SKILL.md · source_hash: {ma} — không sửa tay -->\n\n' \
+        + than.replace('\r\n', '\n').lstrip('\n')
+    b = (noi if noi.endswith('\n') else noi + '\n').encode('utf-8')
+    for goc in ('.claude', '.agents'):
+        dich_dir = bo_nao / goc / 'skills' / ten
+        d = dich_dir / 'SKILL.md'
+        rel = sl._rel(d)
+        if d.is_file() and d.read_bytes() != b and not an_toan.la_tu_sinh(d):
+            vt = sl.cu.get(rel)
+            if vt is None:
+                sl.chua_ro.append(rel)
+                sl._cat(d, rel)
+            elif an_toan.sha(d) != vt:
+                sl.hv_sua.append(rel)
+                sl._cat(d, rel)
+        if not sl.xem:
+            d.parent.mkdir(parents=True, exist_ok=True)
+            d.write_bytes(b)
+        sl.moi[rel] = hashlib.sha256(b).hexdigest()
+        for sub in ('references', 'scripts', 'assets'):
+            for f in sorted((src_skill / sub).rglob('*')) if (src_skill / sub).is_dir() else []:
+                if f.is_file() and not an_toan.co_bo_qua(f.relative_to(src_skill)):
+                    sl.chep(f, dich_dir / f.relative_to(src_skill))
+
+
+def muc_vault_xuong(ten: str, src: Path, nd_home: str, c: dict, vai: str | None, ver: str) -> dict:
+    """Một mục vault_skills cho skill của xưởng: tên/nhóm lấy từ catalog.json của gói (đã làm sạch), nhóm mặc định Marketing & Traffic."""
+    khoi, _ = _doc_frontmatter(nd_home)
+    mo_ta = re.sub(r'\s+', ' ', next((_gia_tri_khoi(d) for k, d in khoi if k == 'description'), '')).strip()
+    cat = dict(c.get('catalog') or {})
+    cat.pop('projects', None)
+    cat.pop('owner_agent', None)
+    cat.setdefault('name', ten)
+    cat.setdefault('description', mo_ta[:220])
+    cat.setdefault('scope', 1)
+    cat.setdefault('workstream', 'marketing_traffic')
+    cat.setdefault('workflow', {'input': 'Yêu cầu làm video và tư liệu đầu vào hoặc kho tài nguyên Xưởng Video AI',
+                                'steps': 'Đọc CHI_MUC_XUONG ➔ Chọn tư liệu kho chuẩn ➔ Dựng Remotion/FFmpeg ➔ Nghiệm thu hình và âm',
+                                'output': 'Thành phẩm video MP4 chuẩn 9:16 tại workspace/xuong-video/thanh-pham/'})
+    if vai:
+        cat['owner_agent'] = vai
+    return {'id': ten, **({'owner_agent': vai} if vai else {}), 'path': f'home/skills/{ten}/SKILL.md',
+            'has_references': (src / 'references').is_dir(), 'has_scripts': (src / 'scripts').is_dir(), 'has_evals': False,
+            'description': mo_ta, 'catalog': cat, 'status': 'active', 'version': ver, 'nguon': NGUON_XUONG}
+
+
+def dang_ky_vault_tram(bo_nao: Path, muc: dict, xem: bool = False):
+    """Ghi/ cập nhật các mục của xưởng trong home/skills/registry.json › vault_skills (tên, nhóm Marketing & Traffic).
+    Chỉ sửa mục của xưởng (có nguon = xuong-video-ai, hoặc chưa có); giữ nguyên mọi mục khác và các khóa khác; ghi nguyên tử rồi đọc lại.
+    Trả (đã ghi, lý do nếu không)."""
+    p = bo_nao / 'home' / 'skills' / 'registry.json'
+    reg = _doc_json(p)
+    if not isinstance(reg, dict) or not isinstance(reg.get('vault_skills'), list):
+        return 0, 'trạm chưa có home/skills/registry.json hợp lệ'
+    ds, so_cu = reg['vault_skills'], len(reg['vault_skills'])
+    chi = {x.get('id'): i for i, x in enumerate(ds) if isinstance(x, dict)}
+    n = 0
+    for sid, m in muc.items():
+        if sid in chi and ds[chi[sid]].get('nguon') != NGUON_XUONG:
+            continue  # mục của trạm cùng tên: không đụng
+        if sid in chi:
+            ds[chi[sid]] = m
+        else:
+            ds.append(m)
+        n += 1
+    if reg.get('total_vault_skills') == so_cu:
+        reg['total_vault_skills'] = len(ds)
+    if xem or not n:
+        return n, None
+    tam = p.with_name(p.name + '.xuong-tmp')
+    tam.write_text(json.dumps(reg, ensure_ascii=False, indent=2) + '\n', encoding='utf-8', newline='\n')
+    os.replace(tam, p)
+    doc = _doc_json(p, {})
+    if not all(any(x.get('id') == sid for x in doc.get('vault_skills', [])) for sid in muc):
+        return 0, 'đã ghi nhưng đọc lại không thấy đủ mục'
+    return n, None
 
 
 def xuong_da_cai(bo_nao: Path):
@@ -542,6 +717,7 @@ def tai_nguyen(nguon: Path, may: Path, xuong: Path, goi_canh: str, sl=None, them
                             continue
                         d = xuong / m.filename
                         d.parent.mkdir(parents=True, exist_ok=True)
+                        d.unlink(missing_ok=True)  # tệp có thể là liên kết cứng sang bộ não cũ: ghi tệp mới, không sửa tại chỗ
                         with zf.open(m) as s, open(d, 'wb') as o:
                             shutil.copyfileobj(s, o, 1 << 20)
                         moi += 1
@@ -562,6 +738,7 @@ def tai_nguyen(nguon: Path, may: Path, xuong: Path, goi_canh: str, sl=None, them
                             giu += 1
                             continue
                         d.parent.mkdir(parents=True, exist_ok=True)
+                        d.unlink(missing_ok=True)  # tệp có thể là liên kết cứng sang bộ não cũ: ghi tệp mới, không sửa tại chỗ
                         with zf.open(m) as s, open(d, 'wb') as o:
                             shutil.copyfileobj(s, o, 1 << 20)
                         moi += 1
@@ -584,6 +761,7 @@ def tai_nguyen(nguon: Path, may: Path, xuong: Path, goi_canh: str, sl=None, them
                         giu += 1
                         continue
                     d.parent.mkdir(parents=True, exist_ok=True)
+                    d.unlink(missing_ok=True)
                     with zf.open(m) as s, open(d, 'wb') as o:
                         shutil.copyfileobj(s, o, 1 << 20)
                     moi += 1
@@ -662,7 +840,7 @@ def ban_do_bo_nao(bo_nao: Path, xuong: Path):
             '## Lớp A — Bộ Não Founder (cá nhân người nói: câu chuyện, định hướng, thành tích, ảnh cá nhân)',
             '| Vai trò | Nguồn tra cứu nhanh trên ZAIOS | Cách đọc tiết kiệm token |',
             '|---|---|---|',
-            '| `ho-so`, `giong-van`, `cau-chuyen` | Founder OS (`ZAIOS.md` mục 2) | Chạy `python -B -m app.zaios_core daily --ai anti-gravity/google find "<từ_khóa>"` hoặc `brief`, `life-map` |',
+            '| `ho-so`, `giong-van`, `cau-chuyen` | Founder OS (`ZAIOS.md` mục 2) | Ưu tiên công cụ MCP `zaios_find` nếu phiên có; không thì chạy ở thư mục gốc trạm `python -B -m app.zaios_core daily --ai claude-code/anthropic find "<từ_khóa>"` (hoặc `brief`, `life-map`; trên Antigravity đổi thành `--ai anti-gravity/google`) |',
             '| `media` (ảnh/video cá nhân) | `home/assets/`, `exports/kho_anh/`, `workspace/*/resources/`, `<XUONG>/anh-video-cua-toi/` | Ưu tiên đọc tệp chỉ mục `CHI_MUC_MEDIA.md` (nếu có) trước khi mở ảnh |', '',
             '## Lớp B — Bộ Não Thương Hiệu (9 ngăn tri thức sản phẩm, khóa học, khách hàng, ảnh sự kiện)',
             f'- **Các thương hiệu phát hiện được:** {ds_th}.',
@@ -696,19 +874,20 @@ def chi_muc_xuong(src: Path, dich: Path):
     dich.write_text(moi, encoding='utf-8', newline='\n')
 
 
-def khoi_claude(xuong: Path, cfg: dict):
+def khoi_claude(xuong: Path, cfg: dict, bo_nao: Path | None = None):
     py = cfg['python']
+    ten = xuong.relative_to(bo_nao).as_posix() if bo_nao else xuong.name
     return f"""## Xưởng Video AI (bộ cài ghi, cập nhật sẽ thay khối này)
 
-- Mọi việc làm video: đọc `{xuong.name}/CHI_MUC_XUONG.md` trước tiên, rồi dùng đúng skill đã cài trong `.claude/skills/` (hoặc `.agents/skills/` trên Antigravity/Codex).
-- Chọn cảnh, ảnh minh họa, nhạc, tiếng hiệu ứng qua `{xuong.name}/tai-nguyen/<canh|anh|nhac|am>/CHI_MUC.md`; xem ảnh `tai-nguyen/<canh|anh>/xem-truoc/<mã>.jpg` khi cần nhìn. Không mở lần lượt từng video, không đọc lướt thư mục phần mềm của xưởng.
-- Lời trong video lấy từ các ngăn của bộ não (xem `{xuong.name}/BAN_DO_BO_NAO.md`). Không bịa; thiếu thì hỏi.
-- Trước việc cần tài khoản, khóa hay máy mạnh: kiểm theo `{xuong.name}/CHUAN_BI_THEM.md`. Đủ thì làm luôn theo ý người dùng; thiếu thì báo cần chuẩn bị gì, có tốn phí không, và đề xuất cách làm được ngay với thứ đang có.
+- Mọi việc làm video: đọc `{ten}/CHI_MUC_XUONG.md` trước tiên, rồi dùng đúng skill đã cài trong `.claude/skills/` (hoặc `.agents/skills/` trên Antigravity/Codex).
+- Chọn cảnh, ảnh minh họa, nhạc, tiếng hiệu ứng qua `{ten}/tai-nguyen/<canh|anh|nhac|am>/CHI_MUC.md`; xem ảnh `tai-nguyen/<canh|anh>/xem-truoc/<mã>.jpg` khi cần nhìn. Không mở lần lượt từng video, không đọc lướt thư mục phần mềm của xưởng.
+- Lời trong video lấy từ các ngăn của bộ não (xem `{ten}/BAN_DO_BO_NAO.md`). Không bịa; thiếu thì hỏi.
+- Trước việc cần tài khoản, khóa hay máy mạnh: kiểm theo `{ten}/CHUAN_BI_THEM.md`. Đủ thì làm luôn theo ý người dùng; thiếu thì báo cần chuẩn bị gì, có tốn phí không, và đề xuất cách làm được ngay với thứ đang có.
 - Chạy script của skill xưởng bằng Python riêng của xưởng: `"{py}"` (ví dụ `"{py}" -X utf8 .claude/skills/video-ngan-nguoi-noi/scripts/bni.py ...`). FFmpeg và Node của xưởng ghi trong `.claude/xuong-video.json` và `.agents/xuong-video.json` mục `bin`.
-- Mỗi video một thư mục `{xuong.name}/du-an/<ngày>_<tên>/`; thành phẩm chép ra `{xuong.name}/thanh-pham/`. Cấu hình riêng lưu ở `{xuong.name}/cau-hinh/`.
-- Thứ có chữ `cua-toi` hoặc dòng `chu=hoc-vien` là của người dùng: không xóa, không ghi đè. Muốn đổi cách làm thì ghi vào `{xuong.name}/mau-cua-toi/`, không sửa skill gốc.
-- Tự động gợi ý gói tài nguyên ngành (học viên không cần nhớ lệnh): mặc định máy có sẵn Kho Chung; khi làm video mà nghề/chủ đề của người dùng khớp 1 trong 15 ngành trong `{xuong.name}/xuong.json › goi_nganh_co_san` nhưng chưa có trong `goi_da_tai`, hãy chủ động gợi ý ngắn 1 câu hỏi người dùng có muốn tải thêm gói ảnh & video ngành đó (~vài chục MB) về dùng luôn hay dựng ngay bằng kho chung.
-- Đồng bộ / cập nhật xưởng & gói ngành: khi người dùng nhắn "đồng bộ tài nguyên video", "đồng bộ video", "cập nhật xưởng", "/cap-nhat-xuong", "xem kho ngành" hoặc "tải gói ngành <tên>" → chạy ngay skill `cap-nhat-xuong` (tự xem trước bản mới và các gói ngành từ GitHub/R2, hỏi OK rồi cập nhật, giữ nguyên dữ liệu học viên; lệnh cài dự phòng nằm ở cuối `{xuong.name}/CHI_MUC_XUONG.md`)."""
+- Mỗi video một thư mục `{ten}/du-an/<ngày>_<tên>/`; thành phẩm chép ra `{ten}/thanh-pham/`. Cấu hình riêng lưu ở `{ten}/cau-hinh/`.
+- Thứ có chữ `cua-toi` hoặc dòng `chu=hoc-vien` là của người dùng: không xóa, không ghi đè. Muốn đổi cách làm thì ghi vào `{ten}/mau-cua-toi/`, không sửa skill gốc.
+- Tự động gợi ý gói tài nguyên ngành (học viên không cần nhớ lệnh): mặc định máy có sẵn Kho Chung; khi làm video mà nghề/chủ đề của người dùng khớp 1 trong 15 ngành trong `{ten}/xuong.json › goi_nganh_co_san` nhưng chưa có trong `goi_da_tai`, hãy chủ động gợi ý ngắn 1 câu hỏi người dùng có muốn tải thêm gói ảnh & video ngành đó (~vài chục MB) về dùng luôn hay dựng ngay bằng kho chung.
+- Đồng bộ / cập nhật xưởng & gói ngành: khi người dùng nhắn "đồng bộ tài nguyên video", "đồng bộ video", "cập nhật xưởng", "/cap-nhat-xuong", "xem kho ngành" hoặc "tải gói ngành <tên>" → chạy ngay skill `cap-nhat-xuong` (tự xem trước bản mới và các gói ngành từ GitHub/R2, hỏi OK rồi cập nhật, giữ nguyên dữ liệu học viên; lệnh cài dự phòng nằm ở cuối `{ten}/CHI_MUC_XUONG.md`)."""
 
 
 def dung_thu(xuong: Path, may: Path):
@@ -764,6 +943,15 @@ def main():
         return 0
     ban_cu = cu.get('ngay_cai') and cu.get('phien_ban')
     tram_0 = la_tram_so_0(bo_nao, cu)
+    tram_khach = la_tram_zaios(bo_nao) and not tram_0
+    # Bộ não cũ (bản cài trước 0.6.0 ở Bộ Não Đơn Giản): chỉ dò (đọc) trên Trạm ZAIOS khách, chưa chuyển và khách chưa bỏ qua
+    bo_qua_cu = bool(os.environ.get('XUONG_BO_QUA_BO_NAO_CU')) or bool(cu.get('bo_nao_cu'))
+    ung_vien = an_toan.tim_bo_nao_cu(bo_nao, may) if (tram_khach and not bo_qua_cu) else []
+    tat_cu = os.environ.get('XUONG_TAT_BO_NAO_CU') == '1'  # khách đã OK tắt xưởng ở bộ não cũ
+    ghi_cu = cu.get('bo_nao_cu') or {}
+    cho_tat = None
+    if tat_cu and tram_khach and ghi_cu.get('tu') and not ghi_cu.get('da_tat') and (x_cu := an_toan._xuong_trong(Path(ghi_cu['tu']))):
+        cho_tat = {'bo_nao': Path(ghi_cu['tu']), 'xuong': x_cu, 'nguon': 'đã chuyển lần trước'}
     cfg0 = bo_nao / '.claude' / 'xuong-video.json'
     cfg0_ag = bo_nao / '.agents' / 'xuong-video.json'
     try:
@@ -775,26 +963,42 @@ def main():
             sk_ok = ((bo_nao / '.claude' / 'skills' / 'video-ngan-nguoi-noi' / 'SKILL.md').is_file()
                      and (bo_nao / '.agents' / 'skills' / 'cap-nhat-xuong' / 'SKILL.md').is_file()
                      and (not (la_tram_zaios(bo_nao) and (bo_nao / 'home').is_dir())
-                          or (bo_nao / 'home' / 'skills' / 'video-ngan-nguoi-noi' / 'SKILL.md').is_file()))
+                          or (bo_nao / 'home' / 'skills' / 'video-ngan-nguoi-noi' / 'SKILL.md').is_file()
+                          and (bo_nao / '.claude' / 'rules' / 'xuong-video.md').is_file()))
         con_nguyen = py_ok and sk_ok
     except Exception:
         con_nguyen = False
     vet = an_toan.do_ban_cu(bo_nao, nguon)
     ng_can_truoc = [] if tram_0 else goi_nganh_can_tai(pb, cu, them_nganh)
-    moi_nhat = (not os.environ.get('XUONG_CAI_LAI') and not ng_can_truoc and con_nguyen and ban_cu == pb['phien_ban']
+    moi_nhat = (not os.environ.get('XUONG_CAI_LAI') and not ng_can_truoc and con_nguyen and not ung_vien and not cho_tat and ban_cu == pb['phien_ban']
                 and cu.get('phien_ban_tai_nguyen') == pb['phien_ban_tai_nguyen'])
     if xem:
-        return xem_truoc(pb, cu, ban_cu, moi_nhat, bo_nao, x0, nguon, vet, a.goi, tram_0=tram_0, ng_can_truoc=ng_can_truoc)
+        return xem_truoc(pb, cu, ban_cu, moi_nhat, bo_nao, x0, nguon, vet, a.goi, tram_0=tram_0, ng_can_truoc=ng_can_truoc, ung_vien=ung_vien)
     if moi_nhat:
         print(f'\n✔ ĐÃ LÀ BẢN MỚI NHẤT (mã {pb["phien_ban"]}, tài nguyên {pb["phien_ban_tai_nguyen"]}). Không có gì mới, không cần làm gì.')
         return bao_ban_cu(vet, don, x0, nguon)
+
+    chon_cu = None
+    if ung_vien:
+        buoc('0/7 Bộ não cũ')
+        if len(ung_vien) > 1:
+            print('⚠ Máy này có nhiều hơn một bộ não đã cài xưởng bản cũ:')
+            for c in ung_vien:
+                print('   -', an_toan.mo_ta_bo_nao_cu(c))
+            print('CHƯA CÀI GÌ (chưa đổi gì trên máy). Claude: hỏi anh/chị bộ não nào là bộ đang dùng chính, rồi chạy lại đúng lệnh cài với '
+                  'XUONG_BO_NAO_CU=<đường dẫn bộ não đó>. Nếu anh/chị không muốn chuyển gì, chạy lại với XUONG_BO_QUA_BO_NAO_CU=1.')
+            return 0
+        chon_cu = ung_vien[0]
+        print('✔ Thấy bộ não cũ đã cài xưởng:', an_toan.mo_ta_bo_nao_cu(chon_cu))
+        print('   Sẽ CHÉP sang xưởng mới (dự án, thành phẩm, ảnh riêng, cấu hình, hồ sơ kênh, kho tài nguyên khỏi tải lại). Bộ não cũ giữ nguyên.')
 
     buoc('1/7 Kiểm máy')
     ram, gpu = ram_gb(), co_gpu()
     trong = shutil.disk_usage(bo_nao).free / 2 ** 30
     # Chọn gói cảnh theo ổ trống, không theo RAM: cảnh chỉ chiếm ổ, mỗi video dùng vài cảnh (đổi 25/11/2026; trước đây
     # máy dưới 16 GB RAM, tức đa số học viên, chỉ nhận 64 cảnh). Đang dùng gói nhẹ mà nay đủ ổ thì lên gói đủ một lần.
-    goi_canh = a.goi or ('du' if trong >= 6 else 'nhe')
+    goi_cu = ((chon_cu or {}).get('xuong') and json.loads((chon_cu['xuong'] / 'xuong.json').read_text(encoding='utf-8')).get('may', {}).get('goi_tai_nguyen')) or None
+    goi_canh = a.goi or goi_cu or ('du' if trong >= 6 else 'nhe')
     print(f'Hệ điều hành {platform.system()} {platform.release()} · RAM {ram} GB · ổ bộ não còn {trong:.0f} GB · '
           f'{"có" if gpu else "không có"} GPU NVIDIA → kho cảnh gói "{goi_canh}"')
     if trong < 2:
@@ -820,8 +1024,29 @@ def main():
     buoc('4/7 Ngăn xưởng trong bộ não')
     xuong = tim_xuong(bo_nao)
     mau = nguon / 'xuong-mau' / '08_XUONG_VIDEO'
-    chep_khong_de(mau, xuong)
     sl = an_toan.SaoLuu(bo_nao, xuong)
+    # Trạm ZAIOS khách: kỹ năng trạm cùng tên thì không đè (kể cả khi chuyển đồ từ bộ não cũ)
+    xung_dot = {}
+    if tram_khach:
+        for gj in sorted((nguon / 'goi').glob('*/goi.json')):
+            for sk_ten in json.loads(gj.read_text(encoding='utf-8')).get('skills', []):
+                if (ly_do := skill_cua_tram(bo_nao, sk_ten, sl)):
+                    xung_dot[sk_ten] = ly_do
+    kq_cu = None
+    if chon_cu:
+        kq_cu = an_toan.chuyen_tu_bo_nao_cu(chon_cu, xuong, bo_nao, nguon, (bo_nao / 'home' / 'skills'), tranh_skill=set(xung_dot),
+                                            o_trong_gb=o_trong_gb)
+        print(f'✔ đã chép từ bộ não cũ: {kq_cu["tep"]} tệp của anh/chị, {kq_cu["dong_chi_muc"]} dòng chỉ mục riêng, '
+              f'kho tài nguyên {kq_cu["kho_lien_ket"]} liên kết + {kq_cu["kho_chep"]} chép'
+              + (' (khỏi tải lại)' if kq_cu['kho_day_du'] else ''))
+        for x in kq_cu['ghi_chu']:
+            cb(x)
+    chep_khong_de(mau, xuong)
+    if kq_cu and kq_cu['kho_day_du'] and kq_cu['xj_cu'].get('phien_ban_tai_nguyen'):
+        xjm = json.loads((xuong / 'xuong.json').read_text(encoding='utf-8'))
+        xjm.update({'phien_ban_tai_nguyen': kq_cu['xj_cu']['phien_ban_tai_nguyen'], 'goi_da_tai': kq_cu['xj_cu'].get('goi_da_tai') or {},
+                    'may': {**(xjm.get('may') or {}), 'goi_tai_nguyen': goi_canh}})
+        (xuong / 'xuong.json').write_text(json.dumps(xjm, ensure_ascii=False, indent=2) + '\n', encoding='utf-8', newline='\n')
     chi_muc_xuong(mau / 'CHI_MUC_XUONG.md', xuong / 'CHI_MUC_XUONG.md')
     sl.chep(mau / 'CHUAN_BI_THEM.md', xuong / 'CHUAN_BI_THEM.md')
     ban_do_bo_nao(bo_nao, xuong)
@@ -838,32 +1063,58 @@ def main():
     buoc('6/7 Skill, agent, mô hình nghe lời')
     claude = bo_nao / '.claude'
     agents_dir = bo_nao / '.agents'
-    home_skills = (bo_nao / 'home' / 'skills') if (la_tram_zaios(bo_nao) and not tram_0) else None
-    goi_da, da_chep = [], []
+    home_skills = (bo_nao / 'home' / 'skills') if tram_khach else None
+    goi_da, da_chep, vault_muc, agent_ok, agent_bo = [], [], {}, [], []
     dk_skill = {}
+    vai_co = vai_tram(bo_nao) if tram_khach else set()
     for gj in sorted((nguon / 'goi').glob('*/goi.json')):
         g = json.loads(gj.read_text(encoding='utf-8'))
+        cat_goi = (_doc_json(gj.parent / 'catalog.json', {}) or {}).get('skills', {})
         for s in g.get('skills', []):
             if not tram_0:
-                sl.chep_thu_muc(gj.parent / 'skills' / s, claude / 'skills' / s)
-                sl.chep_thu_muc(gj.parent / 'skills' / s, agents_dir / 'skills' / s)
-                if home_skills is not None:
-                    chep_skill_home_zaios(gj.parent / 'skills' / s, home_skills / s, pb['phien_ban'], sl)
+                if tram_khach:
+                    if s in xung_dot:
+                        cb(f'Kỹ năng "{s}" {xung_dot[s]}: giữ nguyên của trạm, xưởng không ghi đè.')
+                        continue
+                    c = cat_goi.get(s) or {}
+                    vai = (c.get('catalog') or {}).get('owner_agent') or VAI_XUONG_MAC_DINH
+                    vai = vai if vai in vai_co else None
+                    ver = c.get('version') or pb['phien_ban']
+                    nd_home = chep_skill_home_zaios(gj.parent / 'skills' / s, home_skills / s, ver, sl, vai)
+                    xuat_adapter_tram(bo_nao, s, nd_home, gj.parent / 'skills' / s, sl)
+                    vault_muc[s] = muc_vault_xuong(s, gj.parent / 'skills' / s, nd_home, c, vai, ver)
+                else:
+                    sl.chep_thu_muc(gj.parent / 'skills' / s, claude / 'skills' / s)
+                    sl.chep_thu_muc(gj.parent / 'skills' / s, agents_dir / 'skills' / s)
             da_chep.append(s)
             dk = g.get('dieu_kien_theo_skill', {})
             if dk.get(s) or dk.get('*'):
                 dk_skill[s] = dk.get(s) or dk.get('*')
         if not tram_0:
             for f in sorted((gj.parent / 'agents').glob('*.md')):
-                sl.chep(f, claude / 'agents' / f.name)
+                dich_ag = claude / 'agents' / f.name
+                if tram_khach and an_toan.la_tu_sinh(dich_ag):
+                    agent_bo.append(f.stem)  # vai của trạm cùng tên: không đè, không gắn dấu cho agent xưởng
+                    continue
+                sl.chep(f, dich_ag)
+                agent_ok.append(f.stem)
         goi_da.append(g['ma'])
         if not tram_0:
-            noi_cai = 'Claude + Antigravity + home/skills' if home_skills is not None else 'Claude + Antigravity'
+            noi_cai = 'home/skills + .claude/skills + .agents/skills' if tram_khach else 'Claude + Antigravity'
             print(f'✔ gói {g["ma"]}: {len(g.get("skills", []))} skill ({noi_cai}), {len(list((gj.parent / "agents").glob("*.md")))} agent')
+    if agent_bo:
+        cb(f'{len(agent_bo)} agent của xưởng trùng tên vai của trạm ({", ".join(agent_bo[:3])}...): giữ nguyên vai của trạm, không ghi đè.')
+    vault_ghi = 0
     if tram_0:
         print('✔ Trạm số 0: giữ nguyên skill gốc trong home/skills/, .claude/skills/ và .agents/skills/ (không ghi đè ngược)')
     else:
         sl.ghi()
+        if tram_khach:
+            vault_ghi, vl = dang_ky_vault_tram(bo_nao, vault_muc)
+            if vl:
+                cb(f'Chưa đăng ký được kỹ năng vào sổ của trạm ({vl}): kỹ năng vẫn chạy được, nhưng màn Quy Trình có thể hiện tên mã.')
+            else:
+                print(f'✔ đã đăng ký {vault_ghi} kỹ năng vào sổ kỹ năng của trạm (nhóm Marketing & Traffic)')
     if sl.hv_sua:
         cb(f'Anh/chị đã sửa {len(sl.hv_sua)} tệp gốc của xưởng ({", ".join(sl.hv_sua[:3])}{"..." if len(sl.hv_sua) > 3 else ""}). '
            f'Bản mới đã thay; bản anh/chị sửa được cất ở {sl.thu_muc}. Muốn giữ cách làm riêng lâu dài thì nói '
@@ -903,12 +1154,43 @@ def main():
                'ngay_cai': time.strftime('%Y-%m-%d %H:%M')})
     if tram_0:
         xj['che_do'] = 'tram-so-0'
+    if tram_khach:
+        xj['da_cai_tram'] = {'ngay': time.strftime('%Y-%m-%d %H:%M'), 'skill': sorted(vault_muc), 'skill_bo_qua': xung_dot,
+                             'vault_da_ghi': vault_ghi, 'agent': sorted(agent_ok), 'agent_bo_qua': sorted(agent_bo)}
+        if chon_cu:
+            xj['bo_nao_cu'] = {'tu': str(chon_cu['bo_nao']), 'ngay': time.strftime('%Y-%m-%d %H:%M'), 'da_chuyen': True, 'da_tat': False}
+        elif os.environ.get('XUONG_BO_QUA_BO_NAO_CU') and not xj.get('bo_nao_cu'):
+            xj['bo_nao_cu'] = {'bo_qua': True, 'ngay': time.strftime('%Y-%m-%d %H:%M')}
     (xuong / 'xuong.json').write_text(json.dumps(xj, ensure_ascii=False, indent=2) + '\n', encoding='utf-8', newline='\n')
+    ket_chuyen = []
     if tram_0:
         print('✔ Trạm số 0: bảo toàn che_do="tram-so-0", giữ nguyên ZAIOS.md / AGENTS.md và home/skills/ gốc')
-    elif la_tram_zaios(bo_nao):
-        noi = '.claude/skills/, .agents/skills/ và home/skills/' if home_skills is not None else '.claude/skills/ và .agents/skills/'
-        print(f'✔ Trạm ZAIOS Khách: giữ nguyên ZAIOS.md / AGENTS.md gốc, đã cài đủ {len(da_chep)} skill vào {noi}')
+    elif tram_khach:
+        # Lời chỉ dẫn xưởng đi qua .claude/rules (không ghi CLAUDE.md/AGENTS.md: trạm tự sinh lại hai tệp đó)
+        rules = '# Xưởng Video AI (bộ cài ghi, cập nhật sẽ thay tệp này)\n\n' + khoi_claude(xuong, cfg, bo_nao).split('\n', 2)[2] + '\n'
+        for d_rules in (claude / 'rules', an_toan.thu_muc_rules_antigravity(bo_nao)):
+            d_rules.mkdir(parents=True, exist_ok=True)
+            (d_rules / 'xuong-video.md').write_text(rules, encoding='utf-8', newline='\n')
+        sc = may / 'cai-dat.json'
+        sc.parent.mkdir(parents=True, exist_ok=True)
+        cd = _doc_json(sc, {}) or {}
+        nd_ = [x for x in cd.get('noi_da_cai', []) if x.get('bo_nao') != str(bo_nao)]
+        nd_.append({'bo_nao': str(bo_nao), 'xuong': str(xuong), 'kieu': 'tram-zaios', 'phien_ban': pb['phien_ban'], 'ngay': time.strftime('%Y-%m-%d %H:%M')})
+        sc.write_text(json.dumps({'_ghi_chu': 'Bộ cài ghi: các nơi đã cài xưởng dùng chung phần mềm này (để lần sau dò chắc).', 'noi_da_cai': nd_},
+                                 ensure_ascii=False, indent=2) + '\n', encoding='utf-8', newline='\n')
+        if kq_cu:
+            ket_chuyen.append(f'Đã CHÉP từ bộ não cũ {chon_cu["bo_nao"]}: {kq_cu["tep"]} tệp của anh/chị, {kq_cu["dong_chi_muc"]} dòng chỉ mục riêng, '
+                              f'kho tài nguyên {"không phải tải lại" if kq_cu["kho_day_du"] else "tải như cài mới"}. Nhật ký: {kq_cu["nhat_ky"]}')
+        doi_tat = chon_cu or cho_tat
+        if tat_cu and doi_tat:
+            ket_chuyen += ['Tắt xưởng ở bộ não cũ (anh/chị đã đồng ý):'] + ['  ' + d for d in an_toan.tat_bo_nao_cu(doi_tat, xuong.name, bo_nao, nguon)]
+            xj['bo_nao_cu'] = {**(xj.get('bo_nao_cu') or {'tu': str(doi_tat['bo_nao'])}), 'da_tat': True}
+            (xuong / 'xuong.json').write_text(json.dumps(xj, ensure_ascii=False, indent=2) + '\n', encoding='utf-8', newline='\n')
+        elif doi_tat:
+            ket_chuyen.append('Bộ não cũ vẫn còn nguyên xưởng cũ (chưa tắt). Muốn tắt hẳn xưởng cũ (skill/agent cũ vào Thùng rác, dữ liệu cũ giữ nguyên): '
+                              'Claude hỏi OK rồi chạy lại đúng lệnh cài với XUONG_TAT_BO_NAO_CU=1.')
+        print(f'✔ Trạm ZAIOS Khách: giữ nguyên ZAIOS.md / CLAUDE.md / AGENTS.md gốc, đã cài {len(vault_muc)}/{len(da_chep)} skill vào home/skills/, '
+              f'.claude/skills/, .agents/skills/ và sổ kỹ năng; lời chỉ dẫn ở .claude/rules/xuong-video.md')
     else:
         khoi = khoi_claude(xuong, cfg)
         thay_khoi(bo_nao / 'CLAUDE.md', khoi)
@@ -934,7 +1216,12 @@ def main():
         for d in co_gi_moi(pb, ban_cu):
             print(f'  - {d}')
     rc = bao_ban_cu(vet, don, xuong, nguon)
-    print('\nĐÓNG HẲN Claude / Antigravity rồi mở lại đúng thư mục bộ não để nhận đủ skill và agent mới.')
+    for i_kc, d in enumerate(ket_chuyen):
+        print(('\n' if i_kc == 0 else '') + d)
+    if tram_khach:
+        print(f'\nĐÓNG HẲN Claude / Antigravity rồi mở lại ở thư mục GỐC TRẠM ZAIOS ({bo_nao}) để nhận đủ kỹ năng mới (màn Quy Trình sẽ thấy các kỹ năng làm video).')
+    else:
+        print('\nĐÓNG HẲN Claude / Antigravity rồi mở lại đúng thư mục bộ não để nhận đủ skill và agent mới.')
     print('Kho chung (ảnh + video đời sống + nhạc + tiếng) đã sẵn sàng. Khi cần làm video cho ngành riêng (Spa, BĐS, Ăn uống, Bán lẻ, Cây cảnh...), AI sẽ tự gợi ý tải thêm gói ngành phù hợp (hoặc nhắn "Xem kho ngành").')
     print('Thử ngay: "Dựng video giới thiệu bản thân cho tôi theo cấu trúc BNI".')
     return 2 if not ok else rc
@@ -972,7 +1259,7 @@ def bao_ban_cu(vet, don, xuong, nguon):
     return 0
 
 
-def xem_truoc(pb, cu, ban_cu, moi_nhat, bo_nao, x0, nguon, vet, goi=None, tram_0=False, ng_can_truoc=()):
+def xem_truoc(pb, cu, ban_cu, moi_nhat, bo_nao, x0, nguon, vet, goi=None, tram_0=False, ng_can_truoc=(), ung_vien=()):
     """XUONG_XEM=1: in việc sẽ làm, không thay đổi gì."""
     print('\n== XEM TRƯỚC (chưa thay đổi gì trên máy)')
     if moi_nhat:
@@ -984,11 +1271,23 @@ def xem_truoc(pb, cu, ban_cu, moi_nhat, bo_nao, x0, nguon, vet, goi=None, tram_0
             print('Có gì mới:')
             for d in co_gi_moi(pb, ban_cu):
                 print(f'  - {d}')
+        if ung_vien:
+            print('Bộ não cũ đã cài xưởng bản trước (chỉ đọc, không đổi gì ở đó):')
+            for c in ung_vien:
+                print('   -', an_toan.mo_ta_bo_nao_cu(c))
+            if len(ung_vien) > 1:
+                print('   Có nhiều hơn một bộ não: Claude hỏi anh/chị bộ nào đang dùng chính, rồi chạy lại với XUONG_BO_NAO_CU=<đường dẫn> '
+                      '(hoặc XUONG_BO_QUA_BO_NAO_CU=1 nếu không muốn chuyển gì). Chưa cài gì khi chưa chọn.')
+            else:
+                print('   Sẽ CHÉP sang xưởng mới: dự án, thành phẩm, ảnh riêng, cấu hình, mẫu riêng, hồ sơ kênh, kho tài nguyên (khỏi tải lại). '
+                      'Bộ não cũ giữ nguyên; chỉ tắt xưởng cũ khi anh/chị đồng ý (XUONG_TAT_BO_NAO_CU=1).')
         if tram_0:
             print('Tài nguyên & skill: chế độ Trạm số 0 (giữ nguyên kho tại chỗ và home/skills/ gốc, không tải zip từ R2).')
         else:
             goi_canh = goi or ('du' if o_trong_gb(bo_nao) >= 6 else 'nhe')
             kieu, _, mb_tai = ke_hoach_tai(pb, cu, goi_canh)
+            if len(ung_vien) == 1:
+                kieu = 'khong'
             print({'khong': 'Tài nguyên cốt lõi: đã đủ, không tải.',
                    'bo-sung': f'Tài nguyên cốt lõi: chỉ tải phần bổ sung khoảng {mb_tai} MB.',
                    'du': f'Tài nguyên cốt lõi: tải gói {"đủ" if goi_canh == "du" else "nhẹ"} khoảng {mb_tai} MB (một lần).'}[kieu])
@@ -999,16 +1298,27 @@ def xem_truoc(pb, cu, ban_cu, moi_nhat, bo_nao, x0, nguon, vet, goi=None, tram_0
             if ban_cu and (kieu != 'khong' or ng_can_truoc):
                 print('Thay thế tài nguyên cũ: ảnh/tài nguyên gốc của kho có bản mới sẽ được ghi đè bằng bản mới '
                       '(ảnh, video, mẫu riêng trong cua-toi và thanh-pham được giữ nguyên 100%).')
-            if x0:
+            if la_tram_zaios(bo_nao):
+                sl = an_toan.SaoLuu(bo_nao, x0 or (bo_nao / 'workspace' / 'xuong-video'), xem=True)
+                xd, ag_t = [], []
+                for gj in sorted((nguon / 'goi').glob('*/goi.json')):
+                    for s in json.loads(gj.read_text(encoding='utf-8')).get('skills', []):
+                        if (ly := skill_cua_tram(bo_nao, s, sl)):
+                            xd.append(f'{s} ({ly})')
+                    ag_t += [f.stem for f in (gj.parent / 'agents').glob('*.md') if an_toan.la_tu_sinh(bo_nao / '.claude' / 'agents' / f.name)]
+                print('Kỹ năng: ghi vào home/skills/, .claude/skills/, .agents/skills/ và đăng ký sổ kỹ năng của trạm (nhóm Marketing & Traffic); '
+                      'lời chỉ dẫn ở .claude/rules/xuong-video.md. Không ghi CLAUDE.md, AGENTS.md, ZAIOS.md, settings, hooks, vai của trạm.')
+                if xd:
+                    print(f'KHÔNG ghi đè (kỹ năng của trạm cùng tên): {", ".join(xd)}')
+                if ag_t:
+                    print(f'KHÔNG ghi đè (vai của trạm cùng tên): {", ".join(ag_t)}')
+            elif x0:
                 sl = an_toan.SaoLuu(bo_nao, x0, xem=True)
-                home_skills = (bo_nao / 'home' / 'skills') if la_tram_zaios(bo_nao) else None
                 for gj in sorted((nguon / 'goi').glob('*/goi.json')):
                     g = json.loads(gj.read_text(encoding='utf-8'))
                     for s in g.get('skills', []):
                         sl.chep_thu_muc(gj.parent / 'skills' / s, bo_nao / '.claude' / 'skills' / s)
                         sl.chep_thu_muc(gj.parent / 'skills' / s, bo_nao / '.agents' / 'skills' / s)
-                        if home_skills is not None:
-                            chep_skill_home_zaios(gj.parent / 'skills' / s, home_skills / s, pb['phien_ban'], sl)
                     for f in sorted((gj.parent / 'agents').glob('*.md')):
                         sl.chep(f, bo_nao / '.claude' / 'agents' / f.name)
                 if sl.hv_sua:

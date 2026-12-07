@@ -1,0 +1,33 @@
+{
+  "_ghi_chu": "Sinh bởi cong-cu/dong_bo_tram_0.py từ sổ kỹ năng Trạm 0 (đã làm sạch). Đừng sửa tay.",
+  "skills": {
+    "video-gioi-thieu-doanh-nghiep": {
+      "version": "0.4.0",
+      "catalog": {
+        "name": "Phim Giới Thiệu Trường Học & Doanh Nghiệp (16:9)",
+        "description": "Làm phim ngang 16:9 dài 2–4 phút giới thiệu trường học, doanh nghiệp, phòng khám, nhà máy theo công thức \"THẬT LÀM KHUNG, AI LẤP GIỮA\": tư liệu thật của khách (logo, cổng, clip thực tế/Reels) làm khung uy tín, cảnh AI 16...",
+        "scope": 1,
+        "workstream": "marketing_traffic",
+        "workflow": {
+          "input": "Yêu cầu làm video / tư liệu đầu vào hoặc kho tài nguyên Xưởng Video AI",
+          "steps": "Đọc CHI_MUC_XUONG & BAN_DO_BO_NAO ➔ Kiểm nguồn & Cổng chất lượng ➔ Dựng FFmpeg/Remotion ➔ Nghiệm thu -14 LUFS",
+          "output": "Thành phẩm video MP4 chuẩn 16:9 tại workspace/xuong-video/thanh-pham/"
+        }
+      }
+    },
+    "video-quay-khoa-hoc": {
+      "version": "0.4.0",
+      "catalog": {
+        "name": "Quay Màn Hình Bài Giảng Khóa Học Tự Động (16:9)",
+        "description": "Sản xuất trọn gói video bài giảng khóa học quay màn hình 16:9 (3–10 phút): viết kịch bản thực hành theo bước, tạo giọng (ElevenLabs hoặc Microsoft miễn phí), tự thao tác và tự quay trình duyệt trên Windows (ddagrab), tự ...",
+        "scope": 1,
+        "workstream": "marketing_traffic",
+        "workflow": {
+          "input": "Yêu cầu làm video / tư liệu đầu vào hoặc kho tài nguyên Xưởng Video AI",
+          "steps": "Đọc CHI_MUC_XUONG & BAN_DO_BO_NAO ➔ Kiểm nguồn & Cổng chất lượng ➔ Dựng FFmpeg/Remotion ➔ Nghiệm thu -14 LUFS",
+          "output": "Thành phẩm video MP4 chuẩn 16:9 tại workspace/xuong-video/thanh-pham/"
+        }
+      }
+    }
+  }
+}

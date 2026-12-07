@@ -3,6 +3,8 @@ name: ab-edit
 description: "Skill AB Edit nâng cao (Windows), cho người muốn tự điều khiển từng khâu: dựng video quảng cáo hoàn chỉnh từ file quay người nói thật có duyệt từng bước (bảng GIỮ/BỎ, kịch bản hình 6 phần, chỉnh màu da, lọc ồn, khối chữ theo thương hiệu, cảnh trám, soát chính sách quảng cáo), cắt livestream dài thành nhiều video ngắn 45–180 giây trọn ý, và tạo 3–5 biến thể khác hook từ 1 video Final để test quảng cáo. Xuất 9:16 / 4:5 / 1:1 / 16:9, chấm độc lập bằng agent video-cham-diem. Dùng khi người dùng nói \"cắt livestream\", \"cắt clip từ live\", \"làm biến thể\", \"xào nấu thêm video\", \"đổi hook\", \"dựng video ads\", \"dựng video quảng cáo có duyệt từng bước\", \"edit video theo thương hiệu, cho tôi duyệt từng bước\", hoặc thả file vào 02-source-tho của video-studio. KHÔNG dùng cho câu ngắn \"Edit video <tên file> cho tôi\" hay video giới thiệu bản thân BNI: hai câu đó thuộc skill video-ngan-nguoi-noi."
 ---
 
+> **Xưởng Video AI:** trước khi làm, đọc `CHI_MUC_XUONG.md` ở ngăn xưởng (đường dẫn ghi ở mục `xuong` trong `.claude/xuong-video.json`; trên Trạm ZAIOS là `workspace/xuong-video/`). Cảnh, nhạc, tiếng, ảnh chọn qua `tai-nguyen/<loại>/CHI_MUC.md`.
+
 # Skill AB Edit (`ab-edit` · v3 · Windows)
 
 Skill dựng và edit video quảng cáo cho thương hiệu của bạn. Ba chế độ nâng cao: A dựng video quảng cáo hoàn chỉnh từ file quay thô (có duyệt từng bước khi người dùng muốn), B cắt livestream thành nhiều video ngắn, C tạo biến thể từ 1 video Final.

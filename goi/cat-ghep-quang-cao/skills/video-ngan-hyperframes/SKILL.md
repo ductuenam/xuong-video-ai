@@ -3,6 +3,8 @@ name: video-ngan-hyperframes
 description: "Đường dự phòng cho skill video-ngan-nguoi-noi, dựng lớp hình của video ngắn bằng HyperFrames (HeyGen, giấy phép Apache-2.0, miễn phí cả doanh nghiệp) thay cho Remotion, giữ nguyên mọi mẫu cảnh, phụ đề, nhạc, nghiệm thu và nhận diện kênh. Dùng ngay khi Remotion lỗi, không render được, hỏng sau khi cập nhật, khi cần tránh giấy phép Remotion cho doanh nghiệp, khi người dùng nhắc HyperFrames, \"render dự phòng\", \"bỏ Remotion\", hoặc muốn so hai engine, kể cả khi không nói chữ \"skill\". Không dùng để viết kịch bản hay chọn cảnh: phần đó vẫn theo video-ngan-nguoi-noi."
 ---
 
+> **Xưởng Video AI:** trước khi làm, đọc `CHI_MUC_XUONG.md` ở ngăn xưởng (đường dẫn ghi ở mục `xuong` trong `.claude/xuong-video.json`; trên Trạm ZAIOS là `workspace/xuong-video/`). Cảnh, nhạc, tiếng, ảnh chọn qua `tai-nguyen/<loại>/CHI_MUC.md`.
+
 # Dựng video ngắn bằng HyperFrames (dự phòng)
 
 Skill này chỉ thay **một khâu** của `video-ngan-nguoi-noi`: tạo `render/hinh-cam.mp4` (lớp hình, không tiếng). Mọi thứ trước và sau giữ nguyên: kịch bản, `canh.json`, phụ đề, nhạc, `nghiem_thu.py`, watermark, intro, outro, bàn giao. Đọc SKILL.md của skill chính trước.

@@ -3,6 +3,8 @@ name: kol-noi
 description: "Làm video dọc 9:16 dài 45–60 giây với nhân vật đại diện KOL AI / Trợ giảng AI nói chuyện trực tiếp vào ống kính qua 10–12 góc bối cảnh, tự động cắt lặng vlog, đo đáy cằm bằng YuNet để bật thẻ chữ xếp chồng dưới cằm đúng chữ đang nói, phụ đề từ khóa vàng và nhạc nền. KÍCH HOẠT KHI: Người dùng muốn làm video KOL AI nói chia sẻ kiến thức đa ngành, chăm sóc học viên/khách hàng, giới thiệu dịch vụ/khóa học bằng người dẫn ảo trên Muse. KHÔNG KÍCH HOẠT KHI: Có người thật quay hoặc chỉ dùng đồ họa không mặt người (dùng video-ngan-nguoi-noi / video-chia-se-kien-thuc), KOL mặc thử quần áo (dùng kol-ban-quan-ao / kol-mac-thu-mot-khung) hoặc review khu nghỉ dưỡng/địa danh (dùng kol-review-nghi-duong)."
 ---
 
+> **Xưởng Video AI:** trước khi làm, đọc `CHI_MUC_XUONG.md` ở ngăn xưởng (đường dẫn ghi ở mục `xuong` trong `.claude/xuong-video.json`; trên Trạm ZAIOS là `workspace/xuong-video/`). Cảnh, nhạc, tiếng, ảnh chọn qua `tai-nguyen/<loại>/CHI_MUC.md`.
+
 # Video KOL AI nói (kol-noi)
 
 > **Tham chiếu phong cách & concept (`assets/mau/to-khung-mau.jpg` + `references/doi-chieu-VM0006.md`):** Mở tờ lưới ảnh mẫu đi kèm để học tinh thần bố cục, độ thoáng chữ, ánh sáng và nhịp dựng; **linh hoạt điều chỉnh theo nội dung và tư liệu thật của người dùng, không rập khuôn máy móc 100%**.

@@ -48,7 +48,7 @@
 - Không đọc lướt thư mục phần mềm của xưởng (ghi ở `.claude/xuong-video.json` và `.agents/xuong-video.json`, mục `may`).
 - Cấu hình riêng của từng skill lưu trong `cau-hinh/<ten-skill>.json` (và `cau-hinh/brands/`), không sửa trong thư mục skill gốc.
 
-**Đồng bộ / cập nhật xưởng** (giữ nguyên mọi thứ của Anh/Chị): nhắn **"đồng bộ tài nguyên video"**, **"cập nhật xưởng"** hoặc gõ `/cap-nhat-xuong`. AI (Claude hoặc Antigravity) tự kiểm bản mới, báo "có gì mới" và hỏi OK rồi tải phần bổ sung. Lệnh cài / cập nhật:
+**Đồng bộ / cập nhật xưởng** (giữ nguyên mọi thứ của Anh/Chị): nhắn **"đồng bộ tài nguyên video"**, **"cập nhật xưởng"** hoặc gõ `/cap-nhat-xuong`. AI (Claude hoặc Antigravity) tự kiểm bản mới, báo "có gì mới" và hỏi OK rồi tải phần bổ sung. Lệnh cài / cập nhật (chạy ở thư mục đang mở: gốc Trạm ZAIOS hoặc Bộ Não AI; máy đã cài xưởng ở bộ não cũ thì cùng lệnh này chép đồ sang, hỏi trước khi tắt xưởng cũ):
 - Windows: `powershell -NoProfile -ExecutionPolicy Bypass -Command "irm https://raw.githubusercontent.com/ductuenam/xuong-video-ai/main/cai/cai.ps1 | iex"`
 - Mac: `curl -fsSL https://raw.githubusercontent.com/ductuenam/xuong-video-ai/main/cai/cai.sh | bash`
 

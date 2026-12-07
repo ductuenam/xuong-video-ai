@@ -3,6 +3,8 @@ name: kol-review-nghi-duong
 description: "Làm video dọc 9:16 khoảng 45–55 giây, KOL AI riêng của kênh (khóa mặt chuẩn, trang phục 5 phong cách biển/núi/phố/đông/hè cho cả Nam & Nữ) đi review KHU NGHỈ DƯỠNG, RESORT, HOMESTAY, KHÁCH SẠN, VILLA (từ ảnh chủ khu gửi) HOẶC ĐIỂM DU LỊCH, ĐỊA DANH, DANH THẮNG (từ ảnh mốc thật), kèm chế độ chào dịch vụ B2B — qua 3 tầng cổng máy tự động (cổng đọc sổ + chấm kịch bản >= 8/10 trước Muse, soi mắt/mũ/son MediaPipe khi tải clip, tự soát 15 tiêu chí sau dựng) và 4 agent giám sát. KÍCH HOẠT KHI: Người dùng muốn làm video KOL AI review resort, homestay, khách sạn, khu nghỉ dưỡng, điểm du lịch, địa danh, đi đâu chơi cuối tuần, hoặc chào dịch vụ làm video du lịch. KHÔNG KÍCH HOẠT KHI: KOL bán quần áo (kol-ban-quan-ao), phối đồ/lookbook (kol-phoi-do, kol-lookbook) hoặc KOL nói chia sẻ tại nhà (kol-noi)."
 ---
 
+> **Xưởng Video AI:** trước khi làm, đọc `CHI_MUC_XUONG.md` ở ngăn xưởng (đường dẫn ghi ở mục `xuong` trong `.claude/xuong-video.json`; trên Trạm ZAIOS là `workspace/xuong-video/`). Cảnh, nhạc, tiếng, ảnh chọn qua `tai-nguyen/<loại>/CHI_MUC.md`.
+
 # Video KOL AI review điểm du lịch / địa danh / khu nghỉ (kol-review-nghi-duong)
 
 > **Tham chiếu phong cách & concept (`assets/mau/to-khung-mau.jpg` + `references/doi-chieu-VM0011.md`):** Mở tờ lưới ảnh mẫu đi kèm để học tinh thần bố cục, độ thoáng chữ, ánh sáng và nhịp dựng; **linh hoạt điều chỉnh theo nội dung và tư liệu thật của người dùng, không rập khuôn máy móc 100%**.

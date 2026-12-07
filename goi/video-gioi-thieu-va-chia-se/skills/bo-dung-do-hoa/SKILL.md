@@ -3,6 +3,8 @@ name: bo-dung-do-hoa
 description: Phần dựng hình và trộn tiếng DÙNG CHUNG cho edit-video-loi-that và video-chia-se-kien-thuc, người dùng không gọi trực tiếp. Chỉ đọc khi một trong hai skill đó dẫn tới đây. Người dùng xin làm, dựng hay edit video thì chọn skill video phù hợp, không chọn skill này.
 ---
 
+> **Xưởng Video AI:** trước khi làm, đọc `CHI_MUC_XUONG.md` ở ngăn xưởng (đường dẫn ghi ở mục `xuong` trong `.claude/xuong-video.json`; trên Trạm ZAIOS là `workspace/xuong-video/`). Cảnh, nhạc, tiếng, ảnh chọn qua `tai-nguyen/<loại>/CHI_MUC.md`.
+
 # Bộ dựng đồ họa dùng chung
 
 Đây là **đúng bộ dựng đã làm ra hai video mẫu được duyệt** (VM0001, VM0002), không phải bản viết lại. So với bản gốc chỉ đổi ba điểm:

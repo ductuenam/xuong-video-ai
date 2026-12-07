@@ -1,18 +1,27 @@
 #!/usr/bin/env bash
-# Bộ cài Xưởng Video AI cho macOS. Chạy trong thư mục Bộ Não AI (Claude mở đúng thư mục đó):
+# Bộ cài Xưởng Video AI cho macOS. Chạy trong thư mục đang mở: gốc Trạm ZAIOS hoặc Bộ Não AI (Claude mở đúng thư mục đó). Chưa thử trên Mac thật:
 #   curl -fsSL https://raw.githubusercontent.com/ductuenam/xuong-video-ai/main/cai/cai.sh | bash
 # Chạy lại cùng lệnh = cập nhật. Không cần Homebrew, Git, mật khẩu máy.
-# Biến chỉ dùng khi thử: XUONG_NGUON, XUONG_MAY, XUONG_GOI (nhe|du).
+# Biến: XUONG_NGUON, XUONG_MAY, XUONG_GOI (nhe|du), XUONG_BO_NAO_CU, XUONG_BO_QUA_BO_NAO_CU, XUONG_TAT_BO_NAO_CU.
 set -euo pipefail
 
 dung() { echo; echo "DỪNG: $1"; exit 1; }
 
 BO_NAO="$(pwd)"
 if ! { [ -f "$BO_NAO/INDEX.md" ] && ls -d "$BO_NAO"/01_* >/dev/null 2>&1; } && ! { [ -f "$BO_NAO/ZAIOS.md" ] && { [ -d "$BO_NAO/data" ] || [ -d "$BO_NAO/workspace" ]; }; }; then
-  dung "Thư mục đang mở ($BO_NAO) không phải Bộ Não AI (cần INDEX.md + ngăn 01_...) hay Trạm ZAIOS (cần ZAIOS.md + data/workspace). Mở đúng thư mục rồi dán lại câu lệnh."
+  dung "Thư mục đang mở ($BO_NAO) không phải Trạm ZAIOS (cần ZAIOS.md + data hoặc workspace) hay Bộ Não AI (cần INDEX.md + ngăn 01_...). Mở đúng thư mục gốc rồi dán lại câu lệnh."
 fi
 
-MAY="${XUONG_MAY:-$HOME/Library/Application Support/XuongVideoAI}"
+# Phần mềm đã có (máy đã cài xưởng ở bộ não cũ) thì dùng lại, không tải lại: mục "may" trong .claude/xuong-video.json, rồi chỗ mặc định.
+MAY="${XUONG_MAY:-}"
+if [ -z "$MAY" ]; then
+  for d in "$BO_NAO" "${XUONG_BO_NAO_CU:-}"; do
+    { [ -n "$d" ] && [ -f "$d/.claude/xuong-video.json" ]; } || continue
+    m="$(sed -n 's/.*"may": *"\([^"]*\)".*/\1/p' "$d/.claude/xuong-video.json" | head -n 1)"
+    if [ -n "$m" ] && [ -x "$m/venv/bin/python" ]; then MAY="$m"; break; fi
+  done
+fi
+MAY="${MAY:-$HOME/Library/Application Support/XuongVideoAI}"
 mkdir -p "$MAY"
 echo "Bộ não: $BO_NAO"
 echo "Phần mềm của xưởng đặt ở: $MAY"

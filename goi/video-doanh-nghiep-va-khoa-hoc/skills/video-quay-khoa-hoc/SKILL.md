@@ -3,6 +3,8 @@ name: video-quay-khoa-hoc
 description: "Sản xuất trọn gói video bài giảng khóa học quay màn hình 16:9 (3–10 phút): viết kịch bản thực hành theo bước, tạo giọng (ElevenLabs hoặc Microsoft miễn phí), tự thao tác và tự quay trình duyệt trên Windows (ddagrab), tự che thông tin riêng tư, dựng bằng Remotion dùng chung của Xưởng (vẽ con trỏ mượt, khoanh cam có nhãn, phóng to, tua nhanh đoạn chờ AI, màn mở bài & tổng kết, đóng dấu bản quyền) và tự nghiệm thu. KÍCH HOẠT KHI: Người dùng muốn quay video bài học khóa học hướng dẫn thao tác phần mềm/web 16:9. KHÔNG KÍCH HOẠT KHI: Làm video dọc chia sẻ kiến thức không quay trình duyệt (dùng video-chia-se-kien-thuc) hoặc phim giới thiệu doanh nghiệp (dùng video-gioi-thieu-doanh-nghiep)."
 ---
 
+> **Xưởng Video AI:** trước khi làm, đọc `CHI_MUC_XUONG.md` ở ngăn xưởng (đường dẫn ghi ở mục `xuong` trong `.claude/xuong-video.json`; trên Trạm ZAIOS là `workspace/xuong-video/`). Cảnh, nhạc, tiếng, ảnh chọn qua `tai-nguyen/<loại>/CHI_MUC.md`.
+
 # Video bài học quay màn hình (video-quay-khoa-hoc)
 
 > **Nguyên tắc học theo mẫu (`assets/mau/to-khung-mau.jpg` + `references/doi-chieu-VM0010.md`):** Học phong cách thẩm mỹ, nhịp chuyển cảnh và độ thoáng bố cục của mẫu, **không bám chấp làm giống hệt 100% số cảnh hay câu chữ cứng nhắc**.

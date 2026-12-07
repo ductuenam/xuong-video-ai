@@ -3,6 +3,8 @@ name: kol-mac-thu-mot-khung
 description: "Làm video dọc 9:16 khoảng 20 giây, KOL của bạn mặc thử một sản phẩm (áo khoác, áo, quần, set đồ) và nói giới thiệu như người bán hàng online, quay như điện thoại cầm tay một khung, vừa nói vừa quay lưng khoe áo, tay chạm đúng chi tiết khi nói, không cận chèn, không nhạc, không chữ — theo video mẫu \"Áo khoác nam cho các anh\". Skill phân tích mẫu, lập nguồn Shopee, tạo ảnh KOL mặc đồ (giữ mặt đã duyệt, trang điểm xinh hơn), viết lời 5 nhịp qua cổng nguồn, tạo 2 cảnh 10 giây trên Muse, soát bằng máy, dựng nối mềm, rồi 5 agent giám sát chấm so với video mẫu. Dùng ngay khi người dùng muốn làm video KOL giới thiệu áo khoác, video mặc thử đứng một chỗ, video giống mẫu áo khoác bomber, video KOL giới thiệu đồ nam do KOL của bạn mặc, video \"cho các anh\", hoặc gửi một video mẫu KOL đứng một chỗ nói và muốn làm giống, kể cả khi không nói chữ \"skill\". Không dùng cho video chèn cận + lùi máy (kol-ban-quan-ao), lookbook nhiều bộ (kol-lookbook) hay video người thật."
 ---
 
+> **Xưởng Video AI:** trước khi làm, đọc `CHI_MUC_XUONG.md` ở ngăn xưởng (đường dẫn ghi ở mục `xuong` trong `.claude/xuong-video.json`; trên Trạm ZAIOS là `workspace/xuong-video/`). Cảnh, nhạc, tiếng, ảnh chọn qua `tai-nguyen/<loại>/CHI_MUC.md`.
+
 # KOL mặc thử một khung (KOL của bạn)
 
 **Chuẩn là video mẫu** (20,3 giây, AI Veo, một khung, quay lưng, 5,6 chữ/giây; video mẫu không đi kèm kho công khai — muốn so cạnh thì người dùng tự đặt video mẫu của mình vào `assets/video-mau/mau-ao-khoac.mp4` trong thư mục skill) và bản phân tích `references/phan-tich-mau.md`. Video mới phải KHÔNG KÉM mẫu ở mọi mặt (mặt, trang phục, lời, giọng, khung, nối). Điểm cao mà kém mẫu thì chưa giao.

@@ -1,8 +1,9 @@
-﻿# Bộ cài Xưởng Video AI cho Windows. Chạy trong thư mục Bộ Não AI (Claude mở đúng thư mục đó):
+﻿# Bộ cài Xưởng Video AI cho Windows. Chạy trong thư mục đang mở: gốc Trạm ZAIOS hoặc Bộ Não AI (Claude mở đúng thư mục đó):
 #   powershell -NoProfile -ExecutionPolicy Bypass -Command "irm https://raw.githubusercontent.com/ductuenam/xuong-video-ai/main/cai/cai.ps1 | iex"
 # Chạy lại cùng lệnh = cập nhật. Không cần quyền quản trị, không cần Git, winget.
 # Việc của tệp này: tải uv (trình quản lý Python), cài Python 3.12 riêng cho xưởng, tải mã xưởng, rồi chạy cai_xuong.py.
-# Biến chỉ dùng khi thử: XUONG_NGUON (thư mục mã có sẵn), XUONG_MAY (nơi đặt phần mềm), XUONG_GOI (nhe|du).
+# Biến: XUONG_NGUON (thư mục mã có sẵn), XUONG_MAY (nơi đặt phần mềm), XUONG_GOI (nhe|du), XUONG_BO_NAO_CU (bộ não cũ cần chuyển đồ),
+#       XUONG_BO_QUA_BO_NAO_CU, XUONG_TAT_BO_NAO_CU (cai_xuong.py đọc). Máy đã cài xưởng ở bộ não cũ thì dùng lại phần mềm có sẵn, không tải lại.
 
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
@@ -15,11 +16,30 @@ $BoNao = (Get-Location).Path
 $LaBoNaoDonGian = (Test-Path (Join-Path $BoNao 'INDEX.md')) -and (Get-ChildItem $BoNao -Directory -Filter '01_*' -ErrorAction SilentlyContinue)
 $LaTramZaios = (Test-Path (Join-Path $BoNao 'ZAIOS.md')) -and ((Test-Path (Join-Path $BoNao 'data')) -or (Test-Path (Join-Path $BoNao 'workspace')))
 if (-not ($LaBoNaoDonGian -or $LaTramZaios)) {
-    Dung "Thư mục đang mở ($BoNao) không phải Bộ Não AI (cần INDEX.md + ngăn 01_...) hay Trạm ZAIOS (cần ZAIOS.md + data/workspace). Mở đúng thư mục rồi dán lại câu lệnh."
+    Dung "Thư mục đang mở ($BoNao) không phải Trạm ZAIOS (cần ZAIOS.md + data hoặc workspace) hay Bộ Não AI (cần INDEX.md + ngăn 01_...). Mở đúng thư mục gốc rồi dán lại câu lệnh."
 }
 
-# Nơi đặt phần mềm: ngoài bộ não (bộ não có thể đồng bộ OneDrive/Drive). Ổ C còn dưới 6 GB thì sang ổ trống nhiều nhất.
+# Nơi đặt phần mềm: ngoài bộ não (bộ não có thể đồng bộ OneDrive/Drive). Tìm chỗ phần mềm ĐÃ CÓ trước (máy đã cài xưởng ở bộ não cũ):
+# mục `may` trong .claude\xuong-video.json (thư mục này hoặc bộ não cũ khách chỉ định), %LOCALAPPDATA%\XuongVideoAI, ?:\XuongVideoAI.
+# Chưa có thì ổ C còn dưới 6 GB sẽ sang ổ trống nhiều nhất.
 $May = $env:XUONG_MAY
+if (-not $May) {
+    foreach ($d in @($BoNao, $env:XUONG_BO_NAO_CU)) {
+        if (-not $d) { continue }
+        $cfg = Join-Path $d '.claude\xuong-video.json'
+        if (Test-Path $cfg) {
+            try {
+                $m = (Get-Content -Raw -Encoding UTF8 $cfg | ConvertFrom-Json).may
+                if ($m -and (Test-Path (Join-Path $m 'venv\Scripts\python.exe'))) { $May = $m; break }
+            } catch { }
+        }
+    }
+}
+if (-not $May) {
+    $ung = @(Join-Path $env:LOCALAPPDATA 'XuongVideoAI') + @(Get-PSDrive -PSProvider FileSystem | ForEach-Object { "$($_.Name):\XuongVideoAI" })
+    $May = $ung | Where-Object { $_ -and (Test-Path (Join-Path $_ 'venv\Scripts\python.exe')) } | Select-Object -First 1
+    if ($May) { Write-Host "Máy đã có phần mềm xưởng, dùng lại (không tải lại): $May" }
+}
 if (-not $May) {
     $May = Join-Path $env:LOCALAPPDATA 'XuongVideoAI'
     $trongC = (Get-PSDrive C).Free / 1GB

@@ -1,6 +1,6 @@
 {
   "ten": "xuong-video-ai",
-  "phien_ban": "0.5.0",
+  "phien_ban": "0.6.0",
   "co_gi_moi": {
     "_ghi_chu": "Mỗi bản mới thêm một dòng, tiếng Việt dễ hiểu cho học viên; bộ cài in các dòng mới hơn bản học viên đang có.",
     "0.2.3": "Video giới thiệu bản thân BNI bản mới: lời viết riêng cho từng người, làm được bài 30 hoặc 60 giây, dùng ảnh riêng từng bài, tự thu giọng mình được.",
@@ -57,6 +57,12 @@
     "0.5.0": [
       "Nâng cấp toàn diện kho ảnh lên 1.160 ảnh dọc 9:16 chuẩn siêu thực (vẽ lại 100% 1.105 ảnh người & bối cảnh thực tế Việt Nam đạt chuẩn kiểm định 10 tiêu chí, giữ 55 ảnh icon/nền cốt lõi; bổ sung thêm 322 ảnh mới trải đều cả 15 ngành nghề).",
       "Cập nhật thông minh cho học viên đang dùng bản cũ: khi gõ \"đồng bộ tài nguyên video\" (hoặc /cap-nhat-xuong), hệ thống hiển thị rõ bước xem trước & hỏi xác nhận OK, sau đó tự động thay thế toàn bộ ảnh kho cũ bằng bản siêu thực mới (so khớp chính xác từng tệp bằng mã kiểm CRC32) cho cả Kho Cốt lõi lẫn các gói ngành đã cài — giữ nguyên 100% ảnh, video, mẫu riêng trong cua-toi/ và thanh-pham/."
+    ],
+    "0.6.0": [
+      "Cài được vào Trạm ZAIOS bằng một câu lệnh cho mọi khách, kể cả khách đã từng cài xưởng ở Bộ Não AI cũ: dán câu lệnh ở thư mục gốc trạm là dùng được ngay.",
+      "Kỹ năng làm video hiện đúng tên, đúng nhóm \"Marketing & Traffic\" ở màn Quy Trình của trạm; chạy cập nhật của trạm không còn xóa nhầm kỹ năng xưởng.",
+      "Khách đã cài ở bộ não cũ: dự án, thành phẩm, ảnh riêng, cấu hình, hồ sơ kênh và kho tài nguyên được CHÉP sang (không tải lại 1–2 GB, bộ não cũ giữ nguyên); chỉ tắt xưởng cũ khi khách đồng ý.",
+      "Không bao giờ ghi đè kỹ năng hay vai của trạm trùng tên, không đụng CLAUDE.md, AGENTS.md, ZAIOS.md, cài đặt và hooks của trạm."
     ]
   },
   "phien_ban_tai_nguyen": "v4",

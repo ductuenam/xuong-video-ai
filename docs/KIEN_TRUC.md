@@ -101,6 +101,16 @@ Khác bản thiết kế: phần mềm đặt ngoài bộ não (`%LOCALAPPDATA%\
 6. Whisper theo RAM: ≤ 8 GB dùng `small` (hoặc `large-v3-turbo` int8), ≥ 16 GB dùng `large-v3`. Video BNI dùng mốc thời gian chữ của giọng edge-tts, không cần Whisper.
 7. Dựng thử video 10 giây; đạt thì in `XƯỞNG SẴN SÀNG` và tóm tắt đã đặt gì ở đâu.
 
+### 6b. Cài vào Trạm ZAIOS cho mọi khách (0.6.0, 07/12/2026)
+
+Một câu lệnh duy nhất đúng cho khách mới lẫn khách đã cài ở Bộ Não AI cũ. Trên Trạm ZAIOS:
+
+- Skill vào `home/skills/` (metadata `nguon: xuong-video-ai`) + đăng ký `home/skills/registry.json › vault_skills` bằng `goi/<gói>/catalog.json` (xuất sạch từ Trạm 0 bằng `cong-cu/dong_bo_tram_0.py`: không lọt `projects`, tên khách nội bộ); `.claude/skills`, `.agents/skills` ghi đúng khuôn bộ sinh của trạm (có dấu AUTO-GENERATED) để lần cập nhật của trạm không coi là "người dùng sửa" hay tệp lạ rồi xóa.
+- Không đè kỹ năng/vai của trạm cùng tên (kể cả `goc.lock.json`); không ghi `CLAUDE.md`, `AGENTS.md`, `ZAIOS.md`, cài đặt, hooks, `home/agents`, `app`, `bin`, `licensing`, `runtime`. Lời chỉ dẫn cho AI ở `.claude/rules/xuong-video.md`.
+- Trạm số 0 nhận bằng cờ `che_do` hoặc dấu `sop-19`: không bao giờ bị ghi.
+- Bước "0/7 Bộ não cũ": `an_toan.tim_bo_nao_cu` (chỉ đọc) → `chuyen_tu_bo_nao_cu` (chép, không xóa, không đè; kho tài nguyên liên kết cứng hoặc chép nên khỏi tải lại) → `tat_bo_nao_cu` chỉ khi khách OK. Phần mềm (Python, FFmpeg, Node, Remotion) dùng lại chỗ cũ (`cai.ps1` tìm trước khi áp quy tắc ổ C).
+- Chưa thử trên Mac thật; mức độ nạp `.claude/rules/` phụ thuộc bản Claude Code của khách (đã ghi trong rủi ro phương án 0.6.0).
+
 ## 7. Đã sửa trong mã kế thừa (25/11/2026)
 
 - Bỏ `cai_dat.py`, `tim_bo_nao.py`, `nhap_kho.py`; thay bằng bộ cài `cai/` (mục 6, chi tiết `cai/README.md`).

@@ -1,0 +1,47 @@
+{
+  "_ghi_chu": "Sinh bởi cong-cu/dong_bo_tram_0.py từ sổ kỹ năng Trạm 0 (đã làm sạch). Đừng sửa tay.",
+  "skills": {
+    "ab-edit": {
+      "version": "0.4.1",
+      "catalog": {
+        "name": "Dựng Video Quảng Cáo 6 Phần, Cắt Livestream & Biến Thể Hook",
+        "description": "Skill AB Edit nâng cao (Windows), cho người muốn tự điều khiển từng khâu: dựng video quảng cáo hoàn chỉnh từ file quay người nói thật có duyệt từng bước (bảng GIỮ/BỎ, kịch bản hình 6 phần, chỉnh màu da, lọc ồn, khối chữ theo...",
+        "scope": 1,
+        "workstream": "marketing_traffic",
+        "workflow": {
+          "input": "Yêu cầu làm video / tư liệu đầu vào hoặc kho tài nguyên Xưởng Video AI",
+          "steps": "Đọc CHI_MUC_XUONG & BAN_DO_BO_NAO ➔ Chọn tư liệu kho chuẩn ➔ Dựng Remotion/FFmpeg ➔ Nghiệm thu hình & âm",
+          "output": "Thành phẩm video MP4 chuẩn 9:16 tại workspace/xuong-video/thanh-pham/ (hoặc gói phát hành sạch)"
+        }
+      }
+    },
+    "anh-bia-video": {
+      "version": "0.4.0",
+      "catalog": {
+        "name": "Tạo Ảnh Bìa Video 9:16 & Ghép Chữ Chuẩn Tiếng Việt",
+        "description": "Làm ảnh bìa dọc 9:16 cho video ngắn theo công thức nền đen, ánh cam, tiêu đề lớn hai dòng, nhãn nghiêng, biểu tượng 3D phát sáng và mặt người dẫn nhìn lên. Hình do AI tạo không có chữ, chữ ghép bằng code nên luôn đúng dấu tiếng...",
+        "scope": 1,
+        "workstream": "marketing_traffic",
+        "workflow": {
+          "input": "Yêu cầu làm video / tư liệu đầu vào hoặc kho tài nguyên Xưởng Video AI",
+          "steps": "Đọc CHI_MUC_XUONG & BAN_DO_BO_NAO ➔ Chọn tư liệu kho chuẩn ➔ Dựng Remotion/FFmpeg ➔ Nghiệm thu hình & âm",
+          "output": "Thành phẩm video MP4 chuẩn 9:16 tại workspace/xuong-video/thanh-pham/ (hoặc gói phát hành sạch)"
+        }
+      }
+    },
+    "video-ngan-hyperframes": {
+      "version": "0.4.0",
+      "catalog": {
+        "name": "Bộ Dựng Hình Dự Phòng HeyGen HyperFrames",
+        "description": "Đường dự phòng cho skill video-ngan-nguoi-noi, dựng lớp hình của video ngắn bằng HyperFrames (HeyGen, giấy phép Apache-2.0, miễn phí cả doanh nghiệp) thay cho Remotion, giữ nguyên mọi mẫu cảnh, phụ đề, nhạc, nghiệm thu và nhận...",
+        "scope": 1,
+        "workstream": "marketing_traffic",
+        "workflow": {
+          "input": "Yêu cầu làm video / tư liệu đầu vào hoặc kho tài nguyên Xưởng Video AI",
+          "steps": "Đọc CHI_MUC_XUONG & BAN_DO_BO_NAO ➔ Chọn tư liệu kho chuẩn ➔ Dựng Remotion/FFmpeg ➔ Nghiệm thu hình & âm",
+          "output": "Thành phẩm video MP4 chuẩn 9:16 tại workspace/xuong-video/thanh-pham/ (hoặc gói phát hành sạch)"
+        }
+      }
+    }
+  }
+}

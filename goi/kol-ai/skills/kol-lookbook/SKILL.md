@@ -3,6 +3,8 @@ name: kol-lookbook
 description: "Làm video lookbook thời trang dọc 9:16 khoảng 15–28 giây, KOL AI của shop mặc 3–5 bộ đồ (hoặc 1 mẫu nhiều màu) trong studio phông trơn hoặc phòng khách sáng, không lời chỉ có nhạc, cắt cảnh nguyên phách nhạc (toàn thân → cận chân → máy tiến vào ngang eo), ảnh sản phẩm thật (ma-nơ-canh tách nền) ở góc. Mọi ảnh và clip tạo trên Muse qua Claude in Chrome; dựng, soát trên máy bằng Python + FFmpeg; cổng khóa mặt (máy + agent + người dùng duyệt mặt) để KOL của shop tuyệt đối không sai mặt, luật đồ phối giữ chân đẹp, 5 agent riêng (đặt lệnh, cắt ghép, 3 agent chấm độc lập so với video mẫu đã duyệt) và chỉ giao khi đạt ≥ 9/10, không kém video mẫu. Dùng ngay khi người dùng muốn làm video lookbook, video KOL AI phối đồ, video affiliate Shopee thời trang không lời, video giới thiệu một mẫu áo nhiều màu, dựng KOL AI riêng cho shop, kể cả khi không nói chữ \"skill\"."
 ---
 
+> **Xưởng Video AI:** trước khi làm, đọc `CHI_MUC_XUONG.md` ở ngăn xưởng (đường dẫn ghi ở mục `xuong` trong `.claude/xuong-video.json`; trên Trạm ZAIOS là `workspace/xuong-video/`). Cảnh, nhạc, tiếng, ảnh chọn qua `tai-nguyen/<loại>/CHI_MUC.md`.
+
 # Video lookbook KOL AI (chạy trên Muse)
 
 > **Tham chiếu phong cách & concept (`assets/mau/to-khung-mau.jpg` + `references/doi-chieu-VM0007.md`):** Mở tờ lưới ảnh mẫu đi kèm để học tinh thần bố cục, độ thoáng chữ, ánh sáng và nhịp dựng; **linh hoạt điều chỉnh theo nội dung và tư liệu thật của người dùng, không rập khuôn máy móc 100%**.

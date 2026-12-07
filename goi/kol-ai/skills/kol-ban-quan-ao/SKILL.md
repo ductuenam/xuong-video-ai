@@ -3,6 +3,8 @@ name: kol-ban-quan-ao
 description: "Làm video dọc 9:16 khoảng 28 giây, một KOL AI riêng của shop (gương mặt và căn phòng cố định) mặc sản phẩm và nói giọng người bán hàng livestream chuyên nghiệp, 3 cảnh nói xen 2 cảnh cận chi tiết, cuối lùi máy ra toàn thân mời nhắn. Tất cả ảnh và clip tạo trên Muse (muse.ai) qua Claude in Chrome; dựng, so lời, soi mắt, khớp màu chạy trên máy bằng Python và FFmpeg. Từ link Shopee hoặc ảnh sản phẩm, skill lập nguồn, tạo ảnh KOL mặc đồ, viết lời có nguồn, sinh lệnh Muse, tự soát, dựng, cho người soát độc lập chấm rồi lưu kho. Dùng ngay khi người dùng muốn làm video KOL bán quần áo, video người mẫu AI giới thiệu quần áo, video livestream bán hàng bằng AI, dựng KOL riêng cho shop, nhờ KOL mặc thử một mẫu áo, chọn sản phẩm Shopee để làm video, làm thêm video bán quần áo, kể cả khi không nói chữ \"skill\"."
 ---
 
+> **Xưởng Video AI:** trước khi làm, đọc `CHI_MUC_XUONG.md` ở ngăn xưởng (đường dẫn ghi ở mục `xuong` trong `.claude/xuong-video.json`; trên Trạm ZAIOS là `workspace/xuong-video/`). Cảnh, nhạc, tiếng, ảnh chọn qua `tai-nguyen/<loại>/CHI_MUC.md`.
+
 # KOL AI bán quần áo giọng livestream (chạy trên Muse)
 
 > **Tham chiếu phong cách & concept (`assets/mau/to-khung-mau.jpg` + `references/doi-chieu-VM0005.md`):** Mở tờ lưới ảnh mẫu đi kèm để học tinh thần bố cục, độ thoáng chữ, ánh sáng và nhịp dựng; **linh hoạt điều chỉnh theo nội dung và tư liệu thật của người dùng, không rập khuôn máy móc 100%**.

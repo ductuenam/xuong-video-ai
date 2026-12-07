@@ -3,6 +3,8 @@ name: video-cay-canh
 description: "Sản xuất hàng loạt video dọc 9:16 cho shop cây cảnh, sân vườn, tiểu cảnh theo kiểu \"ảnh thiết kế chuyển động\" - từ mô tả cảnh, Claude tạo ảnh thiết kế đẹp (nhiều cây, xếp tầng, có hồ cá) rồi biến thành clip máy quay lướt chậm như quay gimbal, tất cả trên Muse (muse.ai) qua Claude in Chrome; tự soi lỗi từng nửa giây (đứng hình, nhảy cảnh, cây biến hình), làm chậm có nội suy, lót nhạc sáng hợp không khí cảnh, chuẩn âm lượng, chấm cạnh video mẫu, viết caption và hướng dẫn đăng Reels lên Page. Một lô 10 video khác nhau khoảng 15 phút. Dùng ngay khi người dùng muốn làm video cây cảnh, video sân vườn, video tiểu cảnh, video thiết kế cảnh quan, video ban công, video hồ cá koi, làm thêm cảnh cho shop cây, ảnh thiết kế chuyển động, Reels cây cảnh, đăng video lên Page shop cây, kể cả khi không nói chữ \"skill\"."
 ---
 
+> **Xưởng Video AI:** trước khi làm, đọc `CHI_MUC_XUONG.md` ở ngăn xưởng (đường dẫn ghi ở mục `xuong` trong `.claude/xuong-video.json`; trên Trạm ZAIOS là `workspace/xuong-video/`). Cảnh, nhạc, tiếng, ảnh chọn qua `tai-nguyen/<loại>/CHI_MUC.md`.
+
 # Video cây cảnh: ảnh thiết kế chuyển động
 
 > **Tham chiếu phong cách & concept (`assets/mau/to-khung-mau.jpg` + `references/doi-chieu-VM0003.md`):** Mở tờ lưới ảnh mẫu đi kèm để học tinh thần bố cục, độ thoáng chữ, ánh sáng và nhịp dựng; **linh hoạt điều chỉnh theo nội dung và tư liệu thật của người dùng, không rập khuôn máy móc 100%**.

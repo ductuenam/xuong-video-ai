@@ -3,6 +3,8 @@ name: kol-phoi-do
 description: "Làm \"video ảnh phối đồ\" dọc 9:16 dài 15–30 giây từ QUẦN ÁO THẬT của shop: một người mẫu AI (KOL) mặc lần lượt 5–12 bộ, mỗi bộ một khung ghép đôi toàn thân + nửa người kèm nhãn \"set N\", đổi khung khớp khít phách nhạc (không tốn lượt tạo video trên Muse), chuyển cảnh vệt sáng và làm ảnh bìa riêng lưới 2×2. KÍCH HOẠT KHI: Người dùng muốn làm video ảnh phối đồ nhiều set theo phách nhạc, video \"mặc gì đi làm / đi chơi / đi Tết\", slide ảnh thời trang theo nhịp nhạc từ ảnh sản phẩm hoặc link Shopee/TikTok Shop. KHÔNG KÍCH HOẠT KHI: Làm lookbook từ các clip KOL bước đi chuyển động trên Muse (dùng kol-lookbook), KOL mặc 1 món đứng nói (dùng kol-mac-thu-mot-khung) hoặc giọng livestream chèn cận (dùng kol-ban-quan-ao)."
 ---
 
+> **Xưởng Video AI:** trước khi làm, đọc `CHI_MUC_XUONG.md` ở ngăn xưởng (đường dẫn ghi ở mục `xuong` trong `.claude/xuong-video.json`; trên Trạm ZAIOS là `workspace/xuong-video/`). Cảnh, nhạc, tiếng, ảnh chọn qua `tai-nguyen/<loại>/CHI_MUC.md`.
+
 # Video ảnh phối đồ từ quần áo thật (kol-phoi-do)
 
 > **Tham chiếu phong cách & concept (`assets/mau/to-khung-mau.jpg` + `references/doi-chieu-VM0009.md`):** Mở tờ lưới ảnh mẫu đi kèm để học tinh thần bố cục, độ thoáng chữ, ánh sáng và nhịp dựng; **linh hoạt điều chỉnh theo nội dung và tư liệu thật của người dùng, không rập khuôn máy móc 100%**.

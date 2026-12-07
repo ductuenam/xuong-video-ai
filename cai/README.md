@@ -4,13 +4,13 @@
 
 Học viên chưa có Bộ Não AI thì tạo trước bằng câu ở `docs/MUC_TIEU.md` mục 2, bước 1 (kho `ductuenam/bo-nao-ai-khoi-dong`).
 
-Mở **Claude** (thẻ Code, **This computer**) hoặc **Antigravity** **đúng thư mục Bộ Não AI** (hoặc **thư mục gốc Trạm ZAIOS** nếu đã có ZAIOS), dán nguyên đoạn sau:
+Mở **Claude** (thẻ Code, **This computer**) hoặc **Antigravity** **đúng thư mục gốc Trạm ZAIOS** (hoặc thư mục Bộ Não AI), dán nguyên đoạn sau. **Câu lệnh này đúng cho mọi khách, dù trước đây đã từng cài xưởng ở Bộ Não AI hay chưa**; câu cũ vẫn chạy được (bộ cài không đọc câu chữ).
 
 ```
-Cài Xưởng Video AI vào bộ não này. Chạy đúng một lệnh theo máy của tôi, ngay trong thư mục đang mở, chờ chạy xong rồi báo kết quả bằng tiếng Việt dễ hiểu:
+Cài Xưởng Video AI vào **thư mục này** (gốc Trạm ZAIOS hoặc Bộ Não AI). Tự chạy trong phiên chính của anh, không giao cho tác tử con. Chạy đúng một lệnh theo máy của tôi, ngay trong thư mục đang mở, chờ chạy xong rồi báo kết quả bằng tiếng Việt dễ hiểu:
 - Windows: powershell -NoProfile -ExecutionPolicy Bypass -Command "irm https://raw.githubusercontent.com/ductuenam/xuong-video-ai/main/cai/cai.ps1 | iex"
 - Mac: curl -fsSL https://raw.githubusercontent.com/ductuenam/xuong-video-ai/main/cai/cai.sh | bash
-Lệnh chạy lâu (10–30 phút): chạy nền và chờ, đừng chạy lại giữa chừng. Nếu lệnh DỪNG thì đọc dòng DỪNG và làm đúng hướng dẫn trong đó. Có dòng ⚠ thì giải thích cho tôi và làm theo dòng đó (hỏi tôi trước khi xóa hay chuyển thứ gì).
+Lệnh chạy lâu (10–30 phút): chạy nền và chờ, đừng chạy lại giữa chừng. Nếu lệnh DỪNG thì đọc dòng DỪNG và làm đúng hướng dẫn trong đó. Có khối BỘ NÃO CŨ hoặc dòng ⚠ thì giải thích cho tôi và hỏi tôi trước khi tắt hay chuyển gì vào Thùng rác.
 ```
 
 ## Đồng bộ & Cập nhật (từ bản 0.2.6, hỗ trợ cả Claude và Antigravity)
@@ -23,9 +23,23 @@ Biến môi trường (chỉ có hiệu lực trong lần chạy đó; skill `/c
 |---|---|
 | `XUONG_XEM=1` | Chỉ xem trước: bản đang có → bản mới, có gì mới, tải bao nhiêu, tệp gốc học viên đã sửa sẽ được cất, dấu vết bộ cài cũ. Không thay đổi gì |
 | `XUONG_DON_BAN_CU=1` | Học viên đã OK dọn bộ cài cũ 24/11: chép giữ đồ học viên vào xưởng, kiểm đủ, rồi chuyển phần bản cũ vào Thùng rác, ghi `NHAT_KY_DON_BAN_CU.md` |
+| `XUONG_BO_NAO_CU=<đường dẫn>` | (Trạm ZAIOS) chọn bộ não cũ đã cài xưởng để CHÉP đồ sang (dự án, thành phẩm, ảnh riêng, cấu hình, hồ sơ kênh, kho tài nguyên). Có nhiều bộ não thì bộ cài dừng hỏi, chưa đổi gì |
+| `XUONG_BO_QUA_BO_NAO_CU=1` | Không chuyển gì từ bộ não cũ (khách không muốn) |
+| `XUONG_TAT_BO_NAO_CU=1` | Khách đã OK tắt xưởng ở bộ não cũ: khối xưởng cũ trong CLAUDE.md/AGENTS.md/INDEX.md thành lời chuyển hướng, skill/agent xưởng cũ vào Thùng rác; dự án, thành phẩm cũ giữ nguyên |
 | `XUONG_CAI_LAI=1` | Chạy đủ các bước (sửa máy), vẫn giữ đồ học viên, không tải lại tài nguyên đã có |
 
 An toàn (`an_toan.py`, kế hoạch `docs/KE_HOACH_CAI_CAP_NHAT_AN_TOAN.md`): tệp gốc học viên đã sửa được cất vào `<Xưởng>/.sao-luu/<giờ>/` trước khi thay (so dấu vân tay `.dau-van-tay.json`); giữ mọi dòng chỉ mục không phải của kho; kiểm ổ trước khi tải; báo nếu bộ não nằm trong OneDrive/Drive.
+
+## Trạm ZAIOS (từ 0.6.0)
+
+Trên Trạm ZAIOS khách bộ cài chỉ ghi trong vùng của xưởng, không đụng `CLAUDE.md`, `AGENTS.md`, `ZAIOS.md`, cài đặt, hooks, `home/agents`, `app/`, `bin/`, `licensing/`, `runtime/`:
+
+- 17 kỹ năng vào `home/skills/<tên>/` (metadata `nguon: xuong-video-ai`, phiên bản từng skill), đăng ký vào `home/skills/registry.json › vault_skills` (tên đẹp, nhóm Marketing & Traffic, lấy từ `goi/<gói>/catalog.json`) để màn Quy Trình hiện đúng; `.claude/skills/` và `.agents/skills/` ghi đúng khuôn trạm (có dấu AUTO-GENERATED) nên lần cập nhật của trạm không xóa nhầm.
+- Kỹ năng hay vai của trạm trùng tên (không có `nguon: xuong-video-ai`, hoặc nằm trong `goc.lock.json`, hoặc agent có dấu AUTO-GENERATED) không bị ghi đè: bộ cài báo ⚠ và bỏ qua.
+- Lời chỉ dẫn cho AI ở `.claude/rules/xuong-video.md` (và `.agents/rules/`), vì CLAUDE.md/AGENTS.md do trạm tự sinh lại.
+- Trạm số 0 (cờ `che_do: tram-so-0` hoặc dấu `sop-19` trong skill `video-ngan-nguoi-noi`) không bao giờ bị ghi `home/skills`, sổ kỹ năng.
+- Khách đã cài ở Bộ Não AI cũ: bộ cài dò (chỉ đọc) bộ não đó, CHÉP đồ sang xưởng mới (liên kết cứng kho tài nguyên nếu cùng ổ, khác ổ thì chép), ghi `NHAT_KY_CHUYEN_BO_NAO_CU.md`; phần mềm (Python, FFmpeg, Node, Remotion) dùng lại, không tải lại. Bộ não cũ giữ nguyên cho tới khi khách đồng ý tắt (`XUONG_TAT_BO_NAO_CU=1`).
+- Sổ `<phần mềm>/cai-dat.json` ghi các nơi đã cài để lần sau dò chắc.
 
 ## Bộ cài làm gì
 

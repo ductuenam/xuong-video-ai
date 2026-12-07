@@ -3,6 +3,8 @@ name: video-ngan-nguoi-noi
 description: "Sản xuất trọn video ngắn dọc 9:16 dạng người thật nói đầu-cuối, đoạn giữa là giọng trên đồ họa và cảnh/ảnh AI: viết kịch bản từ mẫu hoặc chủ đề, kiểm nguồn, dựng từ file quay, tự nghiệm thu, làm ảnh bìa, viết content đăng kèm và giao đủ trong một thư mục. Dùng ngay khi muốn làm video review công cụ, giải nỗi đau, viết kịch bản video ngắn, làm theo video mẫu, dựng file vừa quay theo phong cách kênh, hoặc câu ngắn \"Edit video <tên file> cho tôi\" (tự cắt lặng, nói hỏng, thêm phụ đề, nhạc; agent video-dung dựng, video-cham-diem chấm), hoặc \"Dựng video giới thiệu bản thân cho tôi theo cấu trúc BNI\" (tự hỏi một lượt thông tin thiếu, tự ghi hồ sơ, dùng ảnh/video người dùng nếu có, không có thì không mặt, giọng AI miễn phí). Không dùng cho cắt livestream, biến thể quảng cáo hay dựng duyệt từng bước (dùng ab-edit)."
 ---
 
+> **Xưởng Video AI:** trước khi làm, đọc `CHI_MUC_XUONG.md` ở ngăn xưởng (đường dẫn ghi ở mục `xuong` trong `.claude/xuong-video.json`; trên Trạm ZAIOS là `workspace/xuong-video/`). Cảnh, nhạc, tiếng, ảnh chọn qua `tai-nguyen/<loại>/CHI_MUC.md`.
+
 # Sản xuất video ngắn người nói
 
 > **Tham chiếu phong cách & concept (`assets/mau/to-khung-mau.jpg` + `references/doi-chieu-VM0008.md`):** Mở tờ lưới ảnh mẫu đi kèm để học tinh thần bố cục, độ thoáng chữ, ánh sáng và nhịp dựng; **linh hoạt điều chỉnh theo nội dung và tư liệu thật của người dùng, không rập khuôn máy móc 100%**.

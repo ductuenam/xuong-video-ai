@@ -1,0 +1,47 @@
+{
+  "_ghi_chu": "Sinh bởi cong-cu/dong_bo_tram_0.py từ sổ kỹ năng Trạm 0 (đã làm sạch). Đừng sửa tay.",
+  "skills": {
+    "edit-video-loi-that": {
+      "version": "0.4.2",
+      "catalog": {
+        "name": "Edit Video Tự Quay Giữ Nguyên 100% Lời Thật & Nền Gốc",
+        "description": "Edit video người dùng TỰ QUAY theo cách giữ nguyên lời thật và nhịp nói thật - chọn lần nói tốt, bỏ chỗ vấp, thêm phụ đề, chữ nhấn, ảnh thật và nhạc nhẹ, giữ nguyên hình nền gốc. Có hai lần duyệt (lời, ảnh mẫu). Dùng khi người...",
+        "scope": 1,
+        "workstream": "marketing_traffic",
+        "workflow": {
+          "input": "Yêu cầu làm video / tư liệu đầu vào hoặc kho tài nguyên Xưởng Video AI",
+          "steps": "Đọc CHI_MUC_XUONG & BAN_DO_BO_NAO ➔ Chọn tư liệu kho chuẩn ➔ Dựng Remotion/FFmpeg ➔ Nghiệm thu hình & âm",
+          "output": "Thành phẩm video MP4 chuẩn 9:16 tại workspace/xuong-video/thanh-pham/ (hoặc gói phát hành sạch)"
+        }
+      }
+    },
+    "video-chia-se-kien-thuc": {
+      "version": "0.4.0",
+      "catalog": {
+        "name": "Video Chia Sẻ Kiến Thức & Sơ Đồ Chuyển Động Không Quay Người",
+        "description": "Làm video dọc chia sẻ kiến thức hoặc hướng dẫn từng bước KHÔNG cần quay người - từ chủ đề, tài liệu hoặc file giọng thu sẵn, thành giọng nói khớp chữ động, sơ đồ, con số và cửa sổ tư liệu; kiểm nguồn trước khi viết. Có hai lần...",
+        "scope": 1,
+        "workstream": "marketing_traffic",
+        "workflow": {
+          "input": "Yêu cầu làm video / tư liệu đầu vào hoặc kho tài nguyên Xưởng Video AI",
+          "steps": "Đọc CHI_MUC_XUONG & BAN_DO_BO_NAO ➔ Chọn tư liệu kho chuẩn ➔ Dựng Remotion/FFmpeg ➔ Nghiệm thu hình & âm",
+          "output": "Thành phẩm video MP4 chuẩn 9:16 tại workspace/xuong-video/thanh-pham/ (hoặc gói phát hành sạch)"
+        }
+      }
+    },
+    "bo-dung-do-hoa": {
+      "version": "0.4.2",
+      "catalog": {
+        "name": "Hạ Tầng Đồ Họa Remotion & Trộn Âm Dùng Chung Xưởng Video",
+        "description": "Phần dựng hình và trộn tiếng DÙNG CHUNG cho edit-video-loi-that và video-chia-se-kien-thuc, người dùng không gọi trực tiếp. Chỉ đọc khi một trong hai skill đó dẫn tới đây. Người dùng xin làm, dựng hay edit video thì chọn skill...",
+        "scope": 1,
+        "workstream": "marketing_traffic",
+        "workflow": {
+          "input": "Yêu cầu làm video / tư liệu đầu vào hoặc kho tài nguyên Xưởng Video AI",
+          "steps": "Đọc CHI_MUC_XUONG & BAN_DO_BO_NAO ➔ Chọn tư liệu kho chuẩn ➔ Dựng Remotion/FFmpeg ➔ Nghiệm thu hình & âm",
+          "output": "Thành phẩm video MP4 chuẩn 9:16 tại workspace/xuong-video/thanh-pham/ (hoặc gói phát hành sạch)"
+        }
+      }
+    }
+  }
+}
